@@ -31,8 +31,8 @@
 | **Rear Gutter & Clearance** | `110 mm` gutter (`Y = 4000..4110`), **`890 mm`** to boundary | `110 × 75 mm` black box gutter (`Y = 4000..4110`) → `5000 - 4110 =` **`890 mm` (`89 cm`)** clearance | PASS |
 | **Internal OSB3 Wall Lining** | Vertical `1220 × 18 mm` (`#C8A26E`), zero-gap butt joints | 20 vertical sheet columns (34 individual solid wall panels + reveal liners) on external walls; **ceiling completely unlined** | PASS |
 | **Plywood Skirting & Sill Gap** | `18 × 145 mm` (`Z = 231..376`), `50 mm` below window sills | `Z = 231..376 mm` throughout main room & bathroom; gap to `Z = 426` sills = **`50 mm`** exact | PASS |
-| **Bathroom Internal Clear** | `1200 mm (X) × 2100 mm (Y)` (`2.52 m²`) | `X = 269..1469` (`1200 mm`) × `Y = 1631..3731` (`2100 mm`), `142 mm` overall partition thickness | PASS |
-| **Pocket Sliding Door & Service Wall** | `762 × 1981 mm` door + `525 mm` solid service wall | Opening `Y = 1631..2393` (`762 mm`, `Z = 231..2212`) + pocket cassette `Y = 2393..3206` (`813 mm`) + solid stud wall `Y = 3206..3731` (**`525 mm`**) | PASS |
+| **Bathroom Internal Clear** | `2100 mm (X) × 1200 mm (Y)` (`2.52 m²`, long side along rear wall) | `X = 269..2369` (`2100 mm`) × `Y = 2531..3731` (`1200 mm`), `142 mm` overall partition thickness (`2133 mm` open floor clear in front of bathroom) | PASS |
+| **Pocket Sliding Door & Service Wall** | `762 × 1981 mm` door + `525 mm` solid service wall in `2100 mm` front partition | Solid left service wall `X = 269..794` (**`525 mm`**) + pocket cassette `X = 794..1607` (`813 mm`) + clear doorway `X = 1607..2369` (`762 mm`, `Z = 231..2212`) | PASS |
 
 ---
 
@@ -86,7 +86,7 @@
 
 ### Part F — Ventilation
 - **Background Ventilation:** Integrated **Part F trickle vents** are incorporated into the heads of the Central Entrance Door (2× vents), both tall front windows (2× vents), and all three clerestory windows (3× vents), providing continuous controllable background airflow for gym/workshop occupancy and future habitable use.
-- **Extract Readiness:** The `525 mm` solid rear stud wall inside the `1200 × 2100 mm` bathroom provides dedicated unobstructed space for a future `100 mm` mechanical extract fan duct directly through the rear external wall (plus water/soil service risers).
+- **Extract Readiness:** The `525 mm` solid left stud wall inside the `2100 × 1200 mm` bathroom (`X = 269..794`, meeting the left external wall) and unobstructed rear boundary wall provide dedicated space for a future `100 mm` mechanical extract fan duct plus water/soil service risers.
 
 ### Part K — Protection from Falling, Collision and Impact
 - **Critical Glazing Locations:** The Central Entrance Door glazing (`Z = 231..2331 mm`) and both symmetrical Front Windows (sill at `Z = 426 mm`, **`195 mm` above FFL**, well below the `800 mm` Part K threshold) are specified with **BS EN 12150 / BS EN 12600 toughened/laminated safety glass** (and PAS24 security rating for Approved Document Q readiness).

@@ -12,7 +12,7 @@ Component-level 3D parametric architectural model of an **`8000 × 4000 × 3000 
 | **Maximum Roof Height** | **`3000 mm`** (`Z = 3.000 m` at front edge `Y = 0`) | Continuous `4.0°` monopitch falling `280 mm` to `Z = 2720 mm` at rear (`Y = 4000`) |
 | **Finished Floor Level (FFL)** | **`Z = 231 mm`** | `50 mm` air gap + `3 mm` pest barrier + `106 mm` LGSF + `50 mm` PIR + `22 mm` Egger Protect |
 | **Boundary Setbacks** | `1000 mm` Left (`X = -1000`), Right (`X = 9000`), Rear (`Y = 5000`) | **`890 mm` (`89 cm`)** verified clearance from `110 mm` rear gutter (`Y = 4110`) to rear boundary |
-| **Bathroom Enclosure** | **`1200 mm × 2100 mm`** (`2.52 m²` internal clear) | Back-left corner, `142 mm` partition with `762 × 1981 mm` pocket sliding door & `525 mm` rear service wall |
+| **Bathroom Enclosure** | **`2100 mm (X) × 1200 mm (Y)`** (`2.52 m²` internal clear) | Back-left corner (long side along rear wall), `142 mm` partitions with `762 × 1981 mm` pocket sliding door in front wall & `525 mm` left service wall |
 | **BIM Model Complexity** | **927 modelled component groups** across **26 BIM layers** | Zero clashes; every structural/thermal/cladding layer toggleable |
 
 ---

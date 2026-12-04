@@ -719,28 +719,29 @@ def build_outbuilding():
     for sname, spos, ssize in [
         ("Skirting_Front_Left",    (INT_X0, INT_Y0, SK_Z0), (3.000 - INT_X0, SK_T, SK_H)),
         ("Skirting_Front_Right",   (5.000,  INT_Y0, SK_Z0), (INT_X1 - 5.000, SK_T, SK_H)),
-        ("Skirting_Rear_Bathroom", (INT_X0, INT_Y1 - SK_T, SK_Z0), (1.469 - INT_X0, SK_T, SK_H)),
-        ("Skirting_Rear_MainRoom", (1.611,  INT_Y1 - SK_T, SK_Z0), (INT_X1 - 1.611, SK_T, SK_H)),
-        ("Skirting_Left_MainRoom", (INT_X0, INT_Y0 + SK_T, SK_Z0), (SK_T, 1.489 - (INT_Y0 + SK_T), SK_H)),
-        ("Skirting_Left_Bathroom", (INT_X0, 1.631,         SK_Z0), (SK_T, (INT_Y1 - SK_T) - 1.631, SK_H)),
+        ("Skirting_Rear_Bathroom", (INT_X0, INT_Y1 - SK_T, SK_Z0), (2.369 - INT_X0, SK_T, SK_H)),
+        ("Skirting_Rear_MainRoom", (2.511,  INT_Y1 - SK_T, SK_Z0), (INT_X1 - 2.511, SK_T, SK_H)),
+        ("Skirting_Left_MainRoom", (INT_X0, INT_Y0 + SK_T, SK_Z0), (SK_T, 2.389 - (INT_Y0 + SK_T), SK_H)),
+        ("Skirting_Left_Bathroom", (INT_X0, 2.531,         SK_Z0), (SK_T, (INT_Y1 - SK_T) - 2.531, SK_H)),
         ("Skirting_Right_Full",    (INT_X1 - SK_T, INT_Y0 + SK_T, SK_Z0), (SK_T, (INT_Y1 - SK_T) - (INT_Y0 + SK_T), SK_H)),
     ]:
         g = box(spos, ssize, name=sname, color=c_skirt)
         g.layer = L_SKIRT
 
     # ==========================================================================
-    # PHASE 7: BACK-LEFT BATHROOM PARTITION (1200 x 2100mm) & POCKET DOOR FRAME
+    # PHASE 7: BACK-LEFT BATHROOM PARTITION (2100mm X x 1200mm Y) & POCKET DOOR
+    # Long side (2100mm) against rear wall; pocket door in 2100mm front partition wall
     # ==========================================================================
-    BATH_X0, BATH_X1 = INT_X0, 1.469
-    BATH_Y0, BATH_Y1 = 1.631, INT_Y1
-    RP_OSB_IN0,  RP_OSB_IN1  = 1.469, 1.487
-    RP_STUD0,    RP_STUD1    = 1.487, 1.593
-    RP_OSB_OUT0, RP_OSB_OUT1 = 1.593, 1.611
-    FP_OSB_OUT0, FP_OSB_OUT1 = 1.489, 1.507
-    FP_STUD0,    FP_STUD1    = 1.507, 1.613
-    FP_OSB_IN0,  FP_OSB_IN1  = 1.613, 1.631
+    BATH_X0, BATH_X1 = INT_X0, 2.369
+    BATH_Y0, BATH_Y1 = 2.531, INT_Y1
+    FP_OSB_OUT0, FP_OSB_OUT1 = 2.389, 2.407
+    FP_STUD0,    FP_STUD1    = 2.407, 2.513
+    FP_OSB_IN0,  FP_OSB_IN1  = 2.513, 2.531
+    RP_OSB_IN0,  RP_OSB_IN1  = 2.369, 2.387
+    RP_STUD0,    RP_STUD1    = 2.387, 2.493
+    RP_OSB_OUT0, RP_OSB_OUT1 = 2.493, 2.511
 
-    PD_Y0, PD_Y1, CAS_Y1 = 1.631, 2.393, 3.206
+    SRV_X1, PD_X0, PD_X1 = 0.794, 1.607, 2.369   # 525mm service + 813mm pocket + 762mm door = 2100mm
     PD_Z0, PD_Z1, TRK_Z1 = Z_FFL, Z_FFL + 1.981, Z_FFL + 1.981 + 0.080
 
     c_p_stud   = (0.72, 0.76, 0.81, 1.0)
@@ -749,79 +750,83 @@ def build_outbuilding():
     c_jamb_tr  = (0.75, 0.64, 0.48, 1.0)
     c_pull     = (0.78, 0.80, 0.83, 1.0)
 
-    z_fp_bot0, z_fp_bot1 = z_joist_bot(FP_STUD0), z_joist_bot(FP_STUD1)
-    z_fp_tr0,  z_fp_tr1  = z_fp_bot0 - TRACK_H, z_fp_bot1 - TRACK_H
-    g = box((BATH_X0, FP_STUD0, Z_FFL), (RP_STUD1 - BATH_X0, STUD_D, TRACK_H), name="PartFront_BotTrack", color=c_p_stud)
+    # Right short return partition wall (1200mm clear inside)
+    g = box((RP_STUD0, FP_STUD0, Z_FFL), (STUD_D, BATH_Y1 - FP_STUD0, TRACK_H), name="PartRight_BotTrack", color=c_p_stud)
     g.layer = L_PART_LGSF
-    raked_x(BATH_X0, RP_STUD1, FP_STUD0, FP_STUD1, z_fp_tr0, z_fp_tr1, z_fp_bot0, z_fp_bot1, "PartFront_TopTrack", c_p_stud, L_PART_LGSF)
-    for idx, (sx0, sx1) in enumerate([
-        (BATH_X0, BATH_X0 + STUD_W), (0.644, 0.694), (1.044, 1.094),
-        (RP_STUD0 - STUD_W, RP_STUD0), (RP_STUD1 - STUD_W, RP_STUD1),
+    raked_x(RP_STUD0, RP_STUD1, FP_STUD0, BATH_Y1,
+            z_joist_bot(FP_STUD0) - TRACK_H, z_joist_bot(BATH_Y1) - TRACK_H,
+            z_joist_bot(FP_STUD0), z_joist_bot(BATH_Y1), "PartRight_TopTrack_Raked", c_p_stud, L_PART_LGSF)
+    for idx, (sy0, sy1) in enumerate([
+        (FP_STUD0, FP_STUD0 + STUD_W), (FP_STUD1 - STUD_W, FP_STUD1),
+        (2.888, 2.938), (3.288, 3.338), (BATH_Y1 - STUD_W, BATH_Y1),
     ], start=1):
-        raked_x(sx0, sx1, FP_STUD0, FP_STUD1, Z_BTR_T, Z_BTR_T, z_fp_tr0, z_fp_tr1, f"PartFront_Stud_{idx:02d}", c_p_stud, L_PART_LGSF)
-
-    g = box((RP_STUD0, CAS_Y1, Z_FFL), (STUD_D, BATH_Y1 - CAS_Y1, TRACK_H), name="PartRight_BotTrack_ServiceWall", color=c_p_stud)
-    g.layer = L_PART_LGSF
-    raked_x(RP_STUD0, RP_STUD1, FP_STUD1, BATH_Y1,
-            z_joist_bot(FP_STUD1) - TRACK_H, z_joist_bot(BATH_Y1) - TRACK_H,
-            z_joist_bot(FP_STUD1), z_joist_bot(BATH_Y1), "PartRight_TopTrack_Raked", c_p_stud, L_PART_LGSF)
-    for idx, (sy0, sy1) in enumerate([(CAS_Y1, CAS_Y1 + STUD_W), (3.444, 3.494), (BATH_Y1 - STUD_W, BATH_Y1)], start=1):
         raked_x(RP_STUD0, RP_STUD1, sy0, sy1, Z_BTR_T, Z_BTR_T,
-                z_joist_bot(sy0) - TRACK_H, z_joist_bot(sy1) - TRACK_H, f"PartRight_ServiceStud_{idx:02d}", c_p_stud, L_PART_LGSF)
-    for idx, yc in enumerate([1.831, 2.231, 2.631, 3.031], start=1):
-        sy0, sy1 = yc - STUD_W/2, yc + STUD_W/2
-        raked_x(RP_STUD0, RP_STUD1, sy0, sy1, TRK_Z1, TRK_Z1,
-                z_joist_bot(sy0) - TRACK_H, z_joist_bot(sy1) - TRACK_H, f"PartRight_HeaderCripple_{idx:02d}", c_p_stud, L_PART_LGSF)
+                z_joist_bot(sy0) - TRACK_H, z_joist_bot(sy1) - TRACK_H, f"PartRight_Stud_{idx:02d}", c_p_stud, L_PART_LGSF)
 
-    g = box((RP_STUD0, FP_STUD1, PD_Z1), (STUD_D, CAS_Y1 - FP_STUD1, TRK_Z1 - PD_Z1), name="PocketDoor_TrackHeader", color=c_cassette)
+    # Front long partition wall (2100mm clear inside: 525mm service + 813mm pocket + 762mm doorway)
+    z_fp_b0, z_fp_b1 = z_joist_bot(FP_STUD0), z_joist_bot(FP_STUD1)
+    z_fp_t0, z_fp_t1 = z_fp_b0 - TRACK_H, z_fp_b1 - TRACK_H
+    g = box((BATH_X0, FP_STUD0, Z_FFL), (SRV_X1 - BATH_X0, STUD_D, TRACK_H), name="PartFront_BotTrack_ServiceWall", color=c_p_stud)
+    g.layer = L_PART_LGSF
+    raked_x(BATH_X0, RP_STUD0, FP_STUD0, FP_STUD1, z_fp_t0, z_fp_t1, z_fp_b0, z_fp_b1, "PartFront_TopTrack", c_p_stud, L_PART_LGSF)
+    for idx, (sx0, sx1) in enumerate([(BATH_X0, BATH_X0 + STUD_W), (0.507, 0.557), (SRV_X1 - STUD_W, SRV_X1)], start=1):
+        raked_x(sx0, sx1, FP_STUD0, FP_STUD1, Z_BTR_T, Z_BTR_T, z_fp_t0, z_fp_t1, f"PartFront_ServiceStud_{idx:02d}", c_p_stud, L_PART_LGSF)
+    for idx, xc in enumerate([0.994, 1.394, 1.794, 2.194], start=1):
+        raked_x(xc - STUD_W/2, xc + STUD_W/2, FP_STUD0, FP_STUD1, TRK_Z1, TRK_Z1, z_fp_t0, z_fp_t1, f"PartFront_HeaderCripple_{idx:02d}", c_p_stud, L_PART_LGSF)
+
+    # Pocket sliding door cassette & flush leaf (slid 50% left into pocket)
+    g = box((SRV_X1, FP_STUD0, PD_Z1), (RP_STUD0 - SRV_X1, STUD_D, TRK_Z1 - PD_Z1), name="PocketDoor_TrackHeader", color=c_cassette)
     g.layer = L_POCKET
     rail_t = 0.028
-    for side_lbl, rx0 in [("BathSide", RP_STUD0), ("MainSide", RP_STUD1 - rail_t)]:
-        for pi, py0 in enumerate([PD_Y1, PD_Y1 + 0.380, CAS_Y1 - 0.040], start=1):
-            g = box((rx0, py0, Z_FFL), (rail_t, 0.040, PD_Z1 - Z_FFL), name=f"PocketCassette_{side_lbl}_Post_{pi}", color=c_cassette)
+    for side_lbl, ry0 in [("MainSide", FP_STUD0), ("BathSide", FP_STUD1 - rail_t)]:
+        for pi, px0 in enumerate([SRV_X1, SRV_X1 + 0.386, PD_X0 - 0.040], start=1):
+            g = box((px0, ry0, Z_FFL), (0.040, rail_t, PD_Z1 - Z_FFL), name=f"PocketCassette_{side_lbl}_Post_{pi}", color=c_cassette)
             g.layer = L_POCKET
         for hi, hz in enumerate([0.350, 0.900, 1.450, 2.000], start=1):
-            g = box((rx0, PD_Y1 + 0.040, hz), (rail_t, (CAS_Y1 - 0.040) - (PD_Y1 + 0.040), 0.040),
+            g = box((SRV_X1 + 0.040, ry0, hz), ((PD_X0 - 0.040) - (SRV_X1 + 0.040), rail_t, 0.040),
                     name=f"PocketCassette_{side_lbl}_Rail_{hi}", color=c_cassette)
             g.layer = L_POCKET
 
-    g = box((RP_OSB_IN0, FP_STUD1, PD_Z0), (0.142, 0.018, PD_Z1 - PD_Z0), name="PocketDoor_ClosingJamb", color=c_jamb_tr)
+    g = box((RP_OSB_IN0, FP_OSB_OUT0, PD_Z0), (0.018, 0.142, PD_Z1 - PD_Z0), name="PocketDoor_ClosingJamb", color=c_jamb_tr)
     g.layer = L_POCKET
-    g = box((RP_OSB_IN0, PD_Y0, PD_Z1 - 0.018), (0.142, PD_Y1 - PD_Y0, 0.018), name="PocketDoor_HeadLining", color=c_jamb_tr)
+    g = box((PD_X0, FP_OSB_OUT0, PD_Z1 - 0.018), (PD_X1 - PD_X0, 0.142, 0.018), name="PocketDoor_HeadLining", color=c_jamb_tr)
     g.layer = L_POCKET
 
     door_t = 0.040
-    door_x0 = (RP_STUD0 + RP_STUD1 - door_t) / 2.0
-    door_y0 = PD_Y0 + 0.381
+    door_y0 = (FP_STUD0 + FP_STUD1 - door_t) / 2.0
+    door_x0 = PD_X0 - 0.381
+    lead_x = door_x0 + 0.762
     for name, pos, sz, col in [
-        ("PocketDoor_Leaf_762x1981", (door_x0, door_y0, PD_Z0 + 0.008), (door_t, 0.762, 1.981 - 0.012), c_door_lf),
-        ("PocketDoor_FlushPull_Bath", (door_x0 - 0.002, door_y0 + 0.055, 1.150), (0.004, 0.045, 0.120), c_pull),
-        ("PocketDoor_FlushPull_Main", (door_x0 + door_t - 0.002, door_y0 + 0.055, 1.150), (0.004, 0.045, 0.120), c_pull),
-        ("PocketDoor_EdgePull", (door_x0 + 0.012, door_y0 - 0.002, 1.175), (0.016, 0.004, 0.070), c_pull),
+        ("PocketDoor_Leaf_762x1981", (door_x0, door_y0, PD_Z0 + 0.008), (0.762, door_t, 1.981 - 0.012), c_door_lf),
+        ("PocketDoor_FlushPull_Main", (lead_x - 0.100, door_y0 - 0.002, 1.150), (0.045, 0.004, 0.120), c_pull),
+        ("PocketDoor_FlushPull_Bath", (lead_x - 0.100, door_y0 + door_t - 0.002, 1.150), (0.045, 0.004, 0.120), c_pull),
+        ("PocketDoor_EdgePull", (lead_x - 0.002, door_y0 + 0.012, 1.175), (0.004, 0.016, 0.070), c_pull),
     ]:
         g = box(pos, sz, name=name, color=col)
         g.layer = L_POCKET
 
-    for si, (sx0, sx1) in enumerate(vertical_sheet_spans(BATH_X0, RP_OSB_OUT1), start=1):
-        raked_x(sx0, sx1, FP_OSB_OUT0, FP_OSB_OUT1, Z_FFL, Z_FFL,
-                z_joist_bot(FP_OSB_OUT0), z_joist_bot(FP_OSB_OUT1), f"PartFront_OSB_Main_S{si:02d}", c_osb_int, L_PART_OSB)
-    raked_x(BATH_X0, BATH_X1, FP_OSB_IN0, FP_OSB_IN1, Z_FFL, Z_FFL,
-            z_joist_bot(FP_OSB_IN0), z_joist_bot(FP_OSB_IN1), "PartFront_OSB_Bath_S01", c_osb_int, L_PART_OSB)
+    # Vertical 18mm OSB3 sheets on both sides of both partitions
+    pd_hole_x = [(PD_X0, PD_X1, PD_Z0, PD_Z1)]
+    for side_lbl, oy0, x_end in [("Main", FP_OSB_OUT0, RP_OSB_OUT1), ("Bath", FP_OSB_IN0, BATH_X1)]:
+        zt0, zt1 = z_joist_bot(oy0), z_joist_bot(oy0 + OSB_T)
+        for si, (sx0, sx1) in enumerate(vertical_sheet_spans(BATH_X0, x_end), start=1):
+            for pi, (px0, px1, pz0, pz1) in enumerate(subtract_holes_2d([(sx0, sx1, Z_FFL, max(zt0, zt1))], pd_hole_x), start=1):
+                raked_x(px0, px1, oy0, oy0 + OSB_T, pz0, pz0, min(pz1, zt0), min(pz1, zt1),
+                        f"PartFront_OSB_{side_lbl}_S{si:02d}_P{pi}", c_osb_int, L_PART_OSB)
 
-    pd_hole = [(PD_Y0, PD_Y1, PD_Z0, PD_Z1)]
-    for side_lbl, ox0, y_start in [("Bath", RP_OSB_IN0, BATH_Y0), ("Main", RP_OSB_OUT0, FP_OSB_OUT1)]:
-        for si, (sy0, sy1) in enumerate(vertical_sheet_spans(y_start, BATH_Y1), start=1):
-            for pi, (py0, py1, pz0, pz1) in enumerate(subtract_holes_2d([(sy0, sy1, Z_FFL, z_joist_bot(sy0))], pd_hole), start=1):
-                raked_x(ox0, ox0 + OSB_T, py0, py1, pz0, pz0,
-                        min(pz1, z_joist_bot(py0)), min(pz1, z_joist_bot(py1)),
-                        f"PartRight_OSB_{side_lbl}_S{si:02d}_P{pi}", c_osb_int, L_PART_OSB)
+    for si, (sy0, sy1) in enumerate(vertical_sheet_spans(FP_OSB_OUT1, BATH_Y1), start=1):
+        raked_x(RP_OSB_OUT0, RP_OSB_OUT1, sy0, sy1, Z_FFL, Z_FFL,
+                z_joist_bot(sy0), z_joist_bot(sy1), f"PartRight_OSB_Main_S{si:02d}", c_osb_int, L_PART_OSB)
+    raked_x(RP_OSB_IN0, RP_OSB_IN1, BATH_Y0, BATH_Y1, Z_FFL, Z_FFL,
+            z_joist_bot(BATH_Y0), z_joist_bot(BATH_Y1), "PartRight_OSB_Bath_S01", c_osb_int, L_PART_OSB)
 
+    # Partition skirting on both faces
     for sname, spos, ssize in [
-        ("Skirting_PartFront_Main",       (BATH_X0 + SK_T, FP_OSB_OUT0 - SK_T, SK_Z0), (RP_OSB_OUT1 + SK_T - (BATH_X0 + SK_T), SK_T, SK_H)),
-        ("Skirting_PartFront_Bath",       (BATH_X0 + SK_T, BATH_Y0, SK_Z0), (BATH_X1 - (BATH_X0 + SK_T), SK_T, SK_H)),
-        ("Skirting_PartRight_Main_Front", (RP_OSB_OUT1, FP_OSB_OUT0, SK_Z0), (SK_T, PD_Y0 - FP_OSB_OUT0, SK_H)),
-        ("Skirting_PartRight_Main_Rear",  (RP_OSB_OUT1, PD_Y1, SK_Z0), (SK_T, (INT_Y1 - SK_T) - PD_Y1, SK_H)),
-        ("Skirting_PartRight_Bath_Rear",  (RP_OSB_IN0 - SK_T, PD_Y1, SK_Z0), (SK_T, (INT_Y1 - SK_T) - PD_Y1, SK_H)),
+        ("Skirting_PartFront_Main_L", (INT_X0 + SK_T, FP_OSB_OUT0 - SK_T, SK_Z0), (PD_X0 - (INT_X0 + SK_T), SK_T, SK_H)),
+        ("Skirting_PartFront_Main_R", (PD_X1, FP_OSB_OUT0 - SK_T, SK_Z0), ((RP_OSB_OUT1 + SK_T) - PD_X1, SK_T, SK_H)),
+        ("Skirting_PartFront_Bath_L", (INT_X0 + SK_T, BATH_Y0, SK_Z0), (PD_X0 - (INT_X0 + SK_T), SK_T, SK_H)),
+        ("Skirting_PartRight_Main",   (RP_OSB_OUT1, FP_OSB_OUT0, SK_Z0), (SK_T, (INT_Y1 - SK_T) - FP_OSB_OUT0, SK_H)),
+        ("Skirting_PartRight_Bath",   (RP_OSB_IN0 - SK_T, BATH_Y0, SK_Z0), (SK_T, (INT_Y1 - SK_T) - BATH_Y0, SK_H)),
     ]:
         g = box(spos, ssize, name=sname, color=c_skirt)
         g.layer = L_SKIRT
