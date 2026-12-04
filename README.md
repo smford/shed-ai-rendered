@@ -33,6 +33,7 @@ Component-level 3D parametric architectural model of an **`8000 × 4000 × 3000 
 ---
 
 ## Repository Contents
+- [`PROMPT.md`](PROMPT.md) — Updated master CIAT 3D BIM/CAD build prompt with verified coordinates and re-oriented bathroom specification.
 - [`uk-garden-outbuilding.igz`](uk-garden-outbuilding.igz) — Native IngeTrazo 3D BIM/CAD model (plain JSON format for Git version control, with 26 BIM layers and 927 component groups).
 - [`docs/SPECIFICATION_AND_COMPLIANCE.md`](docs/SPECIFICATION_AND_COMPLIANCE.md) — Complete CIAT dimensional verification table, 26-layer BIM schedule, Bill of Quantities / Material Schedule, thermal build-ups, and UK Building Regulations compliance report (Parts A, B, F, K, L, M & `< 30 m²` threshold).
 - [`exports/uk-garden-outbuilding.glb`](exports/uk-garden-outbuilding.glb) — Full 3D glTF binary export with materials and glazing transparency.
