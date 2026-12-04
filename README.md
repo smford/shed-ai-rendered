@@ -33,9 +33,8 @@ Component-level 3D parametric architectural model of an **`8000 × 4000 × 3000 
 ---
 
 ## Repository Contents
+- [`uk-garden-outbuilding.igz`](uk-garden-outbuilding.igz) — Native IngeTrazo 3D BIM/CAD model (plain JSON format for Git version control, with 26 BIM layers and 927 component groups).
 - [`docs/SPECIFICATION_AND_COMPLIANCE.md`](docs/SPECIFICATION_AND_COMPLIANCE.md) — Complete CIAT dimensional verification table, 26-layer BIM schedule, Bill of Quantities / Material Schedule, thermal build-ups, and UK Building Regulations compliance report (Parts A, B, F, K, L, M & `< 30 m²` threshold).
 - [`exports/uk-garden-outbuilding.glb`](exports/uk-garden-outbuilding.glb) — Full 3D glTF binary export with materials and glazing transparency.
 - [`scripts/build_outbuilding_ingetrazo.py`](scripts/build_outbuilding_ingetrazo.py) — Self-contained parametric Python script to regenerate the complete 26-layer model inside IngeTrazo.
 - [`docs/renders/`](docs/renders/) — High-resolution exterior, interior, elevation, and plan-cutaway renders exported directly from IngeTrazo.
-
-> **Note on Native `.igz` Document Saving:** The live IngeTrazo window currently has MCP bridge saving disabled (`saving_allowed: false`). To save the native `.igz` file directly into this repository, press `Cmd+S` in IngeTrazo (or enable *"Allow the agent to save the document"* in IngeTrazo's AI tab) and save to `uk-garden-outbuilding.igz`.
