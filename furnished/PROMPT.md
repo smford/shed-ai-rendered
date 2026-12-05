@@ -88,10 +88,10 @@ Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modelle
    * **Front partition wall** (`142mm` overall thickness, `Y = 2389` to `2531`, spanning `X = 269` to `2511`; bathroom inner face along `Y = 2531`).
    * **Right return partition wall** (`142mm` overall thickness, `X = 2369` to `2511`, spanning `Y = 2407` to `3731`; bathroom inner face along `X = 2369`).
    * Frame with `106mm` LGSF studs at **`400mm` centres** (raked to the `4.0°` roof joists), clad both sides with `18mm` vertical butt-jointed light-brown OSB3 sheets (`142mm` overall partition thickness), and finish both sides with `18 × 145mm` plywood skirting.
-2. Integrate a **`762mm` (`2ft 6in`) wide × `1981mm` high** pocket sliding door cassette inside the **`2100mm` front partition wall (`Y = 2389..2531`)**:
-   * **Solid service-run stud wall (left end, meeting the left external wall):** `X = 269` to `794` (**`525mm`** solid stud wall for plumbing, extract, and electrical service runs).
-   * **Pocket door steel cassette (centre):** `X = 794` to `1607` (`813mm`, housing the sliding door leaf as it slides left into the wall).
-   * **Clear pocket doorway (right end, opening directly into main workshop):** `X = 1607` to `2369` (`762mm` wide) × `Z = 231` to `2212` (`1981mm` high).
+2. Integrate an **`838mm` (`2ft 9in`) wide × `1981mm` high** Part M4(1)/M4(2)-compliant pocket sliding door cassette inside the **`2100mm` front partition wall (`Y = 2389..2531`)**:
+   * **Solid service-run stud wall (left end, meeting the left external wall):** `X = 269` to `642` (**`373mm`** solid stud wall for plumbing, extract, and electrical service runs).
+   * **Pocket door steel cassette (centre):** `X = 642` to `1531` (`889mm`, housing the sliding door leaf as it slides left into the wall).
+   * **Clear pocket doorway (right end, opening directly into main workshop):** `X = 1531` to `2369` (`838mm` nominal opening → `~800–818mm` usable clear width ≥ `750mm` M4(1) & `775mm` M4(2)) × `Z = 231` to `2212` (`1981mm` high).
 3. **STOP & DELIVER SHELL SUMMARY:** Present the complete shell dimensional verification table, material quantities, and UK Building Regulations compliance summary (Parts A, B, F, K, L & `< 30 m²` threshold).
 
 ### Task 8: Furnished Bathroom Sanitaryware (Sleeping-Accommodation / M4(1) / Part G / Part F Compliant)
@@ -103,11 +103,11 @@ Model all three bathroom fixtures inside the `2100mm (X: 269..2369) × 1200mm (Y
 2. **Back-to-Wall WC + Concealed `80mm` Dual-Flush Cistern (Right Partition Wall `X = 2369`, Centerline `Y = 3251`):**
    * Slimline `80mm` concealed steel frame & `4/2.6 L` Part G dual-flush cistern housed inside the `106mm` Right partition stud cavity (`X = 2397..2477`), with chrome dual-flush plate at `Z = 1231..1391`.
    * Short-projection `520 × 360 × 420mm` ceramic back-to-wall pan (`X = 1849..2369`, `Y = 3071..3431`), verifying **`780mm`** frontal clearance (`≥ 750mm` M4(1)), **`480mm`** rear side clearance (`≥ 450mm` M4(1)), and **`460mm`** clearance to vanity front (`≥ 450mm` M4(1)).
-3. **Compact Floor-Standing Vanity Unit & Ceramic Hand Basin (`450 × 260mm`, Front Partition Wall `Y = 2531`, `X = 1115..1565`):**
-   * Floor-standing slimline cabinet (`Y = 2531..2791`, zero deep bolts into pocket cassette) topped by gloss white moulded ceramic basin (rim **`820mm`** above FFL, `Z = 1051`), Part G `≤ 6 L/min` mono mixer tap, and `450 × 650mm` framed mirror.
+3. **Compact Floor-Standing Vanity Unit & Ceramic Hand Basin (`400 × 260mm`, Front Partition Wall `Y = 2531`, `X = 1100..1500`):**
+   * Floor-standing slimline cabinet (`Y = 2531..2791`, `31mm` clear margin each side between shower glass `X = 1069` and `838mm` doorway `X = 1531`; zero deep bolts into pocket cassette) topped by gloss white moulded ceramic basin (rim **`820mm`** above FFL, `Z = 1051`), Part G `≤ 6 L/min` mono mixer tap, and `400 × 650mm` framed mirror.
    * Verify **`940mm`** clear standing space in front of basin (`≥ 700mm` BS 6465-2) and zero intrusion into the `750 × 900mm` M4(1) WC activity zone.
 4. **Part F Mechanical Extract Fan (`15 L/s`) & Door Undercut:**
    * `150 × 150mm` axial extract fan on rear external wall (`X = 1700`, `Y = 3731`, `Z = 2331`, `631mm` clear of shower → BS 7671 Outside Zones) with `100mm` wall duct and external anthracite gravity cowl (`Y = 4000..4040`).
-   * Pocket door leaf bottom raised to **`10mm` undercut** (`762 × 10 = 7620 mm² ≥ 7600 mm²` Part F minimum).
+   * Pocket door leaf bottom set to **`10mm` undercut** (`838 × 10 = 8380 mm² ≥ 7600 mm²` Part F minimum).
    * Trim bathroom skirting cleanly around shower tray, vanity cabinet, and WC pan.
-5. **STOP & REPORT:** Confirm all M4(1), Part G, Part F, Part K, Part P, and BS 6465-2 clearances, and flag any whole-building future habitable conversion items (e.g., `838mm` pocket door option if non-flush stop is used, Part B wall/ceiling fire rating, Part H foul/BRE 365 drainage, and M4(1) level external landing).
+5. **STOP & REPORT:** Confirm all M4(1)/M4(2), Part G, Part F, Part K, Part P, and BS 6465-2 clearances, and flag whole-building future habitable conversion items (Part B wall/ceiling fire rating, Part H foul/BRE 365 drainage, M4(1) level external landing, and Part O overheating).

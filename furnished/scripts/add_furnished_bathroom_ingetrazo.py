@@ -2,13 +2,11 @@
 Furnished Phase — UK Building Regulations Sleeping-Accommodation Compliant Bathroom Fit-Out
 ===========================================================================================
 Adds layers 27-30 onto the base UK Garden Outbuilding IngeTrazo model:
+  - 26_Bathroom_Pocket_Door  : Upgraded to 838 mm (2'9") Part M4(1)/M4(2) pocket sliding door (373 mm left service wall + 889 mm cassette + 838 mm doorway, 10 mm Part F undercut = 8380 mm2)
   - 27_Bath_Shower_Enclosure : 1200 x 800 mm low-profile tray, 8 mm Part K sliding glass, TMV2/3 mixer & rain head
   - 28_Bath_WC_Suite         : 520 x 360 x 420 mm back-to-wall pan + 80 mm concealed dual-flush cistern in 106 mm cavity
-  - 29_Bath_Hand_Basin       : 450 x 260 mm floor-standing vanity & ceramic basin (820 mm rim), <=6 L/min tap, mirror
+  - 29_Bath_Hand_Basin       : 400 x 260 mm floor-standing vanity & ceramic basin (820 mm rim, 31 mm margin each side), <=6 L/min tap, mirror
   - 30_Bath_Services_PartF   : 15 L/s rear-wall extract fan (BS 7671 Outside Zones), 100 mm duct & anthracite ext cowl
-
-Also trims bathroom skirting cleanly around shower tray, vanity, and WC pan, and sets pocket door undercut to 10 mm
-(762 x 10 = 7620 mm2 >= 7600 mm2 Approved Document F minimum).
 """
 
 import math
@@ -165,19 +163,19 @@ def add_furnished_bathroom():
                      Z_FFL + WC_H, Z_FFL + WC_H + 0.024, name="WC_SoftClose_SeatLid", color=c_seat)
     g_seat.layer = L_WC
 
-    # 3. Compact Floor-Standing Vanity & Hand Basin (450 x 260 mm, rim 820 mm above FFL)
-    VB_X0, VB_X1, VB_Y0, VB_Y1 = 1.115, 1.565, BATH_Y0, 2.791
+    # 3. Compact Floor-Standing Vanity & Hand Basin (400 x 260 mm, X = 1.100..1.500, rim 820 mm above FFL)
+    VB_X0, VB_X1, VB_Y0, VB_Y1 = 1.100, 1.500, BATH_Y0, 2.791
     VB_Z_CAB1, VB_Z_RIM = Z_FFL + 0.760, Z_FFL + 0.820
-    add_box((VB_X0 + 0.010, VB_Y0, Z_FFL), (0.430, 0.225, 0.060), "Basin_Vanity_Plinth", c_frame, L_BASIN)
-    add_box((VB_X0, VB_Y0, Z_FFL + 0.060), (0.450, 0.242, 0.700), "Basin_Vanity_Carcass", c_vanity, L_BASIN)
-    add_box((VB_X0 + 0.004, VB_Y0 + 0.242, Z_FFL + 0.064), (0.442, 0.018, 0.692), "Basin_Vanity_Door", (0.31, 0.33, 0.36, 1.0), L_BASIN)
-    add_box((VB_X1 - 0.045, VB_Y0 + 0.260, Z_FFL + 0.560), (0.014, 0.022, 0.140), "Basin_Vanity_Handle", c_chrome, L_BASIN)
+    add_box((VB_X0 + 0.010, VB_Y0, Z_FFL), (0.380, 0.225, 0.060), "Basin_Vanity_Plinth", c_frame, L_BASIN)
+    add_box((VB_X0, VB_Y0, Z_FFL + 0.060), (0.400, 0.242, 0.700), "Basin_Vanity_Carcass", c_vanity, L_BASIN)
+    add_box((VB_X0 + 0.004, VB_Y0 + 0.242, Z_FFL + 0.064), (0.392, 0.018, 0.692), "Basin_Vanity_Door", (0.31, 0.33, 0.36, 1.0), L_BASIN)
+    add_box((VB_X1 - 0.042, VB_Y0 + 0.260, Z_FFL + 0.560), (0.014, 0.022, 0.140), "Basin_Vanity_Handle", c_chrome, L_BASIN)
 
-    add_box((VB_X0, VB_Y0, VB_Z_CAB1), (0.450, 0.260, 0.022), "Basin_Ceramic_Floor", c_ceramic, L_BASIN)
-    add_box((VB_X0, VB_Y0, VB_Z_CAB1 + 0.022), (0.450, 0.065, 0.038), "Basin_Rim_TapDeck", c_ceramic, L_BASIN)
-    add_box((VB_X0, VB_Y1 - 0.026, VB_Z_CAB1 + 0.022), (0.450, 0.026, 0.038), "Basin_Rim_Front", c_ceramic, L_BASIN)
-    add_box((VB_X0, VB_Y0 + 0.065, VB_Z_CAB1 + 0.022), (0.038, 0.169, 0.038), "Basin_Rim_Left", c_ceramic, L_BASIN)
-    add_box((VB_X1 - 0.038, VB_Y0 + 0.065, VB_Z_CAB1 + 0.022), (0.038, 0.169, 0.038), "Basin_Rim_Right", c_ceramic, L_BASIN)
+    add_box((VB_X0, VB_Y0, VB_Z_CAB1), (0.400, 0.260, 0.022), "Basin_Ceramic_Floor", c_ceramic, L_BASIN)
+    add_box((VB_X0, VB_Y0, VB_Z_CAB1 + 0.022), (0.400, 0.065, 0.038), "Basin_Rim_TapDeck", c_ceramic, L_BASIN)
+    add_box((VB_X0, VB_Y1 - 0.026, VB_Z_CAB1 + 0.022), (0.400, 0.026, 0.038), "Basin_Rim_Front", c_ceramic, L_BASIN)
+    add_box((VB_X0, VB_Y0 + 0.065, VB_Z_CAB1 + 0.022), (0.035, 0.169, 0.038), "Basin_Rim_Left", c_ceramic, L_BASIN)
+    add_box((VB_X1 - 0.035, VB_Y0 + 0.065, VB_Z_CAB1 + 0.022), (0.035, 0.169, 0.038), "Basin_Rim_Right", c_ceramic, L_BASIN)
 
     vb_xc = (VB_X0 + VB_X1) / 2.0
     g_bw = revolve([(0.024, 0.0), (0.024, 0.005)], name="Basin_Chrome_Waste", color=c_chrome, segments=20)
@@ -188,8 +186,8 @@ def add_furnished_bathroom():
     g_tap.layer = L_BASIN
     add_box((vb_xc - 0.010, VB_Y0 + 0.045, VB_Z_RIM + 0.088), (0.020, 0.095, 0.014), "Basin_MonoMixer_Spout", c_chrome, L_BASIN)
     add_box((vb_xc - 0.008, VB_Y0 + 0.032, VB_Z_RIM + 0.125), (0.016, 0.070, 0.008), "Basin_MonoMixer_Lever", c_chrome, L_BASIN)
-    add_box((VB_X0, VB_Y0, Z_FFL + 1.020), (0.450, 0.016, 0.650), "Basin_Mirror_Frame", c_frame, L_BASIN)
-    g_mir = box((VB_X0 + 0.012, VB_Y0 + 0.014, Z_FFL + 1.032), (0.426, 0.005, 0.626),
+    add_box((VB_X0, VB_Y0, Z_FFL + 1.020), (0.400, 0.016, 0.650), "Basin_Mirror_Frame", c_frame, L_BASIN)
+    g_mir = box((VB_X0 + 0.012, VB_Y0 + 0.014, Z_FFL + 1.032), (0.376, 0.005, 0.626),
                 name="Basin_Mirror_Glass", color=(c_mirror_rgb[0], c_mirror_rgb[1], c_mirror_rgb[2], 1.0))
     g_mir.material = {"color": c_mirror_rgb, "opacity": 0.85}
     g_mir.layer = L_BASIN
