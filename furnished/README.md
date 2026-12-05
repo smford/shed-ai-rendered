@@ -10,7 +10,7 @@ This directory contains a dedicated copy of the `8000 × 4000 × 3000 mm` UK gar
 
 ---
 
-## Visual Verification Plates (**1,112 Component Groups across 35 BIM Layers**)
+## Visual Verification Plates (**1,129 Component Groups across 36 BIM Layers**)
 
 | Living, Dining & `2400 mm` Galley Kitchen | Double Bedroom (`9.04 m²`, UK Double Bed) |
 | :---: | :---: |
@@ -20,9 +20,13 @@ This directory contains a dedicated copy of the `8000 × 4000 × 3000 mm` UK gar
 | :---: | :---: |
 | ![Living Sofa View](docs/renders/09_living_sofa_view.png) | ![Bathroom Eye Level](docs/renders/04_bathroom_eye_level.png) |
 
-| Bathroom WC & Concealed Flush Plate | Bathroom 3D Cutaway (`838 mm` Pocket Door) |
+| Bathroom WC & Concealed Flush Plate | `80 L` Slimline Unvented Cylinder & Part G3 Safety Group |
 | :---: | :---: |
-| ![Bathroom WC](docs/renders/05_bathroom_wc_view.png) | ![Bathroom 3D Cutaway](docs/renders/02_bathroom_3d_cutaway.png) |
+| ![Bathroom WC](docs/renders/05_bathroom_wc_view.png) | ![80L Cylinder & G3 Tundish](docs/renders/10_kitchen_hot_water_g3.png) |
+
+| Rear Exterior Services (Part F Cowls & G3 `22 mm` Copper Discharge) | Bathroom 3D Cutaway (`838 mm` Pocket Door) |
+| :---: | :---: |
+| ![Rear Exterior Services](docs/renders/11_rear_services_g3_partf.png) | ![Bathroom 3D Cutaway](docs/renders/02_bathroom_3d_cutaway.png) |
 
 ---
 
@@ -45,7 +49,7 @@ This directory contains a dedicated copy of the `8000 × 4000 × 3000 mm` UK gar
 | **Approved Doc B** *(Fire Detection — BS 5839-6)* | Interlinked mains Grade D1 Category LD2 alarms | Layer `35_PartB_Fire_Detection_LD2`: 1× Kitchen Heat Alarm + 1× Living Optical Smoke Alarm + 1× Bedroom Optical Smoke Alarm | PASS |
 | **Approved Doc B** *(Surface Spread of Flame)* | `Euroclass C-s3,d2` wall/ceiling linings in habitable rooms `> 4 m²` | Raw OSB3 (`D-s2,d0`) passes inside `2.52 m²` bathroom; apply certified **clear Class B/C intumescent lacquer** to living/bedroom OSB3 (or plasterboard) on conversion | ACTION ON CONVERSION |
 | **Approved Doc F** *(Ventilation)* | Kitchen `≥ 30 L/s` externally ducted hood (or `60 L/s` fan); Bathroom `≥ 15 L/s`; `≥ 7600 mm²` door undercuts | `30 L/s` kitchen hood (`700 mm` above hob) & `15 L/s` bathroom fan both duct straight out rear wall to anthracite cowls; **`10 mm` undercuts** on both `838 mm` doors (**`8,380 mm²`** each) + 7 front trickle vents | PASS |
-| **Approved Doc G** *(Sanitation & Water Efficiency)* | Dedicated kitchen sink (cold drinking + hot water), `≤ 125 L/person/day`, TMV scald control | Dedicated kitchen sink + dual-flush `4 / 2.6 L` WC + `≤ 6 L/min` aerated taps + TMV2/3 thermostatic shower mixer | PASS |
+| **Approved Doc G / G3** *(Hot Water & Sanitation)* | Dedicated kitchen sink, `≤ 125 L/person/day`, TMV scald control, G3 unvented safety group (`> 15 L`) | **Layer `36_HotWater_Unvented_80L_G3`:** `80 L` horizontal slimline electric unvented cylinder (`3 kW / 16 A`, `~140 L` mixed shower capacity), `8 L` potable expansion vessel, PRV manifold, visible air-gap tundish & `22 mm` copper D2 rear discharge (`Z = 140 mm` wall-turned elbow) + TMV2/3 shower mixer *(requires G3-certified installer)* | PASS |
 | **Approved Doc K** *(Glazing Safety)* | Safety glazing in low-level windows, doors & shower enclosures | Part K safety glass on French doors, `195 mm`-sill windows, and `8 mm` toughened sliding shower enclosure | PASS |
 | **Approved Doc M4(1) / M4(2)** *(Visitable Access)* | `≥ 750 mm` clear internal doors, outward/sliding WC door, `≥ 750 mm` WC frontal & `≥ 450 mm` side clearance, step-free entrance approach | `838 mm` doors (`~800–818 mm` clear) on bathroom & bedroom; WC has **`780 mm`** frontal, **`480 mm`** rear, and **`460 mm`** vanity clearances; pair `22 mm` French door threshold with external ramped landing (`≤ 1:12`) on conversion | PASS |
 | **Approved Doc P / BS 7671** *(Sec. 701 Electrical Zones)* | Non-IPX4 accessories `> 600 mm` outside shower | Bathroom extract fan sited **`631 mm`** clear of shower (**Outside Zones**); `373 mm` solid left service wall | PASS |
@@ -54,9 +58,10 @@ This directory contains a dedicated copy of the `8000 × 4000 × 3000 mm` UK gar
 ---
 
 ## Contents
-- [`uk-garden-outbuilding.igz`](uk-garden-outbuilding.igz) — Live IngeTrazo furnished Granny Annex model (**35 BIM layers, 1,112 component groups**).
-- [`PROMPT.md`](PROMPT.md) — Complete master build prompt including Tasks 8 & 9.
+- [`uk-garden-outbuilding.igz`](uk-garden-outbuilding.igz) — Live IngeTrazo furnished Granny Annex model (**36 BIM layers, 1,129 component groups**).
+- [`PROMPT.md`](PROMPT.md) — Complete master build prompt including Tasks 8 & 9 (plus Option 1 `80 L` G3 hot water).
 - [`exports/uk-garden-outbuilding-furnished.glb`](exports/uk-garden-outbuilding-furnished.glb) — Exported 3D glTF binary model.
 - [`scripts/add_furnished_bathroom_ingetrazo.py`](scripts/add_furnished_bathroom_ingetrazo.py) — Standalone bathroom sanitaryware script.
 - [`scripts/add_furnished_annex_living_bedroom_ingetrazo.py`](scripts/add_furnished_annex_living_bedroom_ingetrazo.py) — Standalone Option 1 bedroom partition, `2400 mm` galley kitchen, living/dining & Part B LD2 alarm script.
+- [`scripts/add_hot_water_g3_80l_ingetrazo.py`](scripts/add_hot_water_g3_80l_ingetrazo.py) — Standalone Option 1 `80 L` slimline unvented hot water cylinder & Approved Document G3 safety assembly script.
 - [`docs/renders/`](docs/renders/) — Complete suite of plan cutaways, 3D dollhouse cutaway, and eye-level interior verification renders.
