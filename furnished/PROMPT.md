@@ -110,4 +110,21 @@ Model all three bathroom fixtures inside the `2100mm (X: 269..2369) × 1200mm (Y
    * `150 × 150mm` axial extract fan on rear external wall (`X = 1700`, `Y = 3731`, `Z = 2331`, `631mm` clear of shower → BS 7671 Outside Zones) with `100mm` wall duct and external anthracite gravity cowl (`Y = 4000..4040`).
    * Pocket door leaf bottom set to **`10mm` undercut** (`838 × 10 = 8380 mm² ≥ 7600 mm²` Part F minimum).
    * Trim bathroom skirting cleanly around shower tray, vanity cabinet, and WC pan.
-5. **STOP & REPORT:** Confirm all M4(1)/M4(2), Part G, Part F, Part K, Part P, and BS 6465-2 clearances, and flag whole-building future habitable conversion items (Part B wall/ceiling fire rating, Part H foul/BRE 365 drainage, M4(1) level external landing, and Part O overheating).
+5. **STOP & REPORT:** Confirm all M4(1)/M4(2), Part G, Part F, Part K, Part P, and BS 6465-2 clearances.
+
+### Task 9: Option 1 Granny Annex Fit-Out — Double Bedroom, Rear Galley Kitchen, Living/Dining & Part B LD2 Fire Detection
+1. **Acoustic Bedroom Partition Wall & Inward-Swinging `838mm` Hinged Door (`X = 5030..5130`, `Y = 256..3731`):**
+   * `100mm` acoustic partition (`18mm` vertical butt-jointed `#C8A26E` OSB3 + `64mm` studs @ `400mm` c/c & acoustic Rockwool + `18mm` OSB3), raked at `4.0°` to the underside of the roof joists, landing cleanly on the solid front structural pier (`X = 5000..5350`, zero window/clerestory clash).
+   * Inward-swinging `838 × 1981mm` solid-core hinged bedroom door (`Y = 360..1198`, `10mm` Part F undercut = `8380 mm²`), resting cleanly against the `870mm` front wall strip (`X = 5130..6000`, `32mm` clear of the Right Front Part B escape window).
+   * Trim front/rear wall skirting and install `18 × 145mm` plywood skirting on both sides of the bedroom partition.
+2. **Double Bedroom (`2601 × 3475mm = 9.04 m²`, `X = 5130..7731`, `Y = 256..3731`):**
+   * UK Double Bed (`1450 × 2000mm` frame, `1350 × 1900mm` mattress) with headboard on the rear wall (`Y = 3731`), leaving **`575mm` walk-around space + `450 × 400mm` bedside tables on BOTH sides** and **`1475mm`** clear space at the foot of the bed.
+   * `1200 × 550 × 2100mm` double wardrobe against the right wall (`X = 7181..7731`, `Y = 320..1520`, `181mm` clear of the Right Front Part B escape window).
+3. **`2400mm` Linear Rear Galley Kitchen (`X = 2511..5030`, `Y = 3131..3731`, back-to-back with Bathroom):**
+   * 4 × `600mm` standard UK modules: `600mm` Sink Base (directly adjacent to the `X = 2511` bathroom plumbing wall, Part G cold drinking water + hot mixer) → `600mm` Prep/Drawers → `600mm` Built-in Electric Single Oven + Induction Hob + **Part F `30 L/s` externally ducted cooker hood (`700mm` above hob, `125mm` duct straight through rear wall to anthracite exterior cowl)** → `600mm` Tall Fridge-Freezer (`1980mm` high).
+   * Two `600 × 320 × 720mm` upper wall cabinets + `500mm` splashback; **`2875mm`** clear floor space in front of kitchen units.
+4. **Open-Plan Living & Dining Area (`X = 269..5030`, `Y = 256..3131`):**
+   * `1800 × 860mm` 2-seater sofa against left wall (`X = 289..1129`, `Y = 460..2260`), `500 × 900mm` oak coffee table, wall-mounted `43"` TV + `1200 × 300mm` floating media console on the solid bedroom partition wall (`X = 5030`, `Y = 1450..2650`), and `900 × 750mm` 2-person dining table + 2 chairs (`X = 3250..4150`, `Y = 1650..2400`) maintaining `1200+ mm` clear circulation from the French doors to the bathroom and bedroom.
+5. **Part B Fire Detection (BS 5839-6 Grade D1, Category LD2):**
+   * Model 3 interlinked mains-powered ceiling/joist alarms: 1× Kitchen Heat Alarm (`X = 3400, Y = 2950`), 1× Living Optical Smoke Alarm (`X = 2800, Y = 1450`), 1× Bedroom Optical Smoke Alarm (`X = 6400, Y = 1450`).
+6. **STOP & REPORT:** Verify all clearances, Part B inner-room egress, Part F `30 L/s` kitchen & `15 L/s` bathroom extract, Part G sanitation, and M4(1) doors.
