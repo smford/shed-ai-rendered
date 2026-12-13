@@ -6,7 +6,14 @@
   <title>UK Garden Outbuilding — 3D Parametric BIM/CAD Showcase</title>
   <meta name="description" content="8000 × 4000 × 3000 mm UK Garden Outbuilding (Workshop, Home Gym & future Granny Annex) 3D parametric BIM/CAD model built in IngeTrazo.">
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -19,7 +26,7 @@
         </div>
       </div>
       <nav class="header-nav" aria-label="Primary">
-        <a href="#viewer-3d">3D Model</a>
+        <a href="#viewer-3d">3D Walkthrough</a>
         <a href="#gallery">Renders</a>
         <a href="#specs">Compliance</a>
         <a class="nav-repo" href="https://github.com/smford/shed-ai-rendered" target="_blank" rel="noopener">GitHub Repo</a>
@@ -40,7 +47,7 @@
             Euroclass A1 non-combustible Anthracite steel boundary walls, and a complete future sleeping-accommodation simulation.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#viewer-3d">Explore Interactive 3D</a>
+            <a class="btn btn-primary" href="#viewer-3d">Explore Outside &amp; Inside 3D</a>
             <a class="btn btn-secondary" href="https://github.com/smford/shed-ai-rendered/blob/main/docs/SPECIFICATION_AND_COMPLIANCE.md" target="_blank" rel="noopener">Full CIAT Spec</a>
           </div>
         </div>
@@ -89,8 +96,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Interactive WebGL Viewer</p>
-            <h2>Inspect Both 3D Models in Your Browser</h2>
+            <p class="eyebrow">Interactive WebGL 3D Viewer &amp; Room Walkthrough</p>
+            <h2>Explore Outside, Cutaway &amp; Person-Height Room Views</h2>
           </div>
           <div class="segmented" role="tablist" aria-label="Choose 3D model variant">
             <button
@@ -99,10 +106,7 @@
               id="tab-furnished-3d"
               class="seg-btn is-active"
               aria-selected="true"
-              data-model-src="./furnished/exports/uk-garden-outbuilding-furnished.glb"
-              data-model-poster="./furnished/docs/renders/08_annex_3d_dollhouse.png"
-              data-model-label="Furnished Granny Annex Simulation (36 BIM Layers · 1,129 Components)"
-              data-model-download="./furnished/exports/uk-garden-outbuilding-furnished.glb"
+              data-model-variant="furnished"
             >
               Furnished Granny Annex
             </button>
@@ -112,10 +116,7 @@
               id="tab-shell-3d"
               class="seg-btn"
               aria-selected="false"
-              data-model-src="./exports/uk-garden-outbuilding.glb"
-              data-model-poster="./docs/renders/01_exterior_front_iso.png"
-              data-model-label="Unfurnished Shell &amp; Core (26 BIM Layers · 927 Components)"
-              data-model-download="./exports/uk-garden-outbuilding.glb"
+              data-model-variant="shell"
             >
               Unfurnished Shell
             </button>
@@ -123,24 +124,42 @@
         </div>
 
         <div class="viewer-shell">
-          <model-viewer
-            id="outbuilding-viewer"
-            src="./furnished/exports/uk-garden-outbuilding-furnished.glb"
-            poster="./furnished/docs/renders/08_annex_3d_dollhouse.png"
-            alt="Interactive 3D model of the UK garden outbuilding"
-            camera-controls
-            touch-action="pan-y"
-            shadow-intensity="0.8"
-            exposure="1.05"
-            camera-orbit="-38deg 68deg 11.5m"
-            field-of-view="38deg"
-          ></model-viewer>
-          <div class="viewer-bar">
-            <p id="viewer-caption">Furnished Granny Annex Simulation (36 BIM Layers · 1,129 Components)</p>
-            <div class="viewer-controls">
+          <div class="viewer-toolbar">
+            <div class="mode-group" role="tablist" aria-label="Choose viewing mode">
+              <button type="button" role="tab" class="mode-btn is-active" aria-selected="true" data-view-mode="outside">
+                Outside
+              </button>
+              <button type="button" role="tab" class="mode-btn" aria-selected="false" data-view-mode="cutaway">
+                Inside Cutaway
+              </button>
+              <button type="button" role="tab" class="mode-btn" aria-selected="false" data-view-mode="inside">
+                Inside (Person Eye-Level)
+              </button>
+            </div>
+            <div class="viewer-quick-toggles">
+              <button type="button" class="btn-chip" id="toggle-roof" aria-pressed="false">Hide Roof</button>
               <button type="button" class="btn-chip" id="reset-camera">Reset View</button>
               <a class="btn-chip" id="download-glb" href="./furnished/exports/uk-garden-outbuilding-furnished.glb" download>Download .GLB</a>
             </div>
+          </div>
+
+          <div class="preset-strip" id="preset-strip" aria-label="Room and exterior camera viewpoints"></div>
+
+          <div class="canvas-stage" id="canvas-stage">
+            <canvas id="three-canvas" aria-label="Interactive 3D view of the UK garden outbuilding"></canvas>
+            <div class="viewer-loading" id="viewer-loading" role="status" aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="loading-text">Loading 3D BIM model…</span>
+            </div>
+            <div class="viewer-hud" id="viewer-hud">
+              <span class="hud-badge" id="hud-mode-badge">Outside · Orbit</span>
+              <span class="hud-hint" id="hud-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+            </div>
+          </div>
+
+          <div class="viewer-bar">
+            <p id="viewer-caption">Furnished Granny Annex — Front Hero Isometric</p>
+            <p class="viewer-subcaption" id="viewer-subcaption">Switch to "Inside (Person Eye-Level)" to stand inside each room and look around 360°.</p>
           </div>
         </div>
       </div>
