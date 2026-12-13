@@ -30,10 +30,22 @@ jobs:
           rm -rf _site
           mkdir -p _site/docs/renders _site/exports _site/furnished/docs/renders _site/furnished/exports _site/drawings
 
+          # 1. Copy website HTML/CSS/JS (including compare/ and drawings/{3.0m,3.5m,4.0m}/)
           cp -R site/. _site/
+
+          # 2. Preserve v1.0.0 root drawings PDFs/SVGs alongside redirects
           cp -R drawings/. _site/drawings/
 
-          # Bust Cloudflare / browser JS & CSS cache across all pages on every deployment
+          # 3. Copy multi-height GLB models, matched renders, and ISO A3 drawing suites
+          for H in 3.0m 3.5m 4.0m; do
+            mkdir -p "_site/variants/${H}/unfurnished" "_site/variants/${H}/furnished" "_site/variants/${H}/renders" "_site/drawings/${H}"
+            cp "variants/${H}/unfurnished/"*.glb "_site/variants/${H}/unfurnished/"
+            cp "variants/${H}/furnished/"*.glb "_site/variants/${H}/furnished/"
+            cp -R "variants/${H}/renders/." "_site/variants/${H}/renders/"
+            cp -R "variants/${H}/drawings/." "_site/drawings/${H}/"
+          done
+
+          # 4. Bust Cloudflare / browser JS & CSS cache across all pages on every deployment
           SHORT_SHA="${GITHUB_SHA::8}"
           find _site -name "*.html" -exec sed -i \
             -e "s|styles.css|styles.css?v=${SHORT_SHA}|g" \
@@ -41,6 +53,7 @@ jobs:
             -e "s|drawings.css|drawings.css?v=${SHORT_SHA}|g" \
             -e "s|drawings.js|drawings.js?v=${SHORT_SHA}|g" {} +
 
+          # 5. Copy legacy 3.0m close-up renders & baseline GLBs
           cp -R docs/renders/. _site/docs/renders/
           cp exports/uk-garden-outbuilding.glb _site/exports/
           cp -R furnished/docs/renders/. _site/furnished/docs/renders/

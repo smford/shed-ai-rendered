@@ -124,6 +124,222 @@ code {
   color: #fff;
 }
 
+/* Persistent Height Switcher Sub-Bar */
+.height-bar {
+  background: var(--anthracite);
+  color: #f1f3f5;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.height-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-block: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.height-bar-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.height-bar-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b7bec9;
+  margin-right: 0.35rem;
+}
+
+.height-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8ecf1;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.78rem;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.height-pill small {
+  font-weight: 500;
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+.height-pill:hover {
+  border-color: var(--cedar);
+  background: rgba(166, 110, 56, 0.25);
+  color: #ffffff;
+}
+
+.height-pill.is-active {
+  background: var(--cedar);
+  border-color: var(--cedar);
+  color: #ffffff;
+}
+
+.height-pill.is-active small {
+  opacity: 0.94;
+}
+
+.height-pill.is-compare {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+
+.height-pill.is-compare:hover,
+.height-pill.is-compare.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--anthracite);
+}
+
+/* Comparison Page Layout */
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.compare-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(30, 33, 38, 0.05);
+}
+
+.compare-card-head {
+  padding: 0.9rem 1.05rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.compare-card-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.compare-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(166, 110, 56, 0.15);
+  color: var(--cedar-dark);
+}
+
+.compare-card-body {
+  padding: 0.85rem 1.05rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.compare-specs-mini {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.81rem;
+}
+
+.compare-specs-mini div {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.4rem 0.55rem;
+}
+
+.compare-specs-mini dt {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.compare-specs-mini dd {
+  margin: 0.1rem 0 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.compare-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.compare-actions .btn-sm-link {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.48rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.compare-actions .btn-sm-link.is-primary {
+  background: var(--anthracite);
+  border-color: var(--anthracite);
+  color: #ffffff;
+}
+
+.compare-actions .btn-sm-link.is-primary:hover {
+  background: var(--cedar-dark);
+  border-color: var(--cedar-dark);
+}
+
+.compare-actions .btn-sm-link:hover {
+  border-color: var(--cedar);
+}
+
+.svg-elev-trigger {
+  background: #ffffff;
+  padding: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.svg-elev-trigger img {
+  aspect-ratio: 420 / 297;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Hero */
 .hero {
   padding-block: clamp(2.2rem, 5vw, 4rem) clamp(2rem, 4vw, 3.2rem);

@@ -1,4 +1,4 @@
-// Interactive Signpost Filtering & Native <dialog closedby="any"> Sheet Viewer
+// Interactive Signpost Filtering & Native <dialog closedby="any"> Sheet / Render Viewer
 
 const filterButtons = document.querySelectorAll('[data-pack-filter]');
 const packCards = document.querySelectorAll('[data-pack-category]');
@@ -30,11 +30,19 @@ if (dlg) {
 
   document.querySelectorAll('[data-sheet-open]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      dlgImg.src = trigger.dataset.sheetSvg;
-      dlgImg.alt = trigger.dataset.sheetTitle;
-      dlgTitle.textContent = trigger.dataset.sheetTitle;
-      dlgPdf.href = trigger.dataset.sheetPdf;
-      dlgSvg.href = trigger.dataset.sheetSvg;
+      const svgUrl = trigger.dataset.sheetSvg || '';
+      const pdfUrl = trigger.dataset.sheetPdf || '';
+      dlgImg.src = svgUrl;
+      dlgImg.alt = trigger.dataset.sheetTitle || 'Preview';
+      dlgTitle.textContent = trigger.dataset.sheetTitle || 'Preview';
+      if (dlgSvg) {
+        dlgSvg.href = svgUrl || '#';
+        dlgSvg.hidden = !svgUrl;
+      }
+      if (dlgPdf) {
+        dlgPdf.href = pdfUrl || '#';
+        dlgPdf.hidden = !pdfUrl;
+      }
       dlg.showModal();
     });
   });
@@ -43,16 +51,20 @@ if (dlg) {
     closeBtn.addEventListener('click', () => dlg.close());
   }
 
-  // Fallback light-dismiss for browsers without closedby="any" support
-  dlg.addEventListener('click', (e) => {
-    const rect = dlg.getBoundingClientRect();
-    const inside =
-      e.clientX >= rect.left &&
-      e.clientX <= rect.right &&
-      e.clientY >= rect.top &&
-      e.clientY <= rect.bottom;
-    if (!inside) {
-      dlg.close();
-    }
-  });
+  // Fallback light-dismiss for browsers without closedby="any" support (Safari)
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dlg.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dlg.addEventListener('pointerdown', (e) => {
+      pressedOutside = outside(e);
+    });
+    dlg.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e)) {
+        dlg.close();
+      }
+    });
+  }
 }

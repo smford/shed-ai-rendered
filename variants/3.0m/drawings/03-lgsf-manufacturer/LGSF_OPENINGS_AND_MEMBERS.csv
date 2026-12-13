@@ -1,0 +1,27 @@
+Zone,Member_or_Opening_ID,Section_Type,Qty,Nominal_Length_or_Width_mm,Coordinates_mm,Engineering_Notes
+FLOOR,Floor_RimBeam_Front,106x50 C-Rim,1,7710,"X=145..7855, Y=132..182, Z=53..159",Bears on 5 front ground screws
+FLOOR,Floor_RimBeam_Rear,106x50 C-Rim,1,7710,"X=145..7855, Y=3805..3855, Z=53..159",Bears on 5 rear ground screws
+FLOOR,Floor_RimBeam_Sides,106x50 C-Rim,2,3623,"X=145 & X=7805, Y=182..3805, Z=53..159",Left & right perimeter rim
+FLOOR,Floor_Joists_400cc,106x50 C-Joist,19,3623,"X=400..7600 @ 400 c/c, Z=53..159",Domestic 1.5 kN/m2 + partition allow.
+FLOOR,Floor_MidBridging,106x50 Blocking,20,350,"Along Y=2000 (Grid 2), Z=53..159",Mid-span spine over 5 centre screws
+WALL_FRONT,WF-01_BotTrack,106x50 U-Track,2,2855,"X=145..3000 & 5000..7855, Z=231..281",Cut cleanly at 2000mm French door
+WALL_FRONT,WF-01_FullKingPosts,106x100 Boxed,6,2445,"X=600,2700,2950,5050,5300,7400",Full-height king posts (3.0m)
+WALL_FRONT,WF-01_LowerKingPosts,106x100 Boxed,4,2050,"X=950,2050,5950,7050, Z=281..2331",Window W1/W2 jamb king posts
+WALL_FRONT,WF-01_CornerAndInfill,106x50 C-Stud,6,2445,Corners + X=2350 & X=5650,4 corner studs + 2 lower infill studs
+WALL_FRONT,WF-01_BoxedTransoms,106x106 Boxed,3,2000,"X=650..2650, 3000..5000, 5350..7350 (108mm band)",Transom lintels separating main & clerestory
+WALL_REAR,WR-01_Tracks,106x50 U-Track,2,7710,"X=145..7855, Y=3749..3855",Bottom + raked top track
+WALL_REAR,WR-01_Studs_600cc,106x50 C-Stud,17,2142,4 corner + 13 @ 600 c/c (X=400..7600),Inline w/ roof joists (3.0m); + backing X=2511..5030
+WALL_SIDES,WL-01_WRt-01_Tracks,106x50 U-Track,4,3511,"Left X=145..251, Right X=7749..7855",Bottom flat + top raked 4.0 deg
+WALL_SIDES,WL-01_WRt-01_Studs,106x50 C-Stud,14,2268,7 per side @ 600 c/c (avg height),Raked 4.0 deg (3.0m variant)
+ROOF,Roof_FrontBoxedHeader,106x106 Boxed,1,7710,"X=145..7855, Y=132..238",Continuous front clerestory ring-header
+ROOF,Roof_RearRimJoist,106x50 C-Rim,1,7710,"X=145..7855, Y=3805..3855",Rear eaves rim closure
+ROOF,Roof_Joists_600cc,106x50 C-Joist,15,3576,"2 verge + 13 @ 600 c/c, 4.0 deg slope",True sloped length across Y=238..3805
+PARTITION,WP-01_WashroomFront,106x50 Stud/Track,1,2242,"X=269..2511, Y=2389..2531 (H=2335mm)",373 svc + 889 pocket cassette + 838 door
+PARTITION,WP-02_WashroomRight,106x50 Stud/Track,1,1324,"X=2369..2511, Y=2407..3731 (full-height)",400 c/c studs + 505mm concealed cistern bay
+OPENING_SO,D1_CentralFrenchDoor,Structural Opening,1,2000,"W=2000 x H=2100 (Z=231..2331, X=3000..5000)",PAS 24 low-threshold twin French doors
+OPENING_SO,W1_FrontLeftWindow,Structural Opening,1,1000,"W=1000 x H=1905 (Z=426..2331, X=1000..2000)",Part B egress + Part K safety glass
+OPENING_SO,W2_FrontRightWindow,Structural Opening,1,1000,"W=1000 x H=1905 (Z=426..2331, X=6000..7000)",Part B egress + Part K safety glass
+OPENING_SO,C1_ClerestoryLeft,Structural Opening,1,2000,"W=2000 x H=300 (Z=2439..2739, X=650..2650)",Trickle vent in head
+OPENING_SO,C2_ClerestoryCentre,Structural Opening,1,2000,"W=2000 x H=300 (Z=2439..2739, X=3000..5000)",Trickle vent in head
+OPENING_SO,C3_ClerestoryRight,Structural Opening,1,2000,"W=2000 x H=300 (Z=2439..2739, X=5350..7350)",Trickle vent in head
+OPENING_SO,ID1_WashroomPocketDoor,Structural Opening,1,838,"W=838 x H=1981 (Z=231..2212, X=1531..2369)","Part M4(1) pocket slider, 10mm undercut"

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UK Garden Outbuilding — 3D Parametric BIM/CAD Showcase</title>
-  <meta name="description" content="8000 × 4000 × 3000 mm UK Garden Outbuilding (Workshop, Home Gym & future Granny Annex) 3D parametric BIM/CAD model built in IngeTrazo.">
+  <title>UK Garden Outbuilding — 3D Parametric BIM/CAD Showcase (3.0m · 3.5m · 4.0m)</title>
+  <meta name="description" content="8000 × 4000 mm UK Garden Outbuilding explored at 3.0 m, 3.5 m, and 4.0 m heights: 6 interactive 3D BIM models, 60 ISO A3 drawing sheets, and UK Building Regulations compliance.">
   <link rel="stylesheet" href="./styles.css">
   <script type="importmap">
     {
@@ -22,16 +22,35 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
           <p class="brand-title">UK Garden Outbuilding</p>
-          <p class="brand-sub">CIAT Parametric BIM/CAD · 8000 × 4000 × 3000 mm</p>
+          <p class="brand-sub" id="brand-sub">CIAT Parametric BIM/CAD · 8000 × 4000 × 3000 mm</p>
         </div>
       </div>
       <nav class="header-nav" aria-label="Primary">
         <a href="#viewer-3d">3D Walkthrough</a>
-        <a href="./drawings/index.html">Drawing Packs (10)</a>
+        <a href="./compare/index.html">Compare 3 Heights</a>
+        <a id="nav-drawings-link" href="./drawings/index.html">Drawing Packs (10)</a>
         <a href="#gallery">Renders</a>
-        <a href="#specs">Compliance</a>
         <a class="nav-repo" href="https://github.com/smford/shed-ai-rendered" target="_blank" rel="noopener">GitHub Repo</a>
       </nav>
+    </div>
+    <div class="height-bar" role="region" aria-label="Building height variant selector">
+      <div class="container height-bar-inner">
+        <div class="height-bar-group" role="tablist" aria-label="Select building height">
+          <span class="height-bar-label">Height Study:</span>
+          <button type="button" role="tab" class="height-pill is-active" aria-selected="true" data-height-option="3.0m">
+            3.0 m Standard <small>· 300 mm clerestory</small>
+          </button>
+          <button type="button" role="tab" class="height-pill" aria-selected="false" data-height-option="3.5m">
+            3.5 m Mid-Loft <small>· 600 mm clerestory</small>
+          </button>
+          <button type="button" role="tab" class="height-pill" aria-selected="false" data-height-option="4.0m">
+            4.0 m Studio Loft <small>· 950 mm clerestory</small>
+          </button>
+        </div>
+        <div class="height-bar-group">
+          <a class="height-pill is-compare" href="./compare/index.html">⇄ Compare All 3 Side-by-Side</a>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -39,31 +58,33 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Hobby Workshop · Home Gym · Future Granny Annex</p>
-          <h1>Component-Level 3D BIM Model &amp; UK Building Regs Verification</h1>
-          <p class="lead">
-            Designed to UK Chartered Architectural Technologist (CIAT) standards in <strong>IngeTrazo</strong>:
-            <code>25.93 m²</code> net internal floor area (<code>&lt; 30 m²</code> Class 6 shell threshold),
-            <code>4.0°</code> Kingspan QuadCore KS1000RW monopitch roof, Western Red Cedar front facade,
-            Euroclass A1 non-combustible Anthracite steel boundary walls, and a complete future sleeping-accommodation simulation.
+          <p class="eyebrow" id="hero-eyebrow">3.0 m Standard · Hobby Workshop · Home Gym · Future Granny Annex</p>
+          <h1 id="hero-title">3D Parametric BIM Model &amp; Multi-Height Design Study</h1>
+          <p class="lead" id="hero-lead">
+            Explore the exact <code>8000 × 4000 mm</code> UK garden outbuilding (<code>25.93 m²</code> net internal floor area,
+            <code>4.0°</code> Kingspan QuadCore roof, Western Red Cedar front, Euroclass A1 boundary steel, full-height partitions &amp;
+            standardised <code>838 mm</code> washroom pocket door) across <strong>3.0 m</strong>, <strong>3.5 m</strong>, and <strong>4.0 m</strong>
+            overall heights — complete with 6 live WebGL models and 60 true-scale ISO A3 architectural sheets.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#viewer-3d">Explore Outside &amp; Inside 3D</a>
-            <a class="btn btn-secondary" href="./drawings/index.html">Architectural Drawing Packs (10)</a>
-            <a class="btn btn-secondary" href="https://github.com/smford/shed-ai-rendered/blob/main/docs/SPECIFICATION_AND_COMPLIANCE.md" target="_blank" rel="noopener">Full CIAT Spec</a>
+            <a class="btn btn-secondary" id="hero-drawings-cta" href="./drawings/3.0m/index.html">3.0 m Drawing Packs (10)</a>
+            <a class="btn btn-secondary" href="./compare/index.html">Compare 3.0m / 3.5m / 4.0m</a>
           </div>
         </div>
         <figure class="hero-media">
           <button
             type="button"
             class="image-trigger"
-            data-lightbox-src="./docs/renders/01_exterior_front_iso.png"
-            data-lightbox-title="Exterior Front Isometric — Western Red Cedar &amp; Anthracite Steel"
-            data-lightbox-caption="8000 × 4000 × 3000 mm external envelope with 1000 mm boundary setbacks, 220 mm folded fascia, and Kingspan KS1000RW roof."
+            id="hero-lightbox-btn"
+            data-lightbox-src="./variants/3.0m/renders/01_exterior_front_iso.png"
+            data-lightbox-title="3.0 m Standard — Exterior Front Isometric"
+            data-lightbox-caption="8000 × 4000 × 3000 mm external envelope with 1000 mm boundary setbacks, 220 mm folded fascia, and 300 mm clerestories."
           >
             <img
-              src="./docs/renders/01_exterior_front_iso.png"
-              alt="Exterior front isometric render of the 8m by 4m UK garden outbuilding clad in vertical Western Red Cedar and Anthracite Grey trapezoidal steel"
+              id="hero-img"
+              src="./variants/3.0m/renders/01_exterior_front_iso.png"
+              alt="Exterior front isometric render of the UK garden outbuilding clad in vertical Western Red Cedar and Anthracite Grey trapezoidal steel"
               width="1600"
               height="900"
               fetchpriority="high"
@@ -73,23 +94,23 @@
       </div>
     </section>
 
-    <section class="metrics-band" aria-label="Key project metrics">
+    <section class="metrics-band" aria-label="Active height variant key metrics">
       <div class="container metrics-grid">
         <div class="metric-card">
-          <span class="metric-value">25.93 m²</span>
-          <span class="metric-label">Net Internal Area (<code>&lt; 30 m²</code>)</span>
+          <span class="metric-value" id="metric-height">3000 / 2720 mm</span>
+          <span class="metric-label" id="metric-height-label">Front / Rear Roofline (<code>4.0°</code> Fall)</span>
         </div>
         <div class="metric-card">
-          <span class="metric-value">3000 mm</span>
-          <span class="metric-label">Max Front Height (<code>4.0°</code> Fall)</span>
+          <span class="metric-value" id="metric-ceiling">2508 → 2228 mm</span>
+          <span class="metric-label">Clear Floor-to-Joist Ceiling Height</span>
         </div>
         <div class="metric-card">
-          <span class="metric-value">32.36 m²</span>
-          <span class="metric-label">Roof Plan Area (<code>890 mm</code> Rear Clear)</span>
+          <span class="metric-value" id="metric-clerestory">300 mm · 9.81 m²</span>
+          <span class="metric-label" id="metric-clerestory-label">Clerestory Height · Total Glazing SO</span>
         </div>
         <div class="metric-card">
-          <span class="metric-value">36 Layers</span>
-          <span class="metric-label">1,129 Modelled BIM Components</span>
+          <span class="metric-value" id="metric-gia">25.93 m² · 838 mm</span>
+          <span class="metric-label">Net Internal Area · M4(1) Pocket Door</span>
         </div>
       </div>
     </section>
@@ -98,10 +119,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Interactive WebGL 3D Viewer &amp; Room Walkthrough</p>
+            <p class="eyebrow">Interactive WebGL 3D Viewer · 6 Live Models (3 Heights × Shell / Furnished)</p>
             <h2>Explore Outside, Cutaway &amp; Person-Height Room Views</h2>
           </div>
-          <div class="segmented" role="tablist" aria-label="Choose 3D model variant">
+          <div class="segmented" role="tablist" aria-label="Choose 3D model interior fit-out">
             <button
               type="button"
               role="tab"
@@ -141,7 +162,7 @@
             <div class="viewer-quick-toggles">
               <button type="button" class="btn-chip" id="toggle-roof" aria-pressed="false">Hide Roof</button>
               <button type="button" class="btn-chip" id="reset-camera">Reset View</button>
-              <a class="btn-chip" id="download-glb" href="./furnished/exports/uk-garden-outbuilding-furnished.glb" download>Download .GLB</a>
+              <a class="btn-chip" id="download-glb" href="./variants/3.0m/furnished/uk-garden-outbuilding-3.0m-furnished.glb" download>Download .GLB</a>
             </div>
           </div>
 
@@ -160,8 +181,8 @@
           </div>
 
           <div class="viewer-bar">
-            <p id="viewer-caption">Furnished Granny Annex — Front Hero Isometric</p>
-            <p class="viewer-subcaption" id="viewer-subcaption">Switch to "Inside (Person Eye-Level)" to stand inside each room and look around 360°.</p>
+            <p id="viewer-caption">3.0 m Standard · Furnished Granny Annex — Front Hero Isometric</p>
+            <p class="viewer-subcaption" id="viewer-subcaption">Switch height in the top bar while standing inside a room to feel the ceiling rise from 2.51 m to 3.51 m.</p>
           </div>
         </div>
       </div>
@@ -171,20 +192,82 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Architectural Render Plates</p>
-            <h2>Exterior, Plan Cutaway &amp; Interior Verification</h2>
+            <p class="eyebrow" id="gallery-eyebrow">Matched Architectural Render Plates · 3.0 m Standard</p>
+            <h2>Exterior, Dollhouse Cutaway &amp; Interior Verification</h2>
           </div>
-          <div class="segmented" role="tablist" aria-label="Filter gallery by design stage">
-            <button type="button" role="tab" class="seg-btn is-active" aria-selected="true" data-gallery-filter="furnished">
-              Furnished Annex (9)
+          <div class="segmented" role="tablist" aria-label="Filter gallery by view set">
+            <button type="button" role="tab" class="seg-btn is-active" aria-selected="true" data-gallery-filter="active-height" id="gallery-tab-active">
+              Active Height Renders (6)
             </button>
-            <button type="button" role="tab" class="seg-btn" aria-selected="false" data-gallery-filter="shell">
-              Unfurnished Shell (6)
+            <button type="button" role="tab" class="seg-btn" aria-selected="false" data-gallery-filter="closeups">
+              Annex Detail Close-Ups (9)
             </button>
           </div>
         </div>
 
-        <div id="gallery-furnished" class="gallery-grid" data-gallery-panel="furnished">
+        <div id="gallery-active-height" class="gallery-grid" data-gallery-panel="active-height">
+          <figure class="card">
+            <button type="button" class="image-trigger" data-variant-render="01_exterior_front_iso.png"
+              data-lightbox-src="./variants/3.0m/renders/01_exterior_front_iso.png"
+              data-lightbox-title="Exterior Front Isometric"
+              data-lightbox-caption="Western Red Cedar front facade, Anthracite Euroclass A1 boundary steel, 220 mm fascia &amp; proportioned clerestories.">
+              <img src="./variants/3.0m/renders/01_exterior_front_iso.png" alt="Exterior front isometric render" width="1600" height="900" loading="lazy">
+            </button>
+            <figcaption><strong>Front Isometric</strong> — Cedar facade, steel boundary walls &amp; setbacks</figcaption>
+          </figure>
+
+          <figure class="card">
+            <button type="button" class="image-trigger" data-variant-render="02_exterior_front_elev.png"
+              data-lightbox-src="./variants/3.0m/renders/02_exterior_front_elev.png"
+              data-lightbox-title="Front Orthographic Elevation"
+              data-lightbox-caption="Symmetrical French doors (2000 × 2100 mm), tall egress windows (1000 × 1905 mm), cedar transom band &amp; proportioned clerestories.">
+              <img src="./variants/3.0m/renders/02_exterior_front_elev.png" alt="Front elevation render" width="1600" height="900" loading="lazy">
+            </button>
+            <figcaption><strong>Front Elevation</strong> — Flush lower heads &amp; proportioned clerestory band</figcaption>
+          </figure>
+
+          <figure class="card">
+            <button type="button" class="image-trigger" data-variant-render="03_exterior_rear_side.png"
+              data-lightbox-src="./variants/3.0m/renders/03_exterior_rear_side.png"
+              data-lightbox-title="Rear Isometric &amp; 890 mm Gutter Clearance"
+              data-lightbox-caption="4.0° Kingspan QuadCore KS1000RW monopitch roof, 45 mm rear overhang, 110 mm box gutter, and 890 mm rear boundary clearance.">
+              <img src="./variants/3.0m/renders/03_exterior_rear_side.png" alt="Rear isometric render showing Kingspan roof and gutter" width="1600" height="900" loading="lazy">
+            </button>
+            <figcaption><strong>Rear &amp; Gutter</strong> — Euroclass A1 steel &amp; 890 mm rear boundary gap</figcaption>
+          </figure>
+
+          <figure class="card">
+            <button type="button" class="image-trigger" data-variant-render="05_interior_eyelevel_front.png"
+              data-lightbox-src="./variants/3.0m/renders/05_interior_eyelevel_front.png"
+              data-lightbox-title="Interior Person Eye-Level Looking Front"
+              data-lightbox-caption="Standing at 1.6 m eye level looking toward the French doors, tall windows, clerestories, vertical OSB3 seams &amp; exposed roof joists.">
+              <img src="./variants/3.0m/renders/05_interior_eyelevel_front.png" alt="Interior eye-level render looking toward front glazing and exposed roof joists" width="1600" height="900" loading="lazy">
+            </button>
+            <figcaption><strong>Interior Eye-Level</strong> — True ceiling volume, OSB3 seams &amp; clerestory daylight</figcaption>
+          </figure>
+
+          <figure class="card">
+            <button type="button" class="image-trigger" data-variant-render="04_interior_cutaway_unfurnished.png"
+              data-lightbox-src="./variants/3.0m/renders/04_interior_cutaway_unfurnished.png"
+              data-lightbox-title="Unfurnished Shell — Overhead Dollhouse Cutaway"
+              data-lightbox-caption="25.93 m² Workshop &amp; Gym shell with full-height washroom partition, standardised 838 mm pocket door &amp; staggered Egger Protect floor.">
+              <img src="./variants/3.0m/renders/04_interior_cutaway_unfurnished.png" alt="Unfurnished shell overhead dollhouse cutaway render" width="1600" height="900" loading="lazy">
+            </button>
+            <figcaption><strong>Unfurnished Shell Cutaway</strong> — 838 mm pocket door &amp; full-height washroom</figcaption>
+          </figure>
+
+          <figure class="card">
+            <button type="button" class="image-trigger" data-variant-render="06_interior_cutaway_furnished.png"
+              data-lightbox-src="./variants/3.0m/renders/06_interior_cutaway_furnished.png"
+              data-lightbox-title="Furnished Granny Annex — Overhead Dollhouse Cutaway"
+              data-lightbox-caption="Future habitable fit-out showing M4(1) bathroom, 2400 mm rear galley kitchen with 80 L G3 cylinder, lounge/dining &amp; 9.04 m² double bedroom.">
+              <img src="./variants/3.0m/renders/06_interior_cutaway_furnished.png" alt="Furnished Granny Annex overhead dollhouse cutaway render" width="1600" height="900" loading="lazy">
+            </button>
+            <figcaption><strong>Furnished Annex Cutaway</strong> — Full-height bedroom partition &amp; 3-zone layout</figcaption>
+          </figure>
+        </div>
+
+        <div id="gallery-closeups" class="gallery-grid" data-gallery-panel="closeups" hidden>
           <figure class="card">
             <button type="button" class="image-trigger"
               data-lightbox-src="./furnished/docs/renders/01_furnished_plan_cutaway.png"
@@ -197,19 +280,9 @@
 
           <figure class="card">
             <button type="button" class="image-trigger"
-              data-lightbox-src="./furnished/docs/renders/08_annex_3d_dollhouse.png"
-              data-lightbox-title="3D Dollhouse Cutaway"
-              data-lightbox-caption="Elevated view showing front Western Red Cedar glazing, back-to-back bathroom/kitchen services, and partitioned double bedroom.">
-              <img src="./furnished/docs/renders/08_annex_3d_dollhouse.png" alt="3D dollhouse cutaway of the furnished outbuilding" width="1600" height="900" loading="lazy">
-            </button>
-            <figcaption><strong>3D Dollhouse</strong> — Complete interior spatial flow</figcaption>
-          </figure>
-
-          <figure class="card">
-            <button type="button" class="image-trigger"
               data-lightbox-src="./furnished/docs/renders/06_living_kitchen_interior.png"
               data-lightbox-title="Open-Plan Living, Dining &amp; 2400 mm Rear Galley Kitchen"
-              data-lightbox-caption="Shows 838 mm bathroom pocket door, galley kitchen with 30 L/s ducted cooker hood, 43-inch TV on solid bedroom partition, and inward-swinging 838 mm bedroom door.">
+              data-lightbox-caption="Shows 838 mm bathroom pocket door, galley kitchen with 30 L/s ducted cooker hood, 43-inch TV on solid bedroom partition, and 838 mm bedroom door.">
               <img src="./furnished/docs/renders/06_living_kitchen_interior.png" alt="Interior view of living room, dining table, kitchen and bedroom door" width="1600" height="900" loading="lazy">
             </button>
             <figcaption><strong>Living &amp; Kitchen</strong> — Galley run &amp; dining zone</figcaption>
@@ -274,48 +347,6 @@
             </button>
             <figcaption><strong>Rear Services</strong> — Part F cowls &amp; G3 D2 discharge</figcaption>
           </figure>
-        </div>
-
-        <div id="gallery-shell" class="gallery-grid" data-gallery-panel="shell" hidden>
-          <figure class="card">
-            <button type="button" class="image-trigger"
-              data-lightbox-src="./docs/renders/01_exterior_front_iso.png"
-              data-lightbox-title="Shell — Exterior Front Isometric"
-              data-lightbox-caption="Vertical Western Red Cedar front elevation, Anthracite trapezoidal steel side walls, 220 mm fascia/verge, and 1000 mm boundary setbacks.">
-              <img src="./docs/renders/01_exterior_front_iso.png" alt="Shell exterior front isometric view" width="1600" height="900" loading="lazy">
-            </button>
-            <figcaption><strong>Front Isometric</strong> — Cedar facade &amp; steel boundary walls</figcaption>
-          </figure>
-
-          <figure class="card">
-            <button type="button" class="image-trigger"
-              data-lightbox-src="./docs/renders/02_exterior_front_elevation.png"
-              data-lightbox-title="Shell — Front Orthographic Elevation"
-              data-lightbox-caption="Symmetrical 2000 × 2100 mm French doors, 1000 × 1905 mm windows (heads flush at Z = 2331 mm), and three 2000 × 300 mm clerestories.">
-              <img src="./docs/renders/02_exterior_front_elevation.png" alt="Front orthographic elevation of the outbuilding" width="1600" height="900" loading="lazy">
-            </button>
-            <figcaption><strong>Front Elevation</strong> — Flush glazing &amp; 3000 mm roofline</figcaption>
-          </figure>
-
-          <figure class="card">
-            <button type="button" class="image-trigger"
-              data-lightbox-src="./docs/renders/03_exterior_rear_iso.png"
-              data-lightbox-title="Shell — Rear Isometric &amp; Gutter Clearance"
-              data-lightbox-caption="45 mm Kingspan rear overhang, 110 mm black box gutter (Y = 4000..4110 mm), and verified 890 mm clearance to the rear boundary.">
-              <img src="./docs/renders/03_exterior_rear_iso.png" alt="Rear isometric showing Kingspan roof panels, rear gutter and boundary line" width="1600" height="900" loading="lazy">
-            </button>
-            <figcaption><strong>Rear Isometric</strong> — 890 mm gutter-to-boundary clearance</figcaption>
-          </figure>
-
-          <figure class="card">
-            <button type="button" class="image-trigger"
-              data-lightbox-src="./docs/renders/04_interior_bathroom_pocket_door.png"
-              data-lightbox-title="Shell — Unlined Ceiling, Vertical OSB3 &amp; Bathroom Enclosure"
-              data-lightbox-caption="18 mm vertical butt-jointed light-brown OSB3 wall sheets (#C8A26E), 145 mm plywood skirting, and exposed 106 mm LGSF roof joists.">
-              <img src="./docs/renders/04_interior_bathroom_pocket_door.png" alt="Unfurnished interior looking toward the bathroom partition and pocket door" width="1400" height="850" loading="lazy">
-            </button>
-            <figcaption><strong>Shell Interior</strong> — Vertical OSB3 &amp; unlined joists</figcaption>
-          </figure>
 
           <figure class="card">
             <button type="button" class="image-trigger"
@@ -324,17 +355,7 @@
               data-lightbox-caption="Verifies the 50 mm gap between the 145 mm skirting (Z = 376 mm) and the front window sills (Z = 426 mm).">
               <img src="./docs/renders/05_interior_front_elevation.png" alt="Unfurnished interior looking toward the front French doors and tall windows" width="1400" height="850" loading="lazy">
             </button>
-            <figcaption><strong>Front Glazing</strong> — 50 mm skirting-to-sill gap verified</figcaption>
-          </figure>
-
-          <figure class="card">
-            <button type="button" class="image-trigger"
-              data-lightbox-src="./docs/renders/06_plan_cutaway.png"
-              data-lightbox-title="Shell — Plan Cutaway (25.93 m² Net Internal)"
-              data-lightbox-caption="Shows full 256 / 269 mm insulated wall stacks, staggered Egger Protect subfloor, and 1000 mm boundary setbacks.">
-              <img src="./docs/renders/06_plan_cutaway.png" alt="Unfurnished top-down plan cutaway" width="1600" height="900" loading="lazy">
-            </button>
-            <figcaption><strong>Shell Plan</strong> — 7462 × 3475 mm (25.93 m²)</figcaption>
+            <figcaption><strong>Skirting Clearance</strong> — 50 mm skirting-to-sill gap verified</figcaption>
           </figure>
         </div>
       </div>
@@ -344,9 +365,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">UK Building Regulations &amp; CIAT Verification</p>
+            <p class="eyebrow">UK Building Regulations &amp; CIAT Verification (All 3 Heights)</p>
             <h2>Envelope, Thermal Performance &amp; Habitable Readiness</h2>
           </div>
+          <a class="btn btn-secondary" href="./compare/index.html">Open Full 3-Height Engineering Matrix →</a>
         </div>
 
         <div class="table-wrap">
@@ -367,7 +389,7 @@
               <tr>
                 <td><strong>Part A — Structure</strong></td>
                 <td>15 ground screws (5 × 3), 106 mm LGSF floor @ 400 c/c, walls &amp; roof @ 600 c/c inline</td>
-                <td>4 boxed 106 mm headers + 10 double king posts</td>
+                <td>Mid-height lateral noggings on <code>3.5m</code> / <code>4.0m</code> · boxed front ring-header</td>
               </tr>
               <tr>
                 <td><strong>Part B — Fire Safety</strong></td>
@@ -377,7 +399,7 @@
               <tr>
                 <td><strong>Part F — Ventilation</strong></td>
                 <td>Bathroom &amp; kitchen extract + 10 mm door undercuts + background trickle vents</td>
-                <td><code>15 L/s</code> bath · <code>30 L/s</code> hood · <code>8,380 mm²</code> undercuts · 7× trickle vents</td>
+                <td><code>15 L/s</code> bath · <code>30 L/s</code> hood · <code>8,380 mm²</code> undercuts · <code>32,000 mm²</code> trickle EA</td>
               </tr>
               <tr>
                 <td><strong>Part G / G3 — Water</strong></td>
@@ -391,12 +413,12 @@
               </tr>
               <tr>
                 <td><strong>Part L — Thermal</strong></td>
-                <td>120 mm Kingspan KS1000RW + 100 mm Rockwool + 50 mm continuous PIR wrap</td>
-                <td>Roof <code>~0.11–0.15</code> · Walls <code>~0.20</code> · Floor <code>~0.19</code> · Glazing <code>1.20 W/m²K</code></td>
+                <td>120 mm Kingspan KS1000RW + 100 mm Rockwool + 50 mm continuous PIR wrap + warm VCL</td>
+                <td>Roof <code>0.11–0.15</code> · Walls <code>0.20</code> · Floor <code>0.19</code> · Glazing <code>1.20 W/m²K</code></td>
               </tr>
               <tr>
                 <td><strong>Part M4(1) / M4(2)</strong></td>
-                <td>Accessible WC clearances &amp; wide internal doors</td>
+                <td>Accessible WC clearances &amp; standardised wide internal doors across ALL variants</td>
                 <td><code>838 mm</code> bath pocket &amp; bedroom doors · <code>780 mm</code> WC frontal · <code>480 / 460 mm</code> sides</td>
               </tr>
             </tbody>
@@ -404,21 +426,21 @@
         </div>
 
         <div class="downloads-grid">
-          <a class="doc-link" href="https://github.com/smford/shed-ai-rendered/blob/main/docs/SPECIFICATION_AND_COMPLIANCE.md" target="_blank" rel="noopener">
-            <strong>CIAT Shell Specification &amp; BOM</strong>
-            <span>Dimensional verification, 26-layer schedule &amp; thermal build-ups</span>
+          <a class="doc-link" href="./drawings/index.html">
+            <strong>Architectural Drawing Packs Hub</strong>
+            <span>60 true-scale ISO A3 PDFs + SVGs + 15 CSVs across all 3 heights</span>
           </a>
-          <a class="doc-link" href="https://github.com/smford/shed-ai-rendered/blob/main/furnished/README.md" target="_blank" rel="noopener">
-            <strong>Furnished Annex Compliance Report</strong>
-            <span>Full M4(1), Part B, F, G3, H, K &amp; P breakdown</span>
+          <a class="doc-link" href="./compare/index.html">
+            <strong>Side-by-Side 3-Height Comparison</strong>
+            <span>Matched elevations, interior renders, BOQ &amp; Planning trade-offs</span>
           </a>
-          <a class="doc-link" href="https://github.com/smford/shed-ai-rendered/blob/main/furnished/PROMPT.md" target="_blank" rel="noopener">
-            <strong>Master Parametric Build Prompt</strong>
-            <span>Reproducible Tasks 1–9 coordinate specification</span>
+          <a class="doc-link" id="doc-prompt-link" href="https://github.com/smford/shed-ai-rendered/blob/main/variants/3.0m/furnished/PROMPT.md" target="_blank" rel="noopener">
+            <strong>Active Variant Parametric Prompt</strong>
+            <span>Exact coordinate &amp; build specification for the selected height</span>
           </a>
-          <a class="doc-link" href="https://github.com/smford/shed-ai-rendered/tree/main/scripts" target="_blank" rel="noopener">
-            <strong>IngeTrazo Python Build Scripts</strong>
-            <span>Parametric scripts for both shell &amp; furnished models</span>
+          <a class="doc-link" href="https://github.com/smford/shed-ai-rendered/releases/tag/v1.0.0" target="_blank" rel="noopener">
+            <strong>Archived v1.0.0 Baseline Release</strong>
+            <span>Original untouched 3.0 m release snapshot on GitHub</span>
           </a>
         </div>
       </div>
@@ -427,7 +449,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>UK Garden Outbuilding 3D BIM/CAD Model · Built in IngeTrazo · Deployed automatically via GitHub Actions on push to <code>main</code>.</p>
+      <p>UK Garden Outbuilding 3D BIM/CAD Multi-Height Study (3.0 m · 3.5 m · 4.0 m) · Built in IngeTrazo · Auto-deployed via GitHub Pages.</p>
       <a href="https://github.com/smford/shed-ai-rendered" target="_blank" rel="noopener">smford/shed-ai-rendered</a>
     </div>
   </footer>

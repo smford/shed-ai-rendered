@@ -1,0 +1,20 @@
+Category,Item_Description,Unit,Net_Quantity,Wastage_Pct,Order_Quantity,Pack_Ref,Notes
+Foundations,"Galvanised Steel Ground Screws (5x3 grid, length TBC)",No.,15,0,15,Pack 04 (FD-01),Include Ø140 flange brackets & bolts
+Substructure,3mm Recycled-Plastic Pest-Barrier Sheet (8000x4000),m2,32.0,10,35.2,Pack 02 (BC-03),12 x 2440x1220 sheets
+Frame,106mm LGSF Complete Steel Frame Kit (3.0m Height),Kit,1,0,1,Pack 03 (ST-01..04),See LGSF_OPENINGS_AND_MEMBERS.csv
+Insulation,100mm Rockwool Flexi-Slab (0.038 W/mK) — 3.0m,m2,108.8,10,119.7,Pack 08 (EN-01),Floor 26.5 + Walls 53.8 + Roof 28.5 m2
+Insulation,50mm Rigid Foil-Faced PIR (R=2.25) — 3.0m,m2,82.5,10,90.8,Pack 08 (EN-01),32 x 2400x1200 boards
+Subfloor,22mm Egger Protect P5 T&G Structural Flooring (2400x600),m2,28.7,10,31.6,Pack 02 (BC-03),22 full boards + D4 adhesive
+Sheathing,12mm External Structural OSB3 (2440x1220) — 3.0m,m2,52.7,10,58.0,Pack 02 (BC-03),20 full 8x4 sheets
+Battens,25x50mm Treated Timber Counter & Cladding Battens — 3.0m,lm,262,10,288,Pack 02 (BC-03),50mm ventilated cavity on all 4 walls
+Cladding,20x125mm Vertical Western Red Cedar (Front 3.0m),m2,12.52,15,14.4,Pack 06 (RC-01),64 boards + stainless lost-head nails
+Cladding,33mm Euroclass A1 Anthracite Steel (3 Boundary Walls 3.0m),m2,41.33,10,45.46,Pack 06 (RC-01),Rear 20.11 + Left/Right 2x10.61 m2
+Roofing,120mm Kingspan QuadCore KS1000RW Panels (8 x 1000 x 4055mm),m2,32.44,0,32.44,Pack 06 (RC-01),Exact factory cut lengths @ 4.0 deg
+Roof Trims,"220mm Folded Anthracite Fascia, Verges & Rear Corners",lm,21.2,5,22.2,Pack 06 (RC-01),Front + 2x Verges + 2x Rear Corners
+Drainage,110x75mm Black Box Gutter + Ø68mm RWP + BRE 365 Soakaway,Lot,1,0,1,Pack 06 & 07,8.0m gutter + downpipe + soakaway crates
+Glazing,"PAS 24 French Door (1), Egress Win (2), Clerestory 2000x300 (3)",No.,6,0,6,Pack 05 (GL-01),Total 9.81 m2 SO — see GLAZING_SCHEDULE.csv
+Membrane,Warm-Side Vapour Control Layer (VCL) + Tapes (3.0m),m2,54.9,15,63.1,Pack 08 (EN-01),Continuous across external wall warm face
+Internal Lining,18mm Structural OSB3 Wall & Partition Sheets (3.0m),m2,61.6,10,67.8,Pack 09 (QS-01),23 full 8x4 sheets; ceiling unlined
+Joinery,838x1981mm Steel Pocket Door Cassette Kit + Flush Door Leaf,No.,1,0,1,Pack 03 (ST-04),Part M4(1) width + 10mm Part F undercut
+Joinery,18x145mm Plywood Skirting (Main Room + Washroom),lm,26.4,10,29.0,Pack 09 (QS-01),50mm clear below front window sills
+M&E / Hot Water,80L Horizontal G3 Unvented Cylinder + Part P/F First Fix,Lot,1,0,1,Pack 07 (ME-01/02),"LD2 alarms, 15 L/s fan, Ø125 sleeve & SWA feed"

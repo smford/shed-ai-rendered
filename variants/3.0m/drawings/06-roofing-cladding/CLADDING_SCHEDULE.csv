@@ -1,0 +1,9 @@
+Zone,Material_Product,Thickness_mm,Gross_Area_m2,Net_Area_m2,Linear_m,Fire_Class,Colour_Finish,Notes
+Roof,Kingspan QuadCore KS1000RW Trapezoidal,120+35,32.44,32.44,32.44,"B-s1,d0 / LPCB",Anthracite Black / White Liner,8 x 1000 x 4055mm sloped @ 4.0 deg; U=0.15
+Front Wall,Vertical Western Red Cedar Cladding,20,22.33,12.52,100.2,"D-s2,d0 (Garden)",Natural Cedar (#A66E38),3.0m front; 64 x 125mm boards; allow +15% wastage
+Rear Wall,Trapezoidal Profiled Steel Cladding,33,20.11,20.11,—,Euroclass A1,Anthracite Grey RAL 7016,2513mm sheet height; boundary elevation
+Left Wall,Trapezoidal Profiled Steel Cladding,33,10.61,10.61,—,Euroclass A1,Anthracite Grey RAL 7016,Raked 2791..2513mm; boundary elevation
+Right Wall,Trapezoidal Profiled Steel Cladding,33,10.61,10.61,—,Euroclass A1,Anthracite Grey RAL 7016,Raked 2791..2513mm; boundary elevation
+Front Fascia,Folded Metal Fascia + 65mm Top Cap,220 deep,—,—,8.02,Euroclass A1,Anthracite Black RAL 7016,0.7mm Plastisol coated steel
+Left/Right Verges,Folded Metal Raked Verge + Top Cap,220 deep,—,—,8.11,Euroclass A1,Anthracite Black RAL 7016,2 x 4.055m @ 4.0 deg
+Rear Gutter & RWP,110x75mm Box Gutter + 68mm Downpipe,110 wide,—,—,10.43,Metal,Matt Black,8.0m gutter + 2.43m RWP + 11 brackets + 2 stop ends
