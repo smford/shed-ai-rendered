@@ -31,6 +31,9 @@ jobs:
           mkdir -p _site/docs/renders _site/exports _site/furnished/docs/renders _site/furnished/exports
 
           cp -R site/. _site/
+          # Bust Cloudflare / browser JS & CSS cache on every deployment
+          SHORT_SHA="${GITHUB_SHA::8}"
+          sed -i "s|./styles.css|./styles.css?v=${SHORT_SHA}|g; s|./app.js|./app.js?v=${SHORT_SHA}|g" _site/index.html
           cp -R docs/renders/. _site/docs/renders/
           cp exports/uk-garden-outbuilding.glb _site/exports/
           cp -R furnished/docs/renders/. _site/furnished/docs/renders/

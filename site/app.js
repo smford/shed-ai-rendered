@@ -198,26 +198,34 @@ const toggleRoofBtn = document.getElementById('toggle-roof');
 const resetCameraBtn = document.getElementById('reset-camera');
 const downloadGlb = document.getElementById('download-glb');
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (err) {
+  loadingText.textContent = `WebGL 3D rendering is unavailable in this browser (${err.message}). View the full renders below.`;
+  const spinner = loadingEl.querySelector('.spinner');
+  if (spinner) spinner.hidden = true;
+  throw err;
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 0.94;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe5eaef);
 
 const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.05, 80);
 
-// Exterior + warm interior architectural lighting (keeps rooms bright even with roof ON!)
-const hemiLight = new THREE.HemisphereLight(0xf6f9ff, 0xc9bca9, 1.25);
+// Exterior + warm interior architectural lighting (keeps cedar rich and rooms bright with roof ON)
+const hemiLight = new THREE.HemisphereLight(0xf4f7fc, 0xb8aa96, 0.85);
 scene.add(hemiLight);
 
-const sunLight = new THREE.DirectionalLight(0xfff7ea, 1.55);
+const sunLight = new THREE.DirectionalLight(0xfff6e6, 1.15);
 sunLight.position.set(-7, 12, 9);
 scene.add(sunLight);
 
-const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.65);
+const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.45);
 fillLight.position.set(12, 8, -10);
 scene.add(fillLight);
 
