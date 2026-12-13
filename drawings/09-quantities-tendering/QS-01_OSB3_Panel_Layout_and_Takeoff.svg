@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<defs>
+            <style>
+              text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+              .halo { paint-order: stroke; stroke: #FFFFFF; stroke-width: 0.9; stroke-linejoin: round; }
+              .halo-sm { paint-order: stroke; stroke: #FFFFFF; stroke-width: 0.65; stroke-linejoin: round; }
+            </style>
+            <pattern id="hatch-steel" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="2.4" height="2.4" fill="#E2E8F0"/>
+              <line x1="0" y1="0" x2="0" y2="2.4" stroke="#64748B" stroke-width="0.22"/>
+            </pattern>
+            <pattern id="hatch-pir" width="3.0" height="3.0" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="3.0" height="3.0" fill="#FEF3C7"/>
+              <line x1="0" y1="0" x2="0" y2="3.0" stroke="#D97706" stroke-width="0.16"/>
+              <line x1="0" y1="0" x2="3.0" y2="0" stroke="#D97706" stroke-width="0.16"/>
+            </pattern>
+            <pattern id="hatch-rockwool" width="3.2" height="2.4" patternUnits="userSpaceOnUse">
+              <rect width="3.2" height="2.4" fill="#F5ECD7"/>
+              <path d="M 0,1.2 Q 0.8,0.2 1.6,1.2 T 3.2,1.2" fill="none" stroke="#A68B5B" stroke-width="0.18"/>
+            </pattern>
+            <pattern id="hatch-osb" width="2.8" height="2.8" patternUnits="userSpaceOnUse">
+              <rect width="2.8" height="2.8" fill="#E7D2B0"/>
+              <line x1="0.3" y1="0.6" x2="1.2" y2="0.9" stroke="#9C7A47" stroke-width="0.18"/>
+              <line x1="1.6" y1="1.9" x2="2.5" y2="1.5" stroke="#9C7A47" stroke-width="0.18"/>
+              <line x1="0.5" y1="2.3" x2="1.3" y2="2.1" stroke="#9C7A47" stroke-width="0.15"/>
+            </pattern>
+            <pattern id="hatch-earth" width="6.0" height="6.0" patternUnits="userSpaceOnUse">
+              <rect width="6.0" height="6.0" fill="#F4F1EA"/>
+              <line x1="0" y1="6" x2="3" y2="3" stroke="#9CA3AF" stroke-width="0.18"/>
+              <line x1="1.5" y1="6" x2="4.5" y2="3" stroke="#9CA3AF" stroke-width="0.18"/>
+              <line x1="3" y1="6" x2="6" y2="3" stroke="#9CA3AF" stroke-width="0.18"/>
+              <line x1="0" y1="0" x2="3" y2="3" stroke="#9CA3AF" stroke-width="0.18"/>
+              <line x1="1.5" y1="0" x2="4.5" y2="3" stroke="#9CA3AF" stroke-width="0.18"/>
+            </pattern>
+            <pattern id="hatch-cedar" width="1.8" height="8.0" patternUnits="userSpaceOnUse">
+              <rect width="1.8" height="8.0" fill="#C48850"/>
+              <line x1="0" y1="0" x2="0" y2="8.0" stroke="#8C5828" stroke-width="0.18"/>
+            </pattern>
+            <pattern id="hatch-anth-rib" width="2.0" height="8.0" patternUnits="userSpaceOnUse">
+              <rect width="2.0" height="8.0" fill="#3B4048"/>
+              <rect x="0.0" y="0" width="0.7" height="8.0" fill="#4B525C"/>
+              <line x1="0" y1="0" x2="0" y2="8.0" stroke="#1F2328" stroke-width="0.14"/>
+            </pattern>
+            <pattern id="hatch-roof-rib" width="3.33" height="8.0" patternUnits="userSpaceOnUse">
+              <rect width="3.33" height="8.0" fill="#3E444D"/>
+              <rect x="1.2" y="0" width="0.75" height="8.0" fill="#525965"/>
+              <line x1="1.2" y1="0" x2="1.2" y2="8.0" stroke="#22262C" stroke-width="0.14"/>
+              <line x1="1.95" y1="0" x2="1.95" y2="8.0" stroke="#22262C" stroke-width="0.14"/>
+            </pattern>
+            <pattern id="hatch-timber" width="2.4" height="2.4" patternUnits="userSpaceOnUse">
+              <rect width="2.4" height="2.4" fill="#FDE68A"/>
+              <line x1="0" y1="0" x2="2.4" y2="2.4" stroke="#B45309" stroke-width="0.16"/>
+              <line x1="2.4" y1="0" x2="0" y2="2.4" stroke="#B45309" stroke-width="0.16"/>
+            </pattern>
+            <pattern id="hatch-zone1" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="2.5" height="2.5" fill="#DBEAFE" fill-opacity="0.55"/>
+              <line x1="0" y1="0" x2="0" y2="2.5" stroke="#2563EB" stroke-width="0.22"/>
+            </pattern>
+            <pattern id="hatch-zone2" width="3.0" height="3.0" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <rect width="3.0" height="3.0" fill="#E0F2FE" fill-opacity="0.45"/>
+              <line x1="0" y1="0" x2="0" y2="3.0" stroke="#0284C7" stroke-width="0.18" stroke-dasharray="0.9,0.6"/>
+            </pattern>
+            <marker id="arrow-end" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="2.6" markerHeight="2.6" orient="auto">
+              <path d="M 0,1 L 5.5,3 L 0,5 z" fill="#1F2937"/>
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="2.8" markerHeight="2.8" orient="auto">
+              <path d="M 0,1 L 5.5,3 L 0,5 z" fill="#1D4ED8"/>
+            </marker>
+            <marker id="arrow-red" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="2.8" markerHeight="2.8" orient="auto">
+              <path d="M 0,1 L 5.5,3 L 0,5 z" fill="#DC2626"/>
+            </marker>
+            </defs>
+<rect x="0.000" y="0.000" width="420.000" height="297.000" fill="#FFFFFF" stroke="none" stroke-width="0.000"/>
+<rect x="8.000" y="8.000" width="404.000" height="281.000" fill="none" stroke="#111827" stroke-width="0.550"/>
+<rect x="9.500" y="9.500" width="401.000" height="278.000" fill="none" stroke="#374151" stroke-width="0.180"/>
+<text x="42.917" y="7.200" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">1</text>
+<text x="42.917" y="291.000" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">1</text>
+<text x="109.750" y="7.200" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">2</text>
+<text x="109.750" y="291.000" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">2</text>
+<line x1="76.333" y1="8.000" x2="76.333" y2="9.500" stroke="#6B7280" stroke-width="0.180"/>
+<line x1="76.333" y1="287.500" x2="76.333" y2="289.000" stroke="#6B7280" stroke-width="0.180"/>
+<text x="176.583" y="7.200" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">3</text>
+<text x="176.583" y="291.000" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">3</text>
+<line x1="143.167" y1="8.000" x2="143.167" y2="9.500" stroke="#6B7280" stroke-width="0.180"/>
+<line x1="143.167" y1="287.500" x2="143.167" y2="289.000" stroke="#6B7280" stroke-width="0.180"/>
+<text x="243.417" y="7.200" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">4</text>
+<text x="243.417" y="291.000" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">4</text>
+<line x1="210.000" y1="8.000" x2="210.000" y2="9.500" stroke="#6B7280" stroke-width="0.180"/>
+<line x1="210.000" y1="287.500" x2="210.000" y2="289.000" stroke="#6B7280" stroke-width="0.180"/>
+<text x="310.250" y="7.200" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">5</text>
+<text x="310.250" y="291.000" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">5</text>
+<line x1="276.833" y1="8.000" x2="276.833" y2="9.500" stroke="#6B7280" stroke-width="0.180"/>
+<line x1="276.833" y1="287.500" x2="276.833" y2="289.000" stroke="#6B7280" stroke-width="0.180"/>
+<text x="377.083" y="7.200" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">6</text>
+<text x="377.083" y="291.000" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">6</text>
+<line x1="343.667" y1="8.000" x2="343.667" y2="9.500" stroke="#6B7280" stroke-width="0.180"/>
+<line x1="343.667" y1="287.500" x2="343.667" y2="289.000" stroke="#6B7280" stroke-width="0.180"/>
+<text x="6.600" y="44.850" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">A</text>
+<text x="413.400" y="44.850" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">A</text>
+<text x="6.600" y="114.350" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">B</text>
+<text x="413.400" y="114.350" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">B</text>
+<line x1="8.000" y1="79.000" x2="9.500" y2="79.000" stroke="#6B7280" stroke-width="0.180"/>
+<line x1="410.500" y1="79.000" x2="412.000" y2="79.000" stroke="#6B7280" stroke-width="0.180"/>
+<text x="6.600" y="183.850" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">C</text>
+<text x="413.400" y="183.850" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">C</text>
+<line x1="8.000" y1="148.500" x2="9.500" y2="148.500" stroke="#6B7280" stroke-width="0.180"/>
+<line x1="410.500" y1="148.500" x2="412.000" y2="148.500" stroke="#6B7280" stroke-width="0.180"/>
+<text x="6.600" y="253.350" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">D</text>
+<text x="413.400" y="253.350" font-size="1.80" font-weight="normal" fill="#6B7280" text-anchor="middle">D</text>
+<line x1="8.000" y1="218.000" x2="9.500" y2="218.000" stroke="#6B7280" stroke-width="0.180"/>
+<line x1="410.500" y1="218.000" x2="412.000" y2="218.000" stroke="#6B7280" stroke-width="0.180"/>
+<rect x="284.000" y="238.000" width="126.500" height="49.500" fill="#FFFFFF" stroke="#111827" stroke-width="0.450"/>
+<rect x="284.000" y="238.000" width="126.500" height="7.500" fill="#1E293B" stroke="#111827" stroke-width="0.300"/>
+<text x="286.500" y="243.000" font-size="2.35" font-weight="bold" fill="#FFFFFF" text-anchor="start">PACK 09 — QUANTITY SURVEYOR / BUILDERS&#x27; MERCHANT</text>
+<text x="408.000" y="243.000" font-size="1.90" font-weight="normal" fill="#CBD5E1" text-anchor="end">ISO A3  |  2026-12-13</text>
+<line x1="284.000" y1="256.500" x2="410.500" y2="256.500" stroke="#374151" stroke-width="0.220"/>
+<text x="286.500" y="248.600" font-size="1.55" font-weight="bold" fill="#64748B" text-anchor="start">PROJECT</text>
+<text x="286.500" y="251.500" font-size="2.05" font-weight="bold" fill="#0F172A" text-anchor="start">PROPOSED DETACHED HOBBY WORKSHOP &amp; HOME GYM (INCIDENTAL OUTBUILDING)</text>
+<text x="286.500" y="254.500" font-size="1.80" font-weight="normal" fill="#334155" text-anchor="start">Site: TBC — Site Address &amp; Postcode   |   Client: TBC</text>
+<line x1="284.000" y1="268.000" x2="410.500" y2="268.000" stroke="#374151" stroke-width="0.220"/>
+<text x="286.500" y="259.400" font-size="1.55" font-weight="bold" fill="#64748B" text-anchor="start">DRAWING TITLE</text>
+<text x="286.500" y="263.000" font-size="2.70" font-weight="bold" fill="#0F172A" text-anchor="start">INTERNAL 18 mm OSB3 PANEL LAYOUT &amp; MATERIAL TAKE-OFF</text>
+<text x="286.500" y="266.200" font-size="1.85" font-weight="bold" fill="#B45309" text-anchor="start">Status: FOR COST ESTIMATION &amp; MATERIAL TAKE-OFF</text>
+<line x1="284.000" y1="279.500" x2="410.500" y2="279.500" stroke="#374151" stroke-width="0.220"/>
+<line x1="336.000" y1="268.000" x2="336.000" y2="279.500" stroke="#374151" stroke-width="0.220"/>
+<line x1="390.000" y1="268.000" x2="390.000" y2="279.500" stroke="#374151" stroke-width="0.220"/>
+<text x="286.500" y="271.000" font-size="1.55" font-weight="bold" fill="#64748B" text-anchor="start">DRAWING NO.</text>
+<text x="286.500" y="276.800" font-size="4.00" font-weight="bold" fill="#0F172A" text-anchor="start">QS-01</text>
+<text x="338.200" y="271.000" font-size="1.55" font-weight="bold" fill="#64748B" text-anchor="start">SCALE @ A3</text>
+<text x="338.200" y="276.200" font-size="2.60" font-weight="bold" fill="#0F172A" text-anchor="start">1:50</text>
+<text x="392.200" y="271.000" font-size="1.55" font-weight="bold" fill="#64748B" text-anchor="start">REV</text>
+<text x="392.200" y="276.500" font-size="3.40" font-weight="bold" fill="#0F172A" text-anchor="start">P01</text>
+<rect x="284.000" y="279.500" width="126.500" height="8.000" fill="#F8FAFC" stroke="none" stroke-width="0.000"/>
+<text x="286.500" y="282.600" font-size="1.55" font-weight="bold" fill="#334155" text-anchor="start">DO NOT SCALE — WORK TO FIGURED DIMENSIONS. ALL DIMENSIONS IN MILLIMETRES.</text>
+<text x="286.500" y="285.700" font-size="1.55" font-weight="normal" fill="#475569" text-anchor="start">LPA: TBC — Local Planning Authority  |  Unfurnished Incidental Outbuilding (Future-Proofed Fabric)</text>
+<text x="18.000" y="18.000" font-size="3.20" font-weight="bold" fill="#0F172A" text-anchor="start">INTERNAL 18 MM OSB3 VERTICAL SHEET LAYOUT (1220 MM MODULE, ZERO-GAP BUTT JOINTS)</text>
+<line x1="18.000" y1="19.200" x2="180.000" y2="19.200" stroke="#0F172A" stroke-width="0.400"/>
+<text x="18.000" y="22.000" font-size="2.00" font-weight="bold" fill="#475569" text-anchor="start">SCALE 1:50 @ A3</text>
+<text x="22.000" y="30.500" font-size="1.85" font-weight="bold" fill="#334155" text-anchor="start">FRONT INTERNAL WALL (7 VERTICAL SHEET COLUMNS — CUT AROUND 6 OPENINGS)</text>
+<rect x="27.020" y="33.566" width="24.400" height="49.814" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="39.220" y="35.000" font-size="1.60" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">F1</text>
+<rect x="51.420" y="33.566" width="24.400" height="49.814" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="63.620" y="35.000" font-size="1.60" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">F2</text>
+<rect x="75.820" y="33.566" width="24.400" height="49.814" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="88.020" y="35.000" font-size="1.60" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">F3</text>
+<rect x="100.220" y="33.566" width="24.400" height="49.814" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="112.420" y="35.000" font-size="1.60" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">F4</text>
+<rect x="124.620" y="33.566" width="24.400" height="49.814" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="136.820" y="35.000" font-size="1.60" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">F5</text>
+<rect x="149.020" y="33.566" width="24.400" height="49.814" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="161.220" y="35.000" font-size="1.60" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">F6</text>
+<rect x="173.420" y="33.566" width="3.560" height="49.814" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="175.200" y="35.000" font-size="1.60" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">F7</text>
+<rect x="42.000" y="41.380" width="20.000" height="38.100" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.280"/>
+<rect x="82.000" y="41.380" width="40.000" height="42.000" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.280"/>
+<rect x="142.000" y="41.380" width="20.000" height="38.100" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.280"/>
+<rect x="35.000" y="33.220" width="40.000" height="6.000" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.280"/>
+<rect x="82.000" y="33.220" width="40.000" height="6.000" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.280"/>
+<rect x="129.000" y="33.220" width="40.000" height="6.000" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.280"/>
+<rect x="27.020" y="80.480" width="54.980" height="2.900" fill="#FDE68A" stroke="#92400E" stroke-width="0.180" fill-opacity="0.70"/>
+<rect x="122.000" y="80.480" width="54.980" height="2.900" fill="#FDE68A" stroke="#92400E" stroke-width="0.180" fill-opacity="0.70"/>
+<text x="22.000" y="97.000" font-size="1.85" font-weight="bold" fill="#334155" text-anchor="start">REAR INTERNAL WALL (7 VERTICAL SHEET COLUMNS — FULL HEIGHT, 1220 × 2246 mm)</text>
+<rect x="27.020" y="102.456" width="24.400" height="44.924" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="39.220" y="124.000" font-size="1.55" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">R1 (1220)</text>
+<rect x="51.420" y="102.456" width="24.400" height="44.924" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="63.620" y="124.000" font-size="1.55" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">R2 (1220)</text>
+<rect x="75.820" y="102.456" width="24.400" height="44.924" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="88.020" y="124.000" font-size="1.55" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">R3 (1220)</text>
+<rect x="100.220" y="102.456" width="24.400" height="44.924" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="112.420" y="124.000" font-size="1.55" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">R4 (1220)</text>
+<rect x="124.620" y="102.456" width="24.400" height="44.924" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="136.820" y="124.000" font-size="1.55" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">R5 (1220)</text>
+<rect x="149.020" y="102.456" width="24.400" height="44.924" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="161.220" y="124.000" font-size="1.55" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">R6 (1220)</text>
+<rect x="173.420" y="102.456" width="3.560" height="44.924" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="175.200" y="124.000" font-size="1.55" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">R7</text>
+<text x="194.000" y="31.000" font-size="1.80" font-weight="bold" fill="#334155" text-anchor="start">LEFT INTERNAL WALL (3 RAKED SHEETS)</text>
+<polygon points="270.880,81.380 246.480,81.380 246.480,33.286 270.880,31.578" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="258.680" y="59.000" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">S1</text>
+<polygon points="246.480,81.380 222.080,81.380 222.080,34.994 246.480,33.286" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="234.280" y="59.000" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">S2</text>
+<polygon points="222.080,81.380 201.380,81.380 201.380,36.443 222.080,34.994" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="211.730" y="59.000" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">S3</text>
+<text x="284.000" y="31.000" font-size="1.80" font-weight="bold" fill="#334155" text-anchor="start">RIGHT INTERNAL WALL (3 RAKED SHEETS)</text>
+<polygon points="291.120,81.380 315.520,81.380 315.520,33.286 291.120,31.578" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="303.320" y="59.000" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">S1</text>
+<polygon points="315.520,81.380 339.920,81.380 339.920,34.994 315.520,33.286" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="327.720" y="59.000" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">S2</text>
+<polygon points="339.920,81.380 360.620,81.380 360.620,36.443 339.920,34.994" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<text x="350.270" y="59.000" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="middle" class="halo">S3</text>
+<text x="196.000" y="97.000" font-size="1.80" font-weight="bold" fill="#334155" text-anchor="start">WASHROOM PARTITIONS (BOTH FACES — 10 PANELS, 838 DOOR)</text>
+<rect x="196.000" y="100.664" width="24.400" height="46.716" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<rect x="220.400" y="100.664" width="20.440" height="46.716" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<rect x="221.240" y="107.760" width="16.760" height="39.620" fill="#FFFFFF" stroke="#0F172A" stroke-width="0.280"/>
+<text x="229.620" y="129.000" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="middle">838</text>
+<polygon points="260.000,147.380 284.400,147.380 284.400,102.298 260.000,100.590" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<polygon points="284.400,147.380 286.480,147.380 286.480,102.443 284.400,102.298" fill="url(#hatch-osb)" stroke="#0F172A" stroke-width="0.350"/>
+<rect x="18.000" y="164.000" width="254.000" height="5.200" fill="#0F172A" stroke="#0F172A" stroke-width="0.250"/>
+<text x="20.000" y="167.600" font-size="2.05" font-weight="bold" fill="#FFFFFF" text-anchor="start">SUMMARY BILL OF QUANTITIES — FULL CSV: DRAWINGS/09-QUANTITIES-TENDERING/BILL_OF_QUANTITIES.CSV</text>
+<rect x="18.000" y="169.200" width="254.000" height="5.400" fill="#E2E8F0" stroke="#334155" stroke-width="0.220"/>
+<text x="19.500" y="172.872" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="start">Element / Material</text>
+<line x1="70.000" y1="169.200" x2="70.000" y2="174.600" stroke="#64748B" stroke-width="0.160"/>
+<text x="71.500" y="172.872" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="start">Specification</text>
+<line x1="144.000" y1="169.200" x2="144.000" y2="174.600" stroke="#64748B" stroke-width="0.160"/>
+<text x="145.500" y="172.872" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="start">Net Qty</text>
+<line x1="172.000" y1="169.200" x2="172.000" y2="174.600" stroke="#64748B" stroke-width="0.160"/>
+<text x="173.500" y="172.872" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="start">Order (+10%)</text>
+<line x1="204.000" y1="169.200" x2="204.000" y2="174.600" stroke="#64748B" stroke-width="0.160"/>
+<text x="205.500" y="172.872" font-size="1.70" font-weight="bold" fill="#0F172A" text-anchor="start">Procurement Unit / Note</text>
+<rect x="18.000" y="174.600" width="254.000" height="5.200" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="178.136" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">Ground Screws</text>
+<line x1="70.000" y1="174.600" x2="70.000" y2="179.800" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="178.136" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Ø76×1400mm Galv. Helical + Ø140 Flange</text>
+<line x1="144.000" y1="174.600" x2="144.000" y2="179.800" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="178.136" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">15 No.</text>
+<line x1="172.000" y1="174.600" x2="172.000" y2="179.800" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="178.136" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">15 No.</text>
+<line x1="204.000" y1="174.600" x2="204.000" y2="179.800" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="178.136" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">5 × 3 grid (length TBC soil test)</text>
+<rect x="18.000" y="179.800" width="254.000" height="5.200" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="183.336" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">Pest-Barrier Sheet</text>
+<line x1="70.000" y1="179.800" x2="70.000" y2="185.000" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="183.336" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">3 mm Solid Black Recycled Plastic</text>
+<line x1="144.000" y1="179.800" x2="144.000" y2="185.000" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="183.336" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">32.0 m²</text>
+<line x1="172.000" y1="179.800" x2="172.000" y2="185.000" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="183.336" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">35.2 m²</text>
+<line x1="204.000" y1="179.800" x2="204.000" y2="185.000" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="183.336" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">12× 2440×1220 sheets under chassis</text>
+<rect x="18.000" y="185.000" width="254.000" height="5.200" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="188.536" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">100 mm Rockwool</text>
+<line x1="70.000" y1="185.000" x2="70.000" y2="190.200" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="188.536" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Flexi-Slab 0.038 W/mK (Floor/Wall/Roof)</text>
+<line x1="144.000" y1="185.000" x2="144.000" y2="190.200" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="188.536" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">112.0 m²</text>
+<line x1="172.000" y1="185.000" x2="172.000" y2="190.200" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="188.536" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">123.2 m²</text>
+<line x1="204.000" y1="185.000" x2="204.000" y2="190.200" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="188.536" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Floor 26.5 + Walls 57.0 + Roof 28.5 m²</text>
+<rect x="18.000" y="190.200" width="254.000" height="5.200" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="193.736" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">50 mm Rigid PIR</text>
+<line x1="70.000" y1="190.200" x2="70.000" y2="195.400" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="193.736" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Celotex / Kingspan Foil-Faced (R=2.25)</text>
+<line x1="144.000" y1="190.200" x2="144.000" y2="195.400" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="193.736" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">80.6 m²</text>
+<line x1="172.000" y1="190.200" x2="172.000" y2="195.400" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="193.736" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">88.7 m²</text>
+<line x1="204.000" y1="190.200" x2="204.000" y2="195.400" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="193.736" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">31× 2400×1200 boards (Floor+Ext. Walls)</text>
+<rect x="18.000" y="195.400" width="254.000" height="5.200" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="198.936" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">22 mm Egger Protect</text>
+<line x1="70.000" y1="195.400" x2="70.000" y2="200.600" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="198.936" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">P5 T&amp;G Structural Subfloor (2400×600)</text>
+<line x1="144.000" y1="195.400" x2="144.000" y2="200.600" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="198.936" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">28.7 m²</text>
+<line x1="172.000" y1="195.400" x2="172.000" y2="200.600" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="198.936" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">31.6 m²</text>
+<line x1="204.000" y1="195.400" x2="204.000" y2="200.600" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="198.936" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">22× boards (28 cut pieces staggered)</text>
+<rect x="18.000" y="200.600" width="254.000" height="5.200" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="204.136" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">12 mm Ext. OSB3</text>
+<line x1="70.000" y1="200.600" x2="70.000" y2="205.800" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="204.136" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Structural Sheathing (2440×1220)</text>
+<line x1="144.000" y1="200.600" x2="144.000" y2="205.800" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="204.136" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">51.2 m²</text>
+<line x1="172.000" y1="200.600" x2="172.000" y2="205.800" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="204.136" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">56.3 m²</text>
+<line x1="204.000" y1="200.600" x2="204.000" y2="205.800" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="204.136" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">19× full 8×4 sheets</text>
+<rect x="18.000" y="205.800" width="254.000" height="5.200" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="209.336" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">18 mm Int. OSB3</text>
+<line x1="70.000" y1="205.800" x2="70.000" y2="211.000" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="209.336" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Internal Wall &amp; Partition Lining (2440×1220)</text>
+<line x1="144.000" y1="205.800" x2="144.000" y2="211.000" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="209.336" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">59.8 m²</text>
+<line x1="172.000" y1="205.800" x2="172.000" y2="211.000" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="209.336" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">65.8 m²</text>
+<line x1="204.000" y1="205.800" x2="204.000" y2="211.000" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="209.336" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">23× full 8×4 sheets (ceiling unlined)</text>
+<rect x="18.000" y="211.000" width="254.000" height="5.200" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="214.536" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">25×50 Timber Battens</text>
+<line x1="70.000" y1="211.000" x2="70.000" y2="216.200" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="214.536" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Treated C16 Counter + Cladding Battens</text>
+<line x1="144.000" y1="211.000" x2="144.000" y2="216.200" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="214.536" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">262 lm</text>
+<line x1="172.000" y1="211.000" x2="172.000" y2="216.200" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="214.536" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">288 lm</text>
+<line x1="204.000" y1="211.000" x2="204.000" y2="216.200" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="214.536" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">54 vertical + 35 horizontal runs</text>
+<rect x="18.000" y="216.200" width="254.000" height="5.200" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="219.736" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">18×145 mm Skirting</text>
+<line x1="70.000" y1="216.200" x2="70.000" y2="221.400" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="219.736" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Plywood Skirting (Z=231..376 mm)</text>
+<line x1="144.000" y1="216.200" x2="144.000" y2="221.400" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="219.736" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">26.4 lm</text>
+<line x1="172.000" y1="216.200" x2="172.000" y2="221.400" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="219.736" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">29.0 lm</text>
+<line x1="204.000" y1="216.200" x2="204.000" y2="221.400" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="219.736" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Main room + washroom both sides</text>
+<rect x="18.000" y="221.400" width="254.000" height="5.200" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.160"/>
+<text x="19.500" y="224.936" font-size="1.70" font-weight="bold" fill="#1E293B" text-anchor="start">VCL Membrane</text>
+<line x1="70.000" y1="221.400" x2="70.000" y2="226.600" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="71.500" y="224.936" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">500-gauge Polythene + Foil Tape</text>
+<line x1="144.000" y1="221.400" x2="144.000" y2="226.600" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="170.500" y="224.936" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">54.0 m²</text>
+<line x1="172.000" y1="221.400" x2="172.000" y2="226.600" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="202.500" y="224.936" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="end">62.0 m²</text>
+<line x1="204.000" y1="221.400" x2="204.000" y2="226.600" stroke="#CBD5E1" stroke-width="0.140"/>
+<text x="205.500" y="224.936" font-size="1.70" font-weight="normal" fill="#1E293B" text-anchor="start">Continuous warm side of external studs</text>
+<rect x="18.000" y="164.000" width="254.000" height="62.600" fill="none" stroke="#334155" stroke-width="0.280"/>
+<rect x="304.000" y="98.000" width="100.000" height="38.300" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.250"/>
+<rect x="304.000" y="98.000" width="100.000" height="5.200" fill="#1E293B" stroke="none" stroke-width="0.000"/>
+<text x="306.200" y="101.600" font-size="2.00" font-weight="bold" fill="#FFFFFF" text-anchor="start">QS TAKE-OFF NOTES</text>
+<text x="306.200" y="106.000" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">• All quantities derived directly</text>
+<text x="306.200" y="108.950" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">  from the 3D BIM model geometry.</text>
+<text x="306.200" y="111.900" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">• +10% cutting/wastage allowance</text>
+<text x="306.200" y="114.850" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">  included in Order column.</text>
+<text x="306.200" y="117.800" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">• Excludes LGSF steel tonnage</text>
+<text x="306.200" y="120.750" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">  (quote from Pack 03 CSV),</text>
+<text x="306.200" y="123.700" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">  glazing (Pack 05), cladding &amp;</text>
+<text x="306.200" y="126.650" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">  Kingspan roof (Pack 06), and</text>
+<text x="306.200" y="129.600" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">  M&amp;E / soakaway (Pack 07).</text>
+<text x="306.200" y="132.550" font-size="1.78" font-weight="normal" fill="#1E293B" text-anchor="start">• Ceiling completely unlined.</text>
+<text x="20.000" y="256.500" font-size="1.80" font-weight="bold" fill="#334155" text-anchor="start">GRAPHIC SCALE 1:50 (METRES)</text>
+<rect x="20.000" y="258.000" width="10.000" height="1.800" fill="#111827" stroke="#111827" stroke-width="0.200"/>
+<text x="20.000" y="262.200" font-size="1.70" font-weight="normal" fill="#334155" text-anchor="middle">0</text>
+<rect x="30.000" y="258.000" width="10.000" height="1.800" fill="#FFFFFF" stroke="#111827" stroke-width="0.200"/>
+<text x="30.000" y="262.200" font-size="1.70" font-weight="normal" fill="#334155" text-anchor="middle">0.5</text>
+<rect x="40.000" y="258.000" width="10.000" height="1.800" fill="#111827" stroke="#111827" stroke-width="0.200"/>
+<text x="40.000" y="262.200" font-size="1.70" font-weight="normal" fill="#334155" text-anchor="middle">1</text>
+<rect x="50.000" y="258.000" width="10.000" height="1.800" fill="#FFFFFF" stroke="#111827" stroke-width="0.200"/>
+<text x="50.000" y="262.200" font-size="1.70" font-weight="normal" fill="#334155" text-anchor="middle">1.5</text>
+<rect x="60.000" y="258.000" width="10.000" height="1.800" fill="#111827" stroke="#111827" stroke-width="0.200"/>
+<text x="60.000" y="262.200" font-size="1.70" font-weight="normal" fill="#334155" text-anchor="middle">2</text>
+<text x="70.000" y="262.200" font-size="1.70" font-weight="bold" fill="#111827" text-anchor="middle">2.5m</text>
+</svg>

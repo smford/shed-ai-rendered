@@ -1,0 +1,7 @@
+Unit_ID,Description,Qty,SO_Width_mm,SO_Height_mm,X_Range_mm,Z_Range_mm,Gross_SO_Area_m2,Uw_Target_Wm2K,Trickle_EA_mm2,Safety_PartK,Security_PartQ,PartB_Egress,Finish_RAL
+D1,Central Outward Twin French Door (Low Threshold),1,2000,2100,3000..5000,231..2331,4.2,1.2,10000,Yes (BS EN 12150/12600),PAS 24,Main Exit,RAL 7016 Anthracite Black
+W1,Front Left Tall Egress Casement Window,1,1000,1905,1000..2000,426..2331,1.91,1.2,5000,Yes (Sill 195mm < 800mm),PAS 24,Yes (90 deg Egress Hinges),RAL 7016 Anthracite Black
+W2,Front Right Tall Egress Casement Window,1,1000,1905,6000..7000,426..2331,1.91,1.2,5000,Yes (Sill 195mm < 800mm),PAS 24,Yes (90 deg Egress Hinges),RAL 7016 Anthracite Black
+C1,Front Left Fixed Clerestory Window,1,2000,300,650..2650,2439..2739,0.6,1.2,4000,Double Glazed Low-E,Toughened Opt.,N/A,RAL 7016 Anthracite Black
+C2,Front Centre Fixed Clerestory Window,1,2000,300,3000..5000,2439..2739,0.6,1.2,4000,Double Glazed Low-E,Toughened Opt.,N/A,RAL 7016 Anthracite Black
+C3,Front Right Fixed Clerestory Window,1,2000,300,5350..7350,2439..2739,0.6,1.2,4000,Double Glazed Low-E,Toughened Opt.,N/A,RAL 7016 Anthracite Black
