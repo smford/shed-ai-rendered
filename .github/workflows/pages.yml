@@ -28,12 +28,19 @@ jobs:
       - name: Assemble static site artifact
         run: |
           rm -rf _site
-          mkdir -p _site/docs/renders _site/exports _site/furnished/docs/renders _site/furnished/exports
+          mkdir -p _site/docs/renders _site/exports _site/furnished/docs/renders _site/furnished/exports _site/drawings
 
           cp -R site/. _site/
-          # Bust Cloudflare / browser JS & CSS cache on every deployment
+          cp -R drawings/. _site/drawings/
+
+          # Bust Cloudflare / browser JS & CSS cache across all pages on every deployment
           SHORT_SHA="${GITHUB_SHA::8}"
-          sed -i "s|./styles.css|./styles.css?v=${SHORT_SHA}|g; s|./app.js|./app.js?v=${SHORT_SHA}|g" _site/index.html
+          find _site -name "*.html" -exec sed -i \
+            -e "s|styles.css|styles.css?v=${SHORT_SHA}|g" \
+            -e "s|app.js|app.js?v=${SHORT_SHA}|g" \
+            -e "s|drawings.css|drawings.css?v=${SHORT_SHA}|g" \
+            -e "s|drawings.js|drawings.js?v=${SHORT_SHA}|g" {} +
+
           cp -R docs/renders/. _site/docs/renders/
           cp exports/uk-garden-outbuilding.glb _site/exports/
           cp -R furnished/docs/renders/. _site/furnished/docs/renders/
