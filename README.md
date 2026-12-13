@@ -2,6 +2,8 @@
 
 Component-level 3D parametric architectural model of an **`8000 × 4000 × 3000 mm`** UK garden outbuilding (**Hobby Workshop & Home Gym**, future-proofed for a **Granny Annex** conversion), engineered to CIAT architectural detailing standards and constructed in **IngeTrazo**.
 
+**Live Interactive 3D Showcase (GitHub Pages):** [https://stephenford.org/shed-ai-rendered/](https://stephenford.org/shed-ai-rendered/) *(auto-deployed on push to `main` via [`.github/workflows/pages.yml`](.github/workflows/pages.yml))*
+
 ![Exterior Front Isometric](docs/renders/01_exterior_front_iso.png)
 
 ## Key Project Metrics
