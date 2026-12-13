@@ -1,5 +1,5 @@
-# Role & Execution Mode — 4.0 m Studio Loft (Furnished Annex Simulation)
-Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modeller**. Your objective is to construct an accurate, component-level 3D parametric model of the **4.0 m Studio Loft** variant (`8000 × 4000 × 4000 mm`) of the UK garden outbuilding (Hobby Workshop & Home Gym, future-proofed for a Granny Annex conversion) inside **ingetrazo** using its MCP integration.
+# Role & Execution Mode — 4.0 m Studio Loft (8×4) (Furnished Annex Simulation)
+Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modeller**. Your objective is to construct an accurate, component-level 3D parametric model of the **4.0 m Studio Loft (8×4)** variant (`8000 × 4000 × 4000 mm`) of the UK garden outbuilding (Hobby Workshop & Home Gym, future-proofed for a Granny Annex conversion) inside **ingetrazo** using its MCP integration.
 
 ## Model Efficiency & Workflow Rules (CRITICAL)
 1. **Use Pre-Calculated Coordinates:** All structural dimensions, layer thicknesses, and `(X, Y, Z)` millimeter coordinates are pre-calculated in the Master Coordinate Table below. Do NOT waste tokens recalculating offsets—execute MCP geometry calls directly from these exact values.
@@ -9,22 +9,22 @@ Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modelle
 ---
 
 ## Master Coordinate & Dimension Reference (All Units in Millimeters — Variant `4.0m`)
-* **Variant Summary:** **4.0 m Studio Loft** — Dramatic studio-loft volume (4.00 m front / 3.72 m rear) with 950 mm clerestories & 3.51 m ceiling. Max height `4000mm` (`4.0m`) exceeds the 2.5 m boundary PD limit; Full Householder Planning Permission is required.
+* **Variant Summary:** **4.0 m Studio Loft (8×4)** — Dramatic studio-loft volume (8×4×4.0 m, 25.93 m² GIA) with 950 mm clerestories & 3.51 m ceiling. Max height `4000mm` (`4.0m`) exceeds the 2.5 m boundary PD limit; Full Householder Planning Permission is required.
 * **Coordinate Origin `(0, 0, 0)`:** Front-left external corner of the building at ground level.
   * **`X`-axis (Length):** `0` (Left external face) to `8000` (Right external face).
-  * **`Y`-axis (Depth):** `0` (Front external cedar face) to `4000` (Rear external anthracite steel face).
+  * **`Y`-axis (Depth):** `0` (Front external cedar face) to **`4000`** (Rear external anthracite steel face).
   * **`Z`-axis (Height):** `0` (Ground level) up to **`4000`** (Maximum front roofline).
 * **Boundary Setbacks:** Left boundary at `X = -1000`, Right boundary at `X = 9000`, Rear boundary at `Y = 5000` (`1000mm` clearance on all three boundary sides; `890mm` from rear box gutter).
 * **Vertical Elevation (`Z`) Stack:**
   * `Z = 0` to `Z = 50`: Exposed ground screw heads (`50mm` air gap beneath chassis).
   * `Z = 50` to `Z = 53`: `3mm` solid black recycled-plastic pest-barrier sheet (`8000 × 4000`).
-  * `Z = 53` to `Z = 159`: `106mm` LGSF floor joists (`400mm` centres) + `100mm` Rockwool (`0.038 W/mK`), structural core footprint `7710 × 3723` (`X = 145..7855`, `Y = 132..3855`) aligned over perimeter ground screws.
+  * `Z = 53` to `Z = 159`: `106mm` LGSF floor joists (`400mm` centres) + `100mm` Rockwool (`0.038 W/mK`), structural core footprint `7710 × 3723` (`X = 145..7855`, `Y = 132..3855`) aligned over `15` ground screws (`5 × 3` grid).
   * `Z = 159` to `Z = 209`: `50mm` rigid PIR insulation (`R = 2.25 m²K/W`).
   * `Z = 209` to `Z = 231`: `22mm` Egger Protect structural subfloor → **Finished Floor Level (FFL) = `Z = 231`**.
   * **Roof Slope & Heights:** Single continuous plane falling `4.0°` (`slope = -0.070`) from front (`Y = 0`) to rear (`Y = 4000`), dropping `280mm` across `4000mm`.
     * Front roof top edge (`Y = 0`): **`Z = 4000`** | Underside of front roof joists: **`Z = 3739`** (`3508` clear above FFL).
     * Rear roof top edge (`Y = 4000`): **`Z = 3720`** | Underside of rear roof joists: **`Z = 3459`** (`3228` clear above FFL).
-    * Roof assembly: `120mm` Kingspan QuadCore KS1000RW trapezoidal panels (`+35mm` ribs = `155mm` total, U-value `0.15 W/m²K`, Anthracite Black) over `106mm` LGSF roof joists (`600mm` centres).
+    * Roof assembly: `120mm` Kingspan QuadCore KS1000RW trapezoidal panels (`+35mm` ribs = `155mm` total, U-value `0.15 W/m²K`, Anthracite Black) over **`106mm` LGSF roof joists (`600mm` centres)**.
 * **Front Elevation Proportioning (`4.0m`):**
   * Lower French Door & Side Window Heads: **`Z = 2331`** (fixed across all heights).
   * Solid Cedar Transom Band above lower heads: **`280mm`** (`Z = 2331` to `Z = 2611`).
@@ -34,7 +34,7 @@ Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modelle
   * **Front Wall (`Y = 0` to `Y = 256`, total `256mm`):** `20mm` vertical Western Red Cedar cladding (`#A66E38`, `Y = 0..20`) → `25mm` horizontal timber battens (`Y = 20..45`) → `25mm` vertical timber counter-battens (`Y = 45..70`) → `50mm` PIR (`R = 2.25 m²K/W`, `Y = 70..120`) → `12mm` external OSB3 sheathing (`Y = 120..132`) → `106mm` LGSF C-studs (`600mm` centres, `Y = 132..238`) + `100mm` Rockwool (`0.038 W/mK`) → Vapour Control Layer (VCL) → `18mm` internal OSB3 sheets (`Y = 238..256`).
   * **Left, Right & Rear Walls (`269mm` total thickness):** `33mm` non-combustible Anthracite Grey trapezoidal steel cladding (`#2B2E33`) → `25mm` horizontal timber battens → `25mm` vertical timber counter-battens → `50mm` PIR → `12mm` external OSB3 sheathing → `106mm` LGSF C-studs (`600mm` centres) + `100mm` Rockwool → VCL → `18mm` internal OSB3 sheets.
     * Left internal face `X = 269` | Right internal face `X = 7731` | Front internal face `Y = 256` | Rear internal face `Y = 3731`.
-  * **Internal Dimensions:** `7462mm (X) × 3475mm (Y)` = **`25.93 m²`** internal floor area (strictly `< 30 m²`).
+  * **Internal Dimensions:** `7462mm (X) × 3475mm (Y)` = **`25.93 m²`** internal floor area (strictly `< 30 m²` Class 6 Building Control exempt footprint threshold (`4.07 m²` headroom)).
 
 ---
 
@@ -42,9 +42,9 @@ Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modelle
 
 ### Task 1: Site Boundaries, Ground Screws & Floor Assembly
 1. Draw site reference boundary lines at `X = -1000`, `X = 9000`, and `Y = 5000` on `Z = 0`.
-2. Place **15 ground screws** in a `5 × 3` grid (`X = 150, 2075, 4000, 5925, 7850` × `Y = 150, 2000, 3850`) rising from `Z = 0` to `Z = 50`.
+2. Place **`15` ground screws** in a `5 × 3` grid (`X = 150, 2075, 4000, 5925, 7850` × `Y = 150, 2000, 3850`) rising from `Z = 0` to `Z = 50`.
 3. Model the `3mm` plastic pest-barrier sheet (`Z = 50` to `53`, footprint `8000 × 4000`).
-4. Model the `106mm` LGSF perimeter ring-beam, mid-span bridging (`Y = 2000`), and floor joists at **`400mm` centres** (`Z = 53` to `159`, structural footprint `7710 × 3723`: `X = 145..7855`, `Y = 132..3855`) with `100mm` Rockwool infill, topped by `50mm` PIR boards (`Z = 159` to `209`) and `22mm` Egger Protect subfloor (`Z = 209` to `231`, FFL).
+4. Model the `106mm` LGSF perimeter ring-beam, intermediate bridging over internal screw rows, and floor joists at **`400mm` centres** (`Z = 53` to `159`, structural footprint `7710 × 3723`: `X = 145..7855`, `Y = 132..3855`) with `100mm` Rockwool infill, topped by `50mm` PIR boards (`Z = 159` to `209`) and `22mm` Egger Protect subfloor (`Z = 209` to `231`, FFL).
 
 ### Task 2: External LGSF Wall Framing & Sloped Roof Joists
 1. Model the four external `106mm` LGSF stud walls (`600mm` centres, with double boxed `106mm` king posts at all window/door jambs and clerestory piers), following the continuous `4.0°` roof joist underside plane `z = 3739 - 0.07·y`:
@@ -52,7 +52,7 @@ Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modelle
    * Rear wall (`Y = 3749` to `3855`): Top underside meets sloped roof joists (`Z = 3459` at `Y = 4000`; `3476.6..3469.2` at `Y = 3749..3855`).
    * Left (`X = 145` to `251`) and Right (`X = 7749` to `7855`) raked walls sloping at `4.0°` between front and rear walls.
    * **Tall-Wall Lateral Restraint (`4.0m`):** Install continuous horizontal LGSF mid-height nogging rows at `Z = 1500mm` across all four external walls and full-height internal partitions to control stud slenderness.
-2. Model `106mm` LGSF roof joists at **`600mm` centres** (aligned inline over rear wall studs) spanning front-to-back at a `4.0°` pitch, complete with heavy-duty boxed `106mm` headers over all front openings (`Z = 2331..2611` transom band + `Z = 3561..3739` continuous front roof ring-header).
+2. Model **`106mm` LGSF roof joists** at **`600mm` centres** spanning front-to-back at a `4.0°` pitch, complete with heavy-duty boxed headers over all front openings (`Z = 2331..2611` transom band + `Z = 3561..3739` continuous front roof ring-header).
 3. Pack all wall and roof framing cavities with `100mm` Rockwool insulation.
 
 ### Task 3: Front Elevation Doors & Windows (Main + Proportioned Clerestories)
@@ -73,7 +73,7 @@ Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modelle
    * **Left, Right & Rear Walls:** `33mm` thick non-combustible Euroclass A1 Anthracite Grey trapezoidal steel cladding (`#2B2E33`).
 
 ### Task 5: Roof Panels, Fascia/Verge Trims & Rear Gutter
-1. Install `120mm` Kingspan QuadCore KS1000RW trapezoidal roof panels (`+35mm` crowns = `155mm` total, Anthracite Black `#2B2E33`) at a `4.0°` slope, extending **`45mm` past the rear cladding** (`Y = 4000` to `Y = 4045`).
+1. Install `120mm` Kingspan QuadCore KS1000RW trapezoidal roof panels (`+35mm` crowns = `155mm` total, Anthracite Black `#2B2E33`) at a `4.0°` slope, extending **`45mm` past the rear cladding** (`Y = 4000` to `Y = 4045`, drained roof plan area `32.36 m²`).
 2. Install **`220mm` deep** Anthracite Black folded metal fascia and verge trims around the roof perimeter so the highest front point sits at exactly **`Z = 4000`** (leaving `219mm` cedar frieze clearance above the `Z = 3561` clerestory heads).
 3. Mount a `110mm` wide black gutter along the rear overhang (`Y = 4000` to `Y = 4110`), verifying **`890mm` (`89cm`) clearance** to the rear boundary (`Y = 5000`).
 
@@ -98,13 +98,13 @@ Act as a **UK Chartered Architectural Technologist (CIAT) and 3D BIM/CAD Modelle
 Model all three bathroom fixtures inside the `2100mm (X: 269..2369) × 1200mm (Y: 2531..3731)` back-left bathroom to comply with **Approved Document M4(1) Diagram 1.3**, **Approved Document G**, **Approved Document F**, **Approved Document K**, **BS 7671 Section 701 (Part P)**, and **BS 6465-2**:
 1. **Walk-In / Sliding Rectangular Shower (`1200 × 800mm`, Left End `X = 269..1069`, `Y = 2531..3731`):**
    * Low-profile `35mm` stone-resin shower tray (`Z = 231..266`) with `90mm` chrome waste.
-   * `1950mm` high `8mm` Part K toughened glass sliding enclosure along `X = 1047..1069` (`Z = 266..2216`, fixed front panel `Y = 2531..3145`, sliding rear door `Y = 3115..3731`).
+   * `1950mm` high `8mm` Part K toughened glass sliding enclosure along `X = 1047..1069` (`Z = 266..2216`).
    * TMV2/TMV3 anti-scald thermostatic bar mixer (`Z = 1281`), chrome riser rail, and `220mm` overhead rainfall drencher (`Z = 2095`) on the left wall (`X = 269`).
 2. **Back-to-Wall WC + Concealed `80mm` Dual-Flush Cistern (Right Partition Wall `X = 2369`, Centerline `Y = 3251`):**
    * Slimline `80mm` concealed steel frame & `4/2.6 L` Part G dual-flush cistern housed inside the `106mm` Right partition stud cavity (`X = 2397..2477`), with chrome dual-flush plate at `Z = 1231..1391`.
-   * Short-projection `520 × 360 × 420mm` ceramic back-to-wall pan (`X = 1849..2369`, `Y = 3071..3431`), verifying **`780mm`** frontal clearance (`≥ 750mm` M4(1)), **`480mm`** rear side clearance (`≥ 450mm` M4(1)), and **`460mm`** clearance to vanity front (`≥ 450mm` M4(1)).
+   * Short-projection `520 × 360 × 420mm` ceramic back-to-wall pan (`X = 1849..2369`), verifying **`780mm`** frontal clearance (`≥ 750mm` M4(1)), **`480mm`** rear side clearance (`≥ 450mm` M4(1)), and **`460mm`** clearance to vanity front (`≥ 450mm` M4(1)).
 3. **Compact Floor-Standing Vanity Unit & Ceramic Hand Basin (`400 × 260mm`, Front Partition Wall `Y = 2531`, `X = 1100..1500`):**
-   * Floor-standing slimline cabinet (`Y = 2531..2791`, `31mm` clear margin each side between shower glass `X = 1069` and `838mm` doorway `X = 1531`; zero deep bolts into pocket cassette) topped by gloss white moulded ceramic basin (rim **`820mm`** above FFL, `Z = 1051`), Part G `≤ 6 L/min` mono mixer tap, and `400 × 650mm` framed mirror.
+   * Floor-standing slimline cabinet (`Y = 2531..2791`, `31mm` clear margin each side between shower glass `X = 1069` and `838mm` doorway `X = 1531`) topped by gloss white moulded ceramic basin (rim **`820mm`** above FFL, `Z = 1051`), Part G `≤ 6 L/min` mono mixer tap, and `400 × 650mm` framed mirror.
 4. **Part F Mechanical Extract Fan (`15 L/s`) & Door Undercut:**
    * `150 × 150mm` axial extract fan on rear external wall (`X = 1700`, `Y = 3731`, `Z = 2331`, `631mm` clear of shower → BS 7671 Outside Zones) with `100mm` wall duct and external anthracite gravity cowl (`Y = 4000..4040`).
 
@@ -119,5 +119,6 @@ Model all three bathroom fixtures inside the `2100mm (X: 269..2369) × 1200mm (Y
    * **Slimline `80L` Horizontal Electric Unvented Hot Water Cylinder (`1066 × 275 × 506mm`, `3.0 kW / 16A`)** mounted structurally to the rear wall (`X = 2580..3646`, `Z = 1880..2386`), oak floating shelf, `16A` DP isolator, visible air-gap tundish, and `22mm` copper D2 rear wall discharge at `Z = 140mm`.
 4. **Open-Plan Living & Dining Area (`X = 269..5030`, `Y = 256..3131`):**
    * `1800 × 860mm` 2-seater sofa against left wall, `500 × 900mm` oak coffee table, wall-mounted `43"` TV + floating media console on the solid bedroom partition wall, and `900 × 750mm` 2-person dining table + 2 chairs.
-5. **Part B Fire Detection (BS 5839-6 Grade D1, Category LD2):**
-   * 3 interlinked mains-powered ceiling/joist alarms mounted cleanly at roof joist underside (`z = 3739 - 0.07·y`): Kitchen Heat (`X = 3400, Y = 2950`), Living Optical Smoke (`X = 2800, Y = 1450`), Bedroom Optical Smoke (`X = 6400, Y = 1450`).
+5. **Part B Fire Detection (BS 5839-6 Grade D1, Category LD2) & Average UK Adult Male Scale Reference (`1755 mm`):**
+   * 3 interlinked mains-powered ceiling/joist alarms mounted cleanly at roof joist underside (`z = 3739 - 0.07·y`): Kitchen Heat, Living Optical Smoke, and Bedroom Optical Smoke.
+   * `1755 mm` (`5' 9"`, ONS average UK adult male) standing scale figure on `Z = 231` FFL inside the central living/workshop volume for accurate visual headroom & spatial scale.

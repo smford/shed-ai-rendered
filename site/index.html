@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UK Garden Outbuilding — 3D Parametric BIM/CAD Showcase (3.0m · 3.5m · 4.0m)</title>
-  <meta name="description" content="8000 × 4000 mm UK Garden Outbuilding explored at 3.0 m, 3.5 m, and 4.0 m heights: 6 interactive 3D BIM models, 60 ISO A3 drawing sheets, and UK Building Regulations compliance.">
+  <title>UK Garden Outbuilding — 3D Parametric BIM/CAD Showcase (5 Size &amp; Height Options)</title>
+  <meta name="description" content="UK Garden Outbuilding explored across 5 combinations (8×4×3m, 8×4×3.5m, 8×4×4m, 8×4.5×3.5m &amp; 8×5×3.5m): 10 interactive 3D BIM models, 100 ISO A3 drawing sheets, and UK Building Regulations compliance.">
   <link rel="stylesheet" href="./styles.css">
   <script type="importmap">
     {
@@ -27,28 +27,34 @@
       </div>
       <nav class="header-nav" aria-label="Primary">
         <a href="#viewer-3d">3D Walkthrough</a>
-        <a href="./compare/index.html">Compare 3 Heights</a>
+        <a href="./compare/index.html">Compare All 5</a>
         <a id="nav-drawings-link" href="./drawings/index.html">Drawing Packs (10)</a>
         <a href="#gallery">Renders</a>
         <a class="nav-repo" href="https://github.com/smford/shed-ai-rendered" target="_blank" rel="noopener">GitHub Repo</a>
       </nav>
     </div>
-    <div class="height-bar" role="region" aria-label="Building height variant selector">
+    <div class="height-bar" role="region" aria-label="Building size and height variant selector">
       <div class="container height-bar-inner">
-        <div class="height-bar-group" role="tablist" aria-label="Select building height">
-          <span class="height-bar-label">Height Study:</span>
+        <div class="height-bar-group" role="tablist" aria-label="Select building combination">
+          <span class="height-bar-label">Design Option:</span>
           <button type="button" role="tab" class="height-pill is-active" aria-selected="true" data-height-option="3.0m">
-            3.0 m Standard <small>· 300 mm clerestory</small>
+            8×4×3.0m <small>· 25.9m²</small>
           </button>
           <button type="button" role="tab" class="height-pill" aria-selected="false" data-height-option="3.5m">
-            3.5 m Mid-Loft <small>· 600 mm clerestory</small>
+            8×4×3.5m <small>· 25.9m²</small>
           </button>
           <button type="button" role="tab" class="height-pill" aria-selected="false" data-height-option="4.0m">
-            4.0 m Studio Loft <small>· 950 mm clerestory</small>
+            8×4×4.0m <small>· 25.9m²</small>
+          </button>
+          <button type="button" role="tab" class="height-pill" aria-selected="false" data-height-option="8x4.5x3.5m">
+            8×4.5×3.5m <small>· 29.7m²</small>
+          </button>
+          <button type="button" role="tab" class="height-pill" aria-selected="false" data-height-option="8x5x3.5m">
+            8×5×3.5m <small>· 33.4m²</small>
           </button>
         </div>
         <div class="height-bar-group">
-          <a class="height-pill is-compare" href="./compare/index.html">⇄ Compare All 3 Side-by-Side</a>
+          <a class="height-pill is-compare" href="./compare/index.html">⇄ Compare All 5</a>
         </div>
       </div>
     </div>
@@ -59,17 +65,17 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow" id="hero-eyebrow">3.0 m Standard · Hobby Workshop · Home Gym · Future Granny Annex</p>
-          <h1 id="hero-title">3D Parametric BIM Model &amp; Multi-Height Design Study</h1>
+          <h1 id="hero-title">3D Parametric BIM Model &amp; 5-Option Size/Height Study</h1>
           <p class="lead" id="hero-lead">
-            Explore the exact <code>8000 × 4000 mm</code> UK garden outbuilding (<code>25.93 m²</code> net internal floor area,
-            <code>4.0°</code> Kingspan QuadCore roof, Western Red Cedar front, Euroclass A1 boundary steel, full-height partitions &amp;
-            standardised <code>838 mm</code> washroom pocket door) across <strong>3.0 m</strong>, <strong>3.5 m</strong>, and <strong>4.0 m</strong>
-            overall heights — complete with 6 live WebGL models and 60 true-scale ISO A3 architectural sheets.
+            Explore the UK garden outbuilding across <strong>5 size &amp; height combinations</strong> —
+            <code>8×4×3.0 m</code>, <code>8×4×3.5 m</code>, <code>8×4×4.0 m</code>, <code>8×4.5×3.5 m</code> (<code>29.66 m²</code> max sub-30 m² GIA),
+            and <code>8×5×3.5 m</code> (<code>33.39 m²</code> GIA with NDSS <code>11.64 m²</code> bedroom) — complete with
+            <strong>10 live WebGL BIM models</strong> (with a <code>1.76 m</code> UK adult scale figure) and <strong>100 true-scale ISO A3 architectural sheets</strong>.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#viewer-3d">Explore Outside &amp; Inside 3D</a>
-            <a class="btn btn-secondary" id="hero-drawings-cta" href="./drawings/3.0m/index.html">3.0 m Drawing Packs (10)</a>
-            <a class="btn btn-secondary" href="./compare/index.html">Compare 3.0m / 3.5m / 4.0m</a>
+            <a class="btn btn-secondary" id="hero-drawings-cta" href="./drawings/3.0m/index.html">8×4×3.0m Drawing Packs (10)</a>
+            <a class="btn btn-secondary" href="./compare/index.html">Compare All 5 Options</a>
           </div>
         </div>
         <figure class="hero-media">
@@ -109,8 +115,8 @@
           <span class="metric-label" id="metric-clerestory-label">Clerestory Height · Total Glazing SO</span>
         </div>
         <div class="metric-card">
-          <span class="metric-value" id="metric-gia">25.93 m² · 838 mm</span>
-          <span class="metric-label">Net Internal Area · M4(1) Pocket Door</span>
+          <span class="metric-value" id="metric-gia">25.93 m² (&lt;30m²)</span>
+          <span class="metric-label" id="metric-gia-label">Net GIA · 15 Screws · 838 mm Door</span>
         </div>
       </div>
     </section>
@@ -119,7 +125,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Interactive WebGL 3D Viewer · 6 Live Models (3 Heights × Shell / Furnished)</p>
+            <p class="eyebrow">Interactive WebGL 3D Viewer · 10 Live Models (5 Combinations × Shell / Furnished)</p>
             <h2>Explore Outside, Cutaway &amp; Person-Height Room Views</h2>
           </div>
           <div class="segmented" role="tablist" aria-label="Choose 3D model interior fit-out">
@@ -366,10 +372,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">UK Building Regulations &amp; CIAT Verification (All 3 Heights)</p>
+            <p class="eyebrow">UK Building Regulations &amp; CIAT Verification (All 5 Combinations)</p>
             <h2>Envelope, Thermal Performance &amp; Habitable Readiness</h2>
           </div>
-          <a class="btn btn-secondary" href="./compare/index.html">Open Full 3-Height Engineering Matrix →</a>
+          <a class="btn btn-secondary" href="./compare/index.html">Open Full 5-Option Engineering Matrix →</a>
         </div>
 
         <div class="table-wrap">
@@ -385,12 +391,12 @@
               <tr>
                 <td><strong>Class 6 Shell Threshold</strong></td>
                 <td>Detached single-storey workshop/gym without sleeping accommodation</td>
-                <td><code>25.93 m²</code> net internal (<code>&lt; 30 m²</code>)</td>
+                <td><code>25.93 m²</code> (4.0m) · <code>29.66 m²</code> (4.5m, &lt;30m²) · <code>33.39 m²</code> (5.0m, mandatory BC)</td>
               </tr>
               <tr>
                 <td><strong>Part A — Structure</strong></td>
-                <td>15 ground screws (5 × 3), 106 mm LGSF floor @ 400 c/c, walls &amp; roof @ 600 c/c inline</td>
-                <td>Mid-height lateral noggings on <code>3.5m</code> / <code>4.0m</code> · boxed front ring-header</td>
+                <td>15 (5×3) or 20 (5×4) ground screws · 106 mm floor @ 400 c/c · 106 / 150 mm roof joists</td>
+                <td>Mid-height noggings on 3.5/4.0m · <code>150 mm</code> roof joists on 4.5m (@600) &amp; 5.0m (@400)</td>
               </tr>
               <tr>
                 <td><strong>Part B — Fire Safety</strong></td>
@@ -429,19 +435,19 @@
         <div class="downloads-grid">
           <a class="doc-link" href="./drawings/index.html">
             <strong>Architectural Drawing Packs Hub</strong>
-            <span>60 true-scale ISO A3 PDFs + SVGs + 15 CSVs across all 3 heights</span>
+            <span>100 true-scale ISO A3 PDFs + SVGs + 25 CSVs across all 5 options</span>
           </a>
           <a class="doc-link" href="./compare/index.html">
-            <strong>Side-by-Side 3-Height Comparison</strong>
-            <span>Matched elevations, interior renders, BOQ &amp; Planning trade-offs</span>
+            <strong>Side-by-Side 5-Option Comparison</strong>
+            <span>Matched renders, plans, elevations, BOQ &amp; BC/Planning trade-offs</span>
           </a>
           <a class="doc-link" id="doc-prompt-link" href="https://github.com/smford/shed-ai-rendered/blob/main/variants/3.0m/furnished/PROMPT.md" target="_blank" rel="noopener">
             <strong>Active Variant Parametric Prompt</strong>
-            <span>Exact coordinate &amp; build specification for the selected height</span>
+            <span>Exact coordinate &amp; build specification for the selected combination</span>
           </a>
-          <a class="doc-link" href="https://github.com/smford/shed-ai-rendered/releases/tag/v1.0.0" target="_blank" rel="noopener">
-            <strong>Archived v1.0.0 Baseline Release</strong>
-            <span>Original untouched 3.0 m release snapshot on GitHub</span>
+          <a class="doc-link" href="https://github.com/smford/shed-ai-rendered/releases" target="_blank" rel="noopener">
+            <strong>GitHub Releases Archive</strong>
+            <span>Versioned v1.0.0, v2.0.0 &amp; v3.0.0 drawing pack ZIP bundles</span>
           </a>
         </div>
       </div>
@@ -450,7 +456,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>UK Garden Outbuilding 3D BIM/CAD Multi-Height Study (3.0 m · 3.5 m · 4.0 m) · Built in IngeTrazo · Auto-deployed via GitHub Pages.</p>
+      <p>UK Garden Outbuilding 3D BIM/CAD 5-Option Study (8×4×3m · 3.5m · 4m · 8×4.5×3.5m · 8×5×3.5m) · Built in IngeTrazo · Auto-deployed via GitHub Pages.</p>
       <a href="https://github.com/smford/shed-ai-rendered" target="_blank" rel="noopener">smford/shed-ai-rendered</a>
     </div>
   </footer>

@@ -30,14 +30,14 @@ jobs:
           rm -rf _site
           mkdir -p _site/docs/renders _site/exports _site/furnished/docs/renders _site/furnished/exports _site/drawings
 
-          # 1. Copy website HTML/CSS/JS (including compare/ and drawings/{3.0m,3.5m,4.0m}/)
+          # 1. Copy website HTML/CSS/JS (including compare/ and drawings/{3.0m,3.5m,4.0m,8x4.5x3.5m,8x5x3.5m}/)
           cp -R site/. _site/
 
           # 2. Preserve v1.0.0 root drawings PDFs/SVGs alongside redirects
           cp -R drawings/. _site/drawings/
 
-          # 3. Copy multi-height GLB models, matched renders, and ISO A3 drawing suites
-          for H in 3.0m 3.5m 4.0m; do
+          # 3. Copy all 5 combinations' GLB models, matched renders, and ISO A3 drawing suites
+          for H in 3.0m 3.5m 4.0m 8x4.5x3.5m 8x5x3.5m; do
             mkdir -p "_site/variants/${H}/unfurnished" "_site/variants/${H}/furnished" "_site/variants/${H}/renders" "_site/drawings/${H}"
             cp "variants/${H}/unfurnished/"*.glb "_site/variants/${H}/unfurnished/"
             cp "variants/${H}/furnished/"*.glb "_site/variants/${H}/furnished/"

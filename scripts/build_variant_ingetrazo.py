@@ -15,17 +15,24 @@ Usage inside IngeTrazo MCP `run_python`:
 import math
 
 VARIANT_SPECS = {
-    "3.0m": {"max_h": 3.000, "transom_h": 0.108, "cler_h": 0.300},
-    "3.5m": {"max_h": 3.500, "transom_h": 0.220, "cler_h": 0.600},
-    "4.0m": {"max_h": 4.000, "transom_h": 0.280, "cler_h": 0.950},
+    "3.0m":        {"ext_d": 4.000, "max_h": 3.000, "transom_h": 0.108, "cler_h": 0.300, "roof_joist_d": 0.106, "roof_joist_cc": 0.600, "screw_ys": [0.150, 2.000, 3.850]},
+    "3.5m":        {"ext_d": 4.000, "max_h": 3.500, "transom_h": 0.220, "cler_h": 0.600, "roof_joist_d": 0.106, "roof_joist_cc": 0.600, "screw_ys": [0.150, 2.000, 3.850]},
+    "4.0m":        {"ext_d": 4.000, "max_h": 4.000, "transom_h": 0.280, "cler_h": 0.950, "roof_joist_d": 0.106, "roof_joist_cc": 0.600, "screw_ys": [0.150, 2.000, 3.850]},
+    "8x4.5x3.5m":  {"ext_d": 4.500, "max_h": 3.500, "transom_h": 0.220, "cler_h": 0.600, "roof_joist_d": 0.150, "roof_joist_cc": 0.600, "screw_ys": [0.150, 1.550, 2.950, 4.350]},
+    "8x5x3.5m":    {"ext_d": 5.000, "max_h": 3.500, "transom_h": 0.220, "cler_h": 0.600, "roof_joist_d": 0.150, "roof_joist_cc": 0.400, "screw_ys": [0.150, 1.717, 3.283, 4.850]},
 }
 
 
 def build_variant(tag="3.0m", furnished=False):
     spec = VARIANT_SPECS[tag]
+    EXT_D = spec["ext_d"]
+    DY = round(EXT_D - 4.000, 4)
     MAX_H = spec["max_h"]
     TRANSOM_H = spec["transom_h"]
     CLER_H = spec["cler_h"]
+    ROOF_JOIST_D = spec["roof_joist_d"]
+    ROOF_JOIST_CC = spec["roof_joist_cc"]
+    screw_ys = spec["screw_ys"]
 
     # Clear previous model geometry while preserving the Engineer scale figure
     groups[:] = [g for g in groups if g.name in ("Engineer", "Ingeniero")]
@@ -49,18 +56,19 @@ def build_variant(tag="3.0m", furnished=False):
         return g
 
     EXT_X0, EXT_X1 = 0.000, 8.000
-    EXT_Y0, EXT_Y1 = 0.000, 4.000
+    EXT_Y0, EXT_Y1 = 0.000, EXT_D
+    BOUND_REAR_Y = round(EXT_D + 1.000, 4)
     STR_X0, STR_X1 = 0.145, 7.855
-    STR_Y0, STR_Y1 = 0.132, 3.855
+    STR_Y0, STR_Y1 = 0.132, round(EXT_D - 0.145, 4)
 
     Z_SCREW_T, Z_PEST_T, Z_JOIST_T, Z_PIR_T, Z_FFL = 0.050, 0.053, 0.159, 0.209, 0.231
     STUD_D, STUD_W, TRACK_H, OSB_T, SHEET_W = 0.106, 0.050, 0.050, 0.018, 1.220
     FW_Y0, FW_Y1 = 0.132, 0.238
-    RW_Y0, RW_Y1 = 3.749, 3.855
+    RW_Y0, RW_Y1 = round(EXT_D - 0.251, 4), round(EXT_D - 0.145, 4)
     LW_X0, LW_X1 = 0.145, 0.251
     RT_X0, RT_X1 = 7.749, 7.855
     INT_X0, INT_X1 = 0.269, 7.731
-    INT_Y0, INT_Y1 = 0.256, 3.731
+    INT_Y0, INT_Y1 = 0.256, round(EXT_D - 0.269, 4)
 
     ROOF_SLOPE = -0.280 / 4.000
     Z_LHEAD = 2.331
@@ -70,7 +78,7 @@ def build_variant(tag="3.0m", furnished=False):
 
     def z_roof_top(y): return MAX_H + ROOF_SLOPE * y
     def z_joist_top(y): return (MAX_H - 0.155) + ROOF_SLOPE * y
-    def z_joist_bot(y): return (MAX_H - 0.261) + ROOF_SLOPE * y
+    def z_joist_bot(y): return (MAX_H - 0.155 - ROOF_JOIST_D) + ROOF_SLOPE * y
 
     def raked_x(x0, x1, y0, y1, z_b0, z_b1, z_t0, z_t1, name, color, layer):
         pts = [(x0, y0, z_b0), (x0, y1, z_b1), (x0, y1, z_t1), (x0, y0, z_t0)]
@@ -135,14 +143,13 @@ def build_variant(tag="3.0m", furnished=False):
     c_bound = (0.88, 0.20, 0.18, 1.0)
     bw, bh = 0.020, 0.003
     for name, pos, sz in [
-        ("Boundary_Left_X-1000", (-1.000 - bw/2, 0.000, 0.000), (bw, 5.000 + bw/2, bh)),
-        ("Boundary_Right_X9000", (9.000 - bw/2, 0.000, 0.000), (bw, 5.000 + bw/2, bh)),
-        ("Boundary_Rear_Y5000",  (-1.000 - bw/2, 5.000 - bw/2, 0.000), (10.000 + bw, bw, bh)),
+        ("Boundary_Left_X-1000", (-1.000 - bw/2, 0.000, 0.000), (bw, BOUND_REAR_Y + bw/2, bh)),
+        ("Boundary_Right_X9000", (9.000 - bw/2, 0.000, 0.000), (bw, BOUND_REAR_Y + bw/2, bh)),
+        (f"Boundary_Rear_Y{int(BOUND_REAR_Y*1000)}", (-1.000 - bw/2, BOUND_REAR_Y - bw/2, 0.000), (10.000 + bw, bw, bh)),
     ]:
         add_box(pos, sz, name, c_bound, L_BOUND)
 
     screw_xs = [0.150, 2.075, 4.000, 5.925, 7.850]
-    screw_ys = [0.150, 2.000, 3.850]
     c_screw = (0.64, 0.67, 0.71, 1.0)
     screw_profile = [(0.038, 0.000), (0.038, 0.040), (0.070, 0.040), (0.070, 0.050)]
     for ix, sx in enumerate(screw_xs, start=1):
@@ -170,14 +177,22 @@ def build_variant(tag="3.0m", furnished=False):
     for idx, xc in enumerate(joist_centres, start=1):
         add_box((xc - jw/2, inner_y0, Z_PEST_T), (jw, inner_len_y, jh), f"Floor_Joist_{idx:02d}", c_lgsf, L_LGSF)
 
-    mid_y0, mid_y1 = 2.000 - jw/2, 2.000 + jw/2
+    # Mid-span bridging rows aligned over interior ground screw Y-lines
+    bridging_ys = screw_ys[1:-1]
     member_x_edges = [(STR_X0, STR_X0 + jw)] + [(xc - jw/2, xc + jw/2) for xc in joist_centres] + [(STR_X1 - jw, STR_X1)]
     bays_x = [(member_x_edges[i][1], member_x_edges[i+1][0]) for i in range(len(member_x_edges) - 1)]
     c_rw = (0.71, 0.64, 0.43, 1.0)
+    y_spans = []
+    cur_y = inner_y0
+    for by in bridging_ys:
+        y_spans.append((cur_y, by - jw/2))
+        cur_y = by + jw/2
+    y_spans.append((cur_y, inner_y1))
     for b_idx, (bx0, bx1) in enumerate(bays_x, start=1):
-        add_box((bx0, mid_y0, Z_PEST_T), (bx1 - bx0, jw, jh), f"Floor_MidBridging_{b_idx:02d}", c_lgsf, L_LGSF)
-        add_box((bx0, inner_y0, Z_PEST_T), (bx1 - bx0, mid_y0 - inner_y0, 0.100), f"Floor_Rockwool_Front_{b_idx:02d}", c_rw, L_RW)
-        add_box((bx0, mid_y1, Z_PEST_T), (bx1 - bx0, inner_y1 - mid_y1, 0.100), f"Floor_Rockwool_Rear_{b_idx:02d}", c_rw, L_RW)
+        for ri, by in enumerate(bridging_ys, start=1):
+            add_box((bx0, by - jw/2, Z_PEST_T), (bx1 - bx0, jw, jh), f"Floor_MidBridging_R{ri}_{b_idx:02d}", c_lgsf, L_LGSF)
+        for si, (sy0, sy1) in enumerate(y_spans, start=1):
+            add_box((bx0, sy0, Z_PEST_T), (bx1 - bx0, sy1 - sy0, 0.100), f"Floor_Rockwool_S{si}_{b_idx:02d}", c_rw, L_RW)
 
     def lay_staggered_boards(z0, dz, bw_s, bd_s, prefix, color, layer):
         row, y_cur = 0, STR_Y0
@@ -266,8 +281,12 @@ def build_variant(tag="3.0m", furnished=False):
         if bx1 - bx0 > 0.020:
             raked_x(bx0, bx1, rw_rw_y0, rw_rw_y1, Z_BTR_T, Z_BTR_T, zr_rw0, zr_rw1, f"Wall_Rear_Rockwool_{i+1:02d}", c_rw, L_WALL_RW)
 
-    # Left & Right raked walls
-    side_stud_centres = [0.800, 1.400, 2.000, 2.600, 3.200]
+    # Left & Right raked walls (studs @ 600mm c/c dynamically to RW_Y0)
+    side_stud_centres = []
+    yc_cur = 0.800
+    while yc_cur < RW_Y0 - 0.300:
+        side_stud_centres.append(round(yc_cur, 4))
+        yc_cur += 0.600
     side_stud_intervals = [(FW_Y1, FW_Y1 + STUD_W)] + [(yc - STUD_W/2, yc + STUD_W/2) for yc in side_stud_centres] + [(RW_Y0 - STUD_W, RW_Y0)]
     for side_name, wx0, wx1 in [("Left", LW_X0, LW_X1), ("Right", RT_X0, RT_X1)]:
         add_box((wx0, FW_Y1, Z_FFL), (STUD_D, RW_Y0 - FW_Y1, TRACK_H), f"Wall_{side_name}_BotTrack", c_stud, L_WALL_LGSF)
@@ -280,11 +299,12 @@ def build_variant(tag="3.0m", furnished=False):
             by0, by1 = side_stud_intervals[i][1], side_stud_intervals[i+1][0]
             raked_x(rwx0, rwx1, by0, by1, Z_BTR_T, Z_BTR_T, z_joist_bot(by0) - TRACK_H, z_joist_bot(by1) - TRACK_H, f"Wall_{side_name}_Rockwool_{i+1:02d}", c_rw, L_WALL_RW)
 
-    # Roof joists & Rockwool
+    # Roof joists & Rockwool (600mm c/c on 4.0/4.5m; 400mm c/c on 5.0m heavy-duty span)
     raked_x(LW_X0, RT_X1, FW_Y0, FW_Y1, z_joist_bot(FW_Y0), z_joist_bot(FW_Y1), z_joist_top(FW_Y0), z_joist_top(FW_Y1), "Roof_BoxedHeader_Front_ClerestorySpan", c_boxed, L_ROOF_LGSF)
     R_RIM_Y0, R_RIM_Y1 = RW_Y1 - STUD_W, RW_Y1
     raked_x(LW_X0, RT_X1, R_RIM_Y0, R_RIM_Y1, z_joist_bot(R_RIM_Y0), z_joist_bot(R_RIM_Y1), z_joist_top(R_RIM_Y0), z_joist_top(R_RIM_Y1), "Roof_RimJoist_Rear", c_stud, L_ROOF_LGSF)
-    roof_joist_intervals = [(LW_X0, LW_X0 + STUD_W)] + [(xc - STUD_W/2, xc + STUD_W/2) for xc in rear_stud_centres] + [(RT_X1 - STUD_W, RT_X1)]
+    rj_centres = joist_centres if ROOF_JOIST_CC <= 0.450 else rear_stud_centres
+    roof_joist_intervals = [(LW_X0, LW_X0 + STUD_W)] + [(xc - STUD_W/2, xc + STUD_W/2) for xc in rj_centres] + [(RT_X1 - STUD_W, RT_X1)]
     rj_y0, rj_y1 = FW_Y1, R_RIM_Y0
     zb_r0, zb_r1, zt_r0, zt_r1 = z_joist_bot(rj_y0), z_joist_bot(rj_y1), z_joist_top(rj_y0), z_joist_top(rj_y1)
     for idx, (jx0, jx1) in enumerate(roof_joist_intervals, start=1):
@@ -379,15 +399,21 @@ def build_variant(tag="3.0m", furnished=False):
         for i, (px0, px1, pz0, pz1) in enumerate(subtract_holes_2d([(x0, x1, z_bot, z_top)], FRONT_OPENINGS), start=1):
             add_box((px0, y0, pz0), (px1 - px0, y1 - y0, pz1 - pz0), f"{prefix}_{i:02d}", color, layer)
 
+    Y_EXT_OSB_R0, Y_EXT_OSB_R1 = STR_Y1, round(STR_Y1 + 0.012, 4)
+    Y_EXT_PIR_R0, Y_EXT_PIR_R1 = Y_EXT_OSB_R1, round(Y_EXT_OSB_R1 + 0.050, 4)
+    Y_EXT_VB_R0,  Y_EXT_VB_R1  = Y_EXT_PIR_R1, round(Y_EXT_PIR_R1 + 0.025, 4)
+    Y_EXT_HB_R0,  Y_EXT_HB_R1  = Y_EXT_VB_R1,  round(Y_EXT_VB_R1 + 0.025, 4)
+    Y_EXT_STL_R0, Y_EXT_STL_R1 = round(EXT_D - 0.033, 4), round(EXT_D - 0.018, 4)
+
     build_front_layer(0.133, 7.867, 0.120, 0.132, Z_EXT_BOT, "ExtOSB_Front", c_osb_ext, L_EXT_OSB)
-    raked_x(0.133, 7.867, 3.855, 3.867, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(3.855), z_joist_top(3.867), "ExtOSB_Rear", c_osb_ext, L_EXT_OSB)
-    raked_x(0.133, 0.145, 0.132, 3.855, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.132), z_joist_top(3.855), "ExtOSB_Left", c_osb_ext, L_EXT_OSB)
-    raked_x(7.855, 7.867, 0.132, 3.855, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.132), z_joist_top(3.855), "ExtOSB_Right", c_osb_ext, L_EXT_OSB)
+    raked_x(0.133, 7.867, Y_EXT_OSB_R0, Y_EXT_OSB_R1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(Y_EXT_OSB_R0), z_joist_top(Y_EXT_OSB_R1), "ExtOSB_Rear", c_osb_ext, L_EXT_OSB)
+    raked_x(0.133, 0.145, 0.132, STR_Y1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.132), z_joist_top(STR_Y1), "ExtOSB_Left", c_osb_ext, L_EXT_OSB)
+    raked_x(7.855, 7.867, 0.132, STR_Y1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.132), z_joist_top(STR_Y1), "ExtOSB_Right", c_osb_ext, L_EXT_OSB)
 
     build_front_layer(0.083, 7.917, 0.070, 0.120, Z_EXT_BOT, "ExtPIR_Front", c_pir_ext, L_EXT_PIR)
-    raked_x(0.083, 7.917, 3.867, 3.917, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(3.867), z_joist_top(3.917), "ExtPIR_Rear", c_pir_ext, L_EXT_PIR)
-    raked_x(0.083, 0.133, 0.120, 3.867, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.120), z_joist_top(3.867), "ExtPIR_Left", c_pir_ext, L_EXT_PIR)
-    raked_x(7.867, 7.917, 0.120, 3.867, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.120), z_joist_top(3.867), "ExtPIR_Right", c_pir_ext, L_EXT_PIR)
+    raked_x(0.083, 7.917, Y_EXT_PIR_R0, Y_EXT_PIR_R1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(Y_EXT_PIR_R0), z_joist_top(Y_EXT_PIR_R1), "ExtPIR_Rear", c_pir_ext, L_EXT_PIR)
+    raked_x(0.083, 0.133, 0.120, Y_EXT_OSB_R1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.120), z_joist_top(Y_EXT_OSB_R1), "ExtPIR_Left", c_pir_ext, L_EXT_PIR)
+    raked_x(7.867, 7.917, 0.120, Y_EXT_OSB_R1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.120), z_joist_top(Y_EXT_OSB_R1), "ExtPIR_Right", c_pir_ext, L_EXT_PIR)
 
     bw_b, bt_b = 0.050, 0.025
     front_vb_xs = sorted([0.110, 0.625, 0.975, 1.500, 2.025, 2.675, 2.975, 4.000, 5.025, 5.325, 5.975, 6.500, 7.025, 7.375, 7.890])
@@ -395,11 +421,12 @@ def build_variant(tag="3.0m", furnished=False):
     for idx, xc in enumerate(front_vb_xs, start=1):
         for si, (px0, px1, pz0, pz1) in enumerate(subtract_holes_2d([(xc - bw_b/2, xc + bw_b/2, Z_EXT_BOT, z_fvb_top)], FRONT_OPENINGS), start=1):
             add_box((px0, 0.045, pz0), (px1 - px0, bt_b, pz1 - pz0), f"BattenV_Front_{idx:02d}_{si}", c_batten, L_BATTENS)
-    z_rvb_top = z_joist_top(3.930)
+    z_rvb_top = z_joist_top(Y_EXT_VB_R0 + 0.013)
     for idx, xc in enumerate([0.108] + rear_stud_centres + [7.892], start=1):
-        add_box((xc - bw_b/2, 3.917, Z_EXT_BOT), (bw_b, bt_b, z_rvb_top - Z_EXT_BOT), f"BattenV_Rear_{idx:02d}", c_batten, L_BATTENS)
+        add_box((xc - bw_b/2, Y_EXT_VB_R0, Z_EXT_BOT), (bw_b, bt_b, z_rvb_top - Z_EXT_BOT), f"BattenV_Rear_{idx:02d}", c_batten, L_BATTENS)
+    side_vb_ys = [0.100] + side_stud_centres + [round(EXT_D - 0.120, 4)]
     for sname, bx0 in [("Left", 0.058), ("Right", 7.917)]:
-        for idx, yc in enumerate([0.100, 0.800, 1.400, 2.000, 2.600, 3.200, 3.880], start=1):
+        for idx, yc in enumerate(side_vb_ys, start=1):
             y0, y1 = yc - bw_b/2, yc + bw_b/2
             raked_x(bx0, bx0 + bt_b, y0, y1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(y0), z_joist_top(y1), f"BattenV_{sname}_{idx:02d}", c_batten, L_BATTENS)
 
@@ -409,11 +436,11 @@ def build_variant(tag="3.0m", furnished=False):
             add_box((px0, 0.020, pz0), (px1 - px0, bt_b, pz1 - pz0), f"BattenH_Front_{idx}_{si}", c_batten, L_BATTENS)
     hb_rear_zs = [0.078] + [round(0.600 * k, 3) for k in range(1, int((z_rvb_top - 0.15) // 0.600) + 1)] + [round(z_rvb_top - 0.035, 3)]
     for idx, zc in enumerate(hb_rear_zs, start=1):
-        add_box((0.033, 3.942, zc - bw_b/2), (7.934, bt_b, bw_b), f"BattenH_Rear_{idx}", c_batten, L_BATTENS)
+        add_box((0.033, Y_EXT_HB_R0, zc - bw_b/2), (7.934, bt_b, bw_b), f"BattenH_Rear_{idx}", c_batten, L_BATTENS)
     for sname, bx0 in [("Left", 0.033), ("Right", 7.942)]:
         for idx, zc in enumerate(hb_rear_zs[:-1], start=1):
-            add_box((bx0, 0.045, zc - bw_b/2), (bt_b, 3.897, bw_b), f"BattenH_{sname}_{idx}", c_batten, L_BATTENS)
-        raked_x(bx0, bx0 + bt_b, 0.045, 3.942, z_joist_top(0.045) - bw_b, z_joist_top(3.942) - bw_b, z_joist_top(0.045), z_joist_top(3.942), f"BattenH_{sname}_TopRaked", c_batten, L_BATTENS)
+            add_box((bx0, 0.045, zc - bw_b/2), (bt_b, Y_EXT_HB_R0 - 0.045, bw_b), f"BattenH_{sname}_{idx}", c_batten, L_BATTENS)
+        raked_x(bx0, bx0 + bt_b, 0.045, Y_EXT_HB_R0, z_joist_top(0.045) - bw_b, z_joist_top(Y_EXT_HB_R0) - bw_b, z_joist_top(0.045), z_joist_top(Y_EXT_HB_R0), f"BattenH_{sname}_TopRaked", c_batten, L_BATTENS)
 
     # Front Western Red Cedar
     board_w, z_cedar_top = 0.125, z_joist_top(0.010)
@@ -426,26 +453,26 @@ def build_variant(tag="3.0m", furnished=False):
             add_box((px0, 0.000, pz0), (px1 - px0, 0.020, pz1 - pz0), f"Cedar_Board_{bi+1:02d}_{si}", col, L_CLAD_CEDAR)
 
     # Left, Right & Rear Steel Cladding
-    raked_x(0.018, 0.033, 0.020, 4.000, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.020), z_joist_top(4.000), "SteelClad_Left_Pan", c_anth, L_CLAD_STEEL)
-    raked_x(7.967, 7.982, 0.020, 4.000, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.020), z_joist_top(4.000), "SteelClad_Right_Pan", c_anth, L_CLAD_STEEL)
+    raked_x(0.018, 0.033, 0.020, EXT_D, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.020), z_joist_top(EXT_D), "SteelClad_Left_Pan", c_anth, L_CLAD_STEEL)
+    raked_x(7.967, 7.982, 0.020, EXT_D, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(0.020), z_joist_top(EXT_D), "SteelClad_Right_Pan", c_anth, L_CLAD_STEEL)
     rib_pitch, rib_w, y_rib, r_idx = 0.200, 0.075, 0.120, 1
-    while y_rib < 3.960:
+    while y_rib < EXT_D - 0.040:
         ry0, ry1 = y_rib - rib_w/2, y_rib + rib_w/2
         raked_x(0.000, 0.018, ry0, ry1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(ry0), z_joist_top(ry1), f"SteelClad_Left_Rib_{r_idx:02d}", c_anth, L_CLAD_STEEL)
         raked_x(7.982, 8.000, ry0, ry1, Z_EXT_BOT, Z_EXT_BOT, z_joist_top(ry0), z_joist_top(ry1), f"SteelClad_Right_Rib_{r_idx:02d}", c_anth, L_CLAD_STEEL)
         y_rib += rib_pitch; r_idx += 1
-    z_rclad_top = z_joist_top(3.983)
-    add_box((0.033, 3.967, Z_EXT_BOT), (7.934, 0.015, z_rclad_top - Z_EXT_BOT), "SteelClad_Rear_Pan", c_anth, L_CLAD_STEEL)
+    z_rclad_top = z_joist_top(EXT_D - 0.017)
+    add_box((0.033, Y_EXT_STL_R0, Z_EXT_BOT), (7.934, 0.015, z_rclad_top - Z_EXT_BOT), "SteelClad_Rear_Pan", c_anth, L_CLAD_STEEL)
     x_rib, r_idx = 0.133, 1
     while x_rib < 7.930:
-        add_box((x_rib - rib_w/2, 3.982, Z_EXT_BOT), (rib_w, 0.018, z_rclad_top - Z_EXT_BOT), f"SteelClad_Rear_Rib_{r_idx:02d}", c_anth, L_CLAD_STEEL)
+        add_box((x_rib - rib_w/2, Y_EXT_STL_R1, Z_EXT_BOT), (rib_w, 0.018, z_rclad_top - Z_EXT_BOT), f"SteelClad_Rear_Rib_{r_idx:02d}", c_anth, L_CLAD_STEEL)
         x_rib += rib_pitch; r_idx += 1
     for name, cx0 in [("SteelClad_CornerFlashing_RearL", 0.000), ("SteelClad_CornerFlashing_RearR", 7.967)]:
-        add_box((cx0, 3.967, Z_EXT_BOT), (0.033, 0.033, z_rclad_top - Z_EXT_BOT), name, c_anth, L_CLAD_STEEL)
+        add_box((cx0, Y_EXT_STL_R0, Z_EXT_BOT), (0.033, 0.033, z_rclad_top - Z_EXT_BOT), name, c_anth, L_CLAD_STEEL)
 
     # PHASE 5: KINGSPAN ROOF PANELS, 220mm FASCIA/VERGE & 110mm REAR GUTTER
     c_ks_liner, c_trim, c_gutter = (0.92, 0.92, 0.90, 1.0), (0.145, 0.155, 0.172, 1.0), (0.10, 0.10, 0.11, 1.0)
-    Y_ROOF_0, Y_ROOF_1 = 0.000, 4.045
+    Y_ROOF_0, Y_ROOF_1 = 0.000, round(EXT_D + 0.045, 4)
     for pi in range(8):
         px0, px1 = float(pi), float(pi + 1)
         raked_x(px0, px1, Y_ROOF_0, Y_ROOF_1, z_joist_top(Y_ROOF_0), z_joist_top(Y_ROOF_1), z_joist_top(Y_ROOF_0) + 0.003, z_joist_top(Y_ROOF_1) + 0.003, f"Kingspan_KS1000RW_Liner_{pi+1:02d}", c_ks_liner, L_ROOF_PAN)
@@ -464,9 +491,9 @@ def build_variant(tag="3.0m", furnished=False):
         raked_x(vx0, vx1, Y_ROOF_0, Y_ROOF_1, z_roof_top(Y_ROOF_0) - FASCIA_D, z_roof_top(Y_ROOF_1) - FASCIA_D, z_roof_top(Y_ROOF_0), z_roof_top(Y_ROOF_1), f"Roof_Verge_{sname}_220mm", c_trim, L_ROOF_TRIM)
         raked_x(cap_x0, cap_x1, Y_ROOF_0, Y_ROOF_1, z_roof_top(Y_ROOF_0) - CAP_T, z_roof_top(Y_ROOF_1) - CAP_T, z_roof_top(Y_ROOF_0), z_roof_top(Y_ROOF_1), f"Roof_Verge_{sname}_TopCap", c_trim, L_ROOF_TRIM)
     z_eaves_u = z_joist_top(Y_ROOF_1)
-    add_box((0.000, 4.000, z_eaves_u - 0.045), (8.000, 0.006, 0.045), "Roof_Rear_EavesClosure", c_trim, L_ROOF_TRIM)
+    add_box((0.000, EXT_D, z_eaves_u - 0.045), (8.000, 0.006, 0.045), "Roof_Rear_EavesClosure", c_trim, L_ROOF_TRIM)
 
-    GUT_Y0, GUT_Y1, GUT_T = 4.000, 4.110, 0.004
+    GUT_Y0, GUT_Y1, GUT_T = EXT_D, round(EXT_D + 0.110, 4), 0.004
     GUT_Z1 = z_eaves_u - 0.008
     GUT_Z0 = GUT_Z1 - 0.075
     for name, pos, sz in [
@@ -475,7 +502,7 @@ def build_variant(tag="3.0m", furnished=False):
         ("Gutter_Rear_OuterWall", (0.000, GUT_Y1 - GUT_T, GUT_Z0 + GUT_T), (8.000, GUT_T, GUT_Z1 - GUT_Z0 - GUT_T)),
         ("Gutter_Rear_StopEnd_L", (0.000, GUT_Y0, GUT_Z0), (GUT_T, GUT_Y1 - GUT_Y0, GUT_Z1 - GUT_Z0)),
         ("Gutter_Rear_StopEnd_R", (8.000 - GUT_T, GUT_Y0, GUT_Z0), (GUT_T, GUT_Y1 - GUT_Y0, GUT_Z1 - GUT_Z0)),
-        ("Gutter_Downpipe_RearLeft", (0.120, 4.020, 0.050), (0.068, 0.068, GUT_Z0 - 0.050)),
+        ("Gutter_Downpipe_RearLeft", (0.120, EXT_D + 0.020, 0.050), (0.068, 0.068, GUT_Z0 - 0.050)),
     ]:
         add_box(pos, sz, name, c_gutter, L_GUTTER)
     for bi in range(11):
@@ -492,9 +519,9 @@ def build_variant(tag="3.0m", furnished=False):
     vcl_t = 0.0005
     for i, (px0, px1, pz0, pz1) in enumerate(subtract_holes_2d([(0.251, 7.749, Z_FFL, z_joist_bot(0.238))], FRONT_OPENINGS), start=1):
         add_vcl((px0, 0.2375, pz0), (px1 - px0, vcl_t, pz1 - pz0), f"VCL_Front_{i:02d}")
-    add_vcl((0.251, 3.7490, Z_FFL), (7.498, vcl_t, z_joist_bot(3.749) - Z_FFL), "VCL_Rear")
+    add_vcl((0.251, RW_Y0, Z_FFL), (7.498, vcl_t, z_joist_bot(RW_Y0) - Z_FFL), "VCL_Rear")
     for sname, vx0 in [("Left", 0.2505), ("Right", 7.7490)]:
-        g = raked_x(vx0, vx0 + vcl_t, 0.238, 3.749, Z_FFL, Z_FFL, z_joist_bot(0.238), z_joist_bot(3.749), f"VCL_{sname}", (c_vcl_rgb[0], c_vcl_rgb[1], c_vcl_rgb[2], 1.0), L_VCL)
+        g = raked_x(vx0, vx0 + vcl_t, 0.238, RW_Y0, Z_FFL, Z_FFL, z_joist_bot(0.238), z_joist_bot(RW_Y0), f"VCL_{sname}", (c_vcl_rgb[0], c_vcl_rgb[1], c_vcl_rgb[2], 1.0), L_VCL)
         g.material = {"color": c_vcl_rgb, "opacity": 0.45}
 
     Z_TIER = Z_FFL + 2.440  # 2.671 m standard 8x4 sheet seam
@@ -504,11 +531,11 @@ def build_variant(tag="3.0m", furnished=False):
         for ti, (zb, zt) in enumerate(z_bands, start=1):
             for pi, (px0, px1, pz0, pz1) in enumerate(subtract_holes_2d([(sx0, sx1, zb, zt)], FRONT_OPENINGS), start=1):
                 add_box((px0, 0.238, pz0), (px1 - px0, OSB_T, pz1 - pz0), f"IntOSB_Front_S{si:02d}_T{ti}_P{pi}", c_osb_int, L_INT_OSB)
-    z_rosb_top = z_joist_bot(3.740)
+    z_rosb_top = z_joist_bot(INT_Y1 + 0.009)
     for si, (sx0, sx1) in enumerate(vertical_sheet_spans(0.251, 7.749), start=1):
         z_bands = [(Z_FFL, min(Z_TIER, z_rosb_top))] + ([(Z_TIER, z_rosb_top)] if z_rosb_top > Z_TIER + 0.05 else [])
         for ti, (zb, zt) in enumerate(z_bands, start=1):
-            add_box((sx0, 3.731, zb), (sx1 - sx0, OSB_T, zt - zb), f"IntOSB_Rear_S{si:02d}_T{ti}", c_osb_int, L_INT_OSB)
+            add_box((sx0, INT_Y1, zb), (sx1 - sx0, OSB_T, zt - zb), f"IntOSB_Rear_S{si:02d}_T{ti}", c_osb_int, L_INT_OSB)
     for sname, wx0 in [("Left", 0.251), ("Right", 7.731)]:
         for si, (sy0, sy1) in enumerate(vertical_sheet_spans(INT_Y0, INT_Y1), start=1):
             zt0, zt1 = z_joist_bot(sy0), z_joist_bot(sy1)
@@ -530,27 +557,27 @@ def build_variant(tag="3.0m", furnished=False):
         if oz0 > Z_FFL + 0.010:
             add_box((ox0 + rev_t, ry0, oz0), (ox1 - ox0 - 2*rev_t, rd + 0.015, rev_t), f"IntOSB_Reveal_{idx}_SillBoard", c_osb_rev, L_INT_OSB)
 
+    # PHASE 7: FULL-HEIGHT BACK-LEFT BATHROOM PARTITION & UPGRADED 838mm POCKET DOOR
+    BATH_X0, BATH_X1 = INT_X0, 2.369
+    BATH_Y0, BATH_Y1 = round(INT_Y1 - 1.200, 4), INT_Y1
+    FP_OSB_OUT0, FP_OSB_OUT1 = round(BATH_Y0 - 0.142, 4), round(BATH_Y0 - 0.124, 4)
+    FP_STUD0,    FP_STUD1    = FP_OSB_OUT1, round(BATH_Y0 - 0.018, 4)
+    FP_OSB_IN0,  FP_OSB_IN1  = FP_STUD1, BATH_Y0
+    RP_OSB_IN0,  RP_OSB_IN1  = 2.369, 2.387
+    RP_STUD0,    RP_STUD1    = 2.387, 2.493
+    RP_OSB_OUT0, RP_OSB_OUT1 = 2.493, 2.511
+
     SK_T, SK_H, SK_Z0 = 0.018, 0.145, Z_FFL
     for sname, spos, ssize in [
         ("Skirting_Front_Left",    (INT_X0, INT_Y0, SK_Z0), (3.000 - INT_X0, SK_T, SK_H)),
         ("Skirting_Front_Right",   (5.000,  INT_Y0, SK_Z0), (INT_X1 - 5.000, SK_T, SK_H)),
         ("Skirting_Rear_Bathroom", (INT_X0, INT_Y1 - SK_T, SK_Z0), (2.369 - INT_X0, SK_T, SK_H)),
         ("Skirting_Rear_MainRoom", (2.511,  INT_Y1 - SK_T, SK_Z0), (INT_X1 - 2.511, SK_T, SK_H)),
-        ("Skirting_Left_MainRoom", (INT_X0, INT_Y0 + SK_T, SK_Z0), (SK_T, 2.389 - (INT_Y0 + SK_T), SK_H)),
-        ("Skirting_Left_Bathroom", (INT_X0, 2.531,         SK_Z0), (SK_T, (INT_Y1 - SK_T) - 2.531, SK_H)),
+        ("Skirting_Left_MainRoom", (INT_X0, INT_Y0 + SK_T, SK_Z0), (SK_T, FP_OSB_OUT0 - (INT_Y0 + SK_T), SK_H)),
+        ("Skirting_Left_Bathroom", (INT_X0, BATH_Y0,       SK_Z0), (SK_T, (INT_Y1 - SK_T) - BATH_Y0, SK_H)),
         ("Skirting_Right_Full",    (INT_X1 - SK_T, INT_Y0 + SK_T, SK_Z0), (SK_T, (INT_Y1 - SK_T) - (INT_Y0 + SK_T), SK_H)),
     ]:
         add_box(spos, ssize, sname, c_skirt, L_SKIRT)
-
-    # PHASE 7: FULL-HEIGHT BACK-LEFT BATHROOM PARTITION & UPGRADED 838mm POCKET DOOR
-    BATH_X0, BATH_X1 = INT_X0, 2.369
-    BATH_Y0, BATH_Y1 = 2.531, INT_Y1
-    FP_OSB_OUT0, FP_OSB_OUT1 = 2.389, 2.407
-    FP_STUD0,    FP_STUD1    = 2.407, 2.513
-    FP_OSB_IN0,  FP_OSB_IN1  = 2.513, 2.531
-    RP_OSB_IN0,  RP_OSB_IN1  = 2.369, 2.387
-    RP_STUD0,    RP_STUD1    = 2.387, 2.493
-    RP_OSB_OUT0, RP_OSB_OUT1 = 2.493, 2.511
 
     # 838 mm (2'9") Part M4(1) Pocket Door EVERYWHERE: 373mm svc + 889mm cassette + 838mm doorway = 2100mm
     SRV_X1, PD_X0, PD_X1 = 0.642, 1.531, 2.369
@@ -559,7 +586,7 @@ def build_variant(tag="3.0m", furnished=False):
 
     add_box((RP_STUD0, FP_STUD0, Z_FFL), (STUD_D, BATH_Y1 - FP_STUD0, TRACK_H), "PartRight_BotTrack", c_p_stud, L_PART_LGSF)
     raked_x(RP_STUD0, RP_STUD1, FP_STUD0, BATH_Y1, z_joist_bot(FP_STUD0) - TRACK_H, z_joist_bot(BATH_Y1) - TRACK_H, z_joist_bot(FP_STUD0), z_joist_bot(BATH_Y1), "PartRight_TopTrack_Raked", c_p_stud, L_PART_LGSF)
-    for idx, (sy0, sy1) in enumerate([(FP_STUD0, FP_STUD0 + STUD_W), (FP_STUD1 - STUD_W, FP_STUD1), (2.947, 2.997), (3.502, 3.552), (BATH_Y1 - STUD_W, BATH_Y1)], start=1):
+    for idx, (sy0, sy1) in enumerate([(FP_STUD0, FP_STUD0 + STUD_W), (FP_STUD1 - STUD_W, FP_STUD1), (BATH_Y0 + 0.416, BATH_Y0 + 0.466), (BATH_Y0 + 0.971, BATH_Y0 + 1.021), (BATH_Y1 - STUD_W, BATH_Y1)], start=1):
         raked_x(RP_STUD0, RP_STUD1, sy0, sy1, Z_BTR_T, Z_BTR_T, z_joist_bot(sy0) - TRACK_H, z_joist_bot(sy1) - TRACK_H, f"PartRight_Stud_{idx:02d}", c_p_stud, L_PART_LGSF)
 
     z_fp_b0, z_fp_b1 = z_joist_bot(FP_STUD0), z_joist_bot(FP_STUD1)
@@ -745,7 +772,7 @@ def build_variant(tag="3.0m", furnished=False):
         move_group(g_hr, hx, hy, z0)
         g_hr.layer = L_PERSON
 
-    add_scale_person(cx=2.550, cy=1.250, z0=Z_FFL, yaw_deg=-125.0)
+    add_scale_person(cx=2.550, cy=round(1.250 + DY * 0.40, 4), z0=Z_FFL, yaw_deg=-125.0)
 
     if not furnished:
         print(f"Built UNFURNISHED {tag} shell ({len(groups)} groups, 838mm bathroom pocket door, 1755mm UK scale figure).")
@@ -771,11 +798,12 @@ def build_variant(tag="3.0m", furnished=False):
         "Skirting_PartRight_Bath", "Skirting_Front_Right", "Skirting_Rear_MainRoom",
     }
     groups[:] = [g for g in groups if g.name not in trim_targets]
+    WC_YC = round(BATH_Y1 - 0.480, 4)
     add_box((1.069, BATH_Y1 - SK_T, Z_FFL), (BATH_X1 - 1.069, SK_T, SK_H), "Skirting_Rear_Bathroom", c_skirt, L_SKIRT)
     add_box((1.069, BATH_Y0, Z_FFL), (1.100 - 1.069, SK_T, SK_H), "Skirting_PartFront_Bath_L1", c_skirt, L_SKIRT)
     add_box((1.500, BATH_Y0, Z_FFL), (1.531 - 1.500, SK_T, SK_H), "Skirting_PartFront_Bath_L2", c_skirt, L_SKIRT)
-    add_box((BATH_X1 - SK_T, BATH_Y0, Z_FFL), (SK_T, 3.071 - BATH_Y0, SK_H), "Skirting_PartRight_Bath_Front", c_skirt, L_SKIRT)
-    add_box((BATH_X1 - SK_T, 3.431, Z_FFL), (SK_T, (BATH_Y1 - SK_T) - 3.431, SK_H), "Skirting_PartRight_Bath_Rear", c_skirt, L_SKIRT)
+    add_box((BATH_X1 - SK_T, BATH_Y0, Z_FFL), (SK_T, (WC_YC - 0.180) - BATH_Y0, SK_H), "Skirting_PartRight_Bath_Front", c_skirt, L_SKIRT)
+    add_box((BATH_X1 - SK_T, WC_YC + 0.180, Z_FFL), (SK_T, (BATH_Y1 - SK_T) - (WC_YC + 0.180), SK_H), "Skirting_PartRight_Bath_Rear", c_skirt, L_SKIRT)
 
     c_ceramic, c_seat, c_chrome, c_frame, c_vanity = (0.96, 0.96, 0.95, 1.0), (0.93, 0.93, 0.92, 1.0), (0.82, 0.85, 0.88, 1.0), (0.18, 0.19, 0.21, 1.0), (0.28, 0.30, 0.33, 1.0)
     c_cistern, c_tank, c_fan = (0.16, 0.42, 0.68, 1.0), (0.90, 0.92, 0.94, 1.0), (0.94, 0.94, 0.93, 1.0)
@@ -798,7 +826,7 @@ def build_variant(tag="3.0m", furnished=False):
     add_box((GL_X - 0.010, SH_Y1 - 0.024, ENC_Z0), (0.028, 0.024, ENC_H), "Shower_WallChannel_Rear", c_frame, L_SHOWER)
     add_box((GL_X - 0.010, SH_Y0 + 0.024, ENC_Z0), (0.028, (SH_Y1 - SH_Y0) - 0.048, 0.026), "Shower_Track_Bottom", c_frame, L_SHOWER)
     add_box((GL_X - 0.010, SH_Y0 + 0.024, ENC_Z1 - 0.032), (0.028, (SH_Y1 - SH_Y0) - 0.048, 0.032), "Shower_Track_Top", c_frame, L_SHOWER)
-    for nm, gx, gy, gw in [("Shower_Glass_Fixed_8mm_PartK", GL_X - 0.006, SH_Y0 + 0.024, 0.590), ("Shower_Glass_SlidingDoor_8mm_PartK", GL_X + 0.004, 3.115, (SH_Y1 - 0.024) - 3.115)]:
+    for nm, gx, gy, gw in [("Shower_Glass_Fixed_8mm_PartK", GL_X - 0.006, SH_Y0 + 0.024, 0.590), ("Shower_Glass_SlidingDoor_8mm_PartK", GL_X + 0.004, SH_Y0 + 0.584, (SH_Y1 - 0.024) - (SH_Y0 + 0.584))]:
         gg = box((gx, gy, ENC_Z0 + 0.026), (0.008, gw, ENC_H - 0.058), name=nm, color=(c_sh_glass[0], c_sh_glass[1], c_sh_glass[2], 1.0))
         gg.material = {"color": c_sh_glass, "opacity": 0.28}; gg.layer = L_SHOWER
     sh_yc, val_z = (SH_Y0 + SH_Y1)/2.0, Z_FFL + 1.050
@@ -810,7 +838,7 @@ def build_variant(tag="3.0m", furnished=False):
     move_group(g_head, SH_X0 + 0.375, sh_yc, 2.095); g_head.layer = L_SHOWER
 
     # WC + Concealed Cistern
-    WC_YC, WC_PROJ, WC_W, WC_H, CIS_X0, CIS_D = 3.251, 0.520, 0.360, 0.420, 2.397, 0.080
+    WC_PROJ, WC_W, WC_H, CIS_X0, CIS_D = 0.520, 0.360, 0.420, 2.397, 0.080
     WC_X0 = BATH_X1 - WC_PROJ
     add_box((CIS_X0, WC_YC - 0.210, Z_FFL + 0.520), (CIS_D, 0.420, 0.560), "WC_Concealed_Cistern_DualFlush_4L", c_tank, L_WC)
     add_box((BATH_X1 - 0.008, WC_YC - 0.120, Z_FFL + 1.000), (0.008, 0.240, 0.160), "WC_FlushPlate_Bezel", c_chrome, L_WC)
@@ -827,7 +855,7 @@ def build_variant(tag="3.0m", furnished=False):
     g_seat = extrude(d_profile_pts(WC_X0 + 0.008, BATH_X1 - 0.045, WC_YC, WC_W/2.0 - 0.006), Z_FFL + WC_H, Z_FFL + WC_H + 0.024, name="WC_SoftClose_SeatLid", color=c_seat); g_seat.layer = L_WC
 
     # Vanity & Hand Basin (400x260, X=1.100..1.500)
-    VB_X0, VB_X1, VB_Y0, VB_Y1, VB_Z_CAB1, VB_Z_RIM = 1.100, 1.500, BATH_Y0, 2.791, Z_FFL + 0.760, Z_FFL + 0.820
+    VB_X0, VB_X1, VB_Y0, VB_Y1, VB_Z_CAB1, VB_Z_RIM = 1.100, 1.500, BATH_Y0, round(BATH_Y0 + 0.260, 4), Z_FFL + 0.760, Z_FFL + 0.820
     add_box((VB_X0 + 0.010, VB_Y0, Z_FFL), (0.380, 0.225, 0.060), "Basin_Vanity_Plinth", c_frame, L_BASIN)
     add_box((VB_X0, VB_Y0, Z_FFL + 0.060), (0.400, 0.242, 0.700), "Basin_Vanity_Carcass", c_vanity, L_BASIN)
     add_box((VB_X0 + 0.004, VB_Y0 + 0.242, Z_FFL + 0.064), (0.392, 0.018, 0.692), "Basin_Vanity_Door", (0.31, 0.33, 0.36, 1.0), L_BASIN)
@@ -844,11 +872,12 @@ def build_variant(tag="3.0m", furnished=False):
     FAN_XC, FAN_ZC = 1.700, Z_FFL + 2.100
     add_box((FAN_XC - 0.075, BATH_Y1 - 0.035, FAN_ZC - 0.075), (0.150, 0.035, 0.150), "PartF_ExtractFan_15Ls_Int", c_fan, L_PARTF)
     add_box((FAN_XC - 0.050, BATH_Y1, FAN_ZC - 0.050), (0.100, 0.269, 0.100), "PartF_ExtractDuct_100mm", c_chrome, L_PARTF)
-    add_box((FAN_XC - 0.075, 4.000, FAN_ZC - 0.075), (0.150, 0.040, 0.150), "PartF_ExtractCowl_Ext", c_anth, L_PARTF)
+    add_box((FAN_XC - 0.075, EXT_D, FAN_ZC - 0.075), (0.150, 0.040, 0.150), "PartF_ExtractCowl_Ext", c_anth, L_PARTF)
 
     # Bedroom Partition Wall (Full-Height to Sloped Roof Joists) + Inward 838mm Door
     BP_X0, BP_X1, BP_S0, BP_S1 = 5.030, 5.130, 5.048, 5.112
     BD_Y0, BD_Y1, BD_Z0, BD_Z1 = 0.360, 1.198, Z_FFL, Z_FFL + 1.981
+    K_Y0, K_Y1, K_X0 = round(INT_Y1 - 0.600, 4), INT_Y1, 2.530
     add_box((5.000, INT_Y0, Z_FFL), (BP_X0 - 5.000, SK_T, SK_H), "Skirting_Front_DoorNib", c_skirt, L_SKIRT)
     add_box((BP_X1, INT_Y0, Z_FFL), (INT_X1 - BP_X1, SK_T, SK_H), "Skirting_Front_Bedroom", c_skirt, L_SKIRT)
     add_box((BP_X1, INT_Y1 - SK_T, Z_FFL), (INT_X1 - BP_X1, SK_T, SK_H), "Skirting_Rear_Bedroom", c_skirt, L_SKIRT)
@@ -856,7 +885,13 @@ def build_variant(tag="3.0m", furnished=False):
     add_box((BP_S0, BD_Y1, Z_FFL), (0.064, INT_Y1 - BD_Y1, 0.050), "BedPart_BotTrack_Rear", c_p_stud, L_BED_PART)
     raked_x(BP_S0, BP_S1, INT_Y0, INT_Y1, z_joist_bot(INT_Y0) - 0.050, z_joist_bot(INT_Y1) - 0.050, z_joist_bot(INT_Y0), z_joist_bot(INT_Y1), "BedPart_TopTrack_Raked", c_p_stud, L_BED_PART)
     add_box((BP_S0, BD_Y0, BD_Z1), (0.064, BD_Y1 - BD_Y0, 0.060), "BedPart_DoorHeader", c_p_stud, L_BED_PART)
-    for idx, (sy0, sy1) in enumerate([(INT_Y0, INT_Y0 + 0.050), (BD_Y0 - 0.050, BD_Y0), (BD_Y1, BD_Y1 + 0.050), (1.600, 1.650), (2.000, 2.050), (2.400, 2.450), (2.800, 2.850), (3.200, 3.250), (INT_Y1 - 0.050, INT_Y1)], start=1):
+    bp_stud_ys = [(INT_Y0, INT_Y0 + 0.050), (BD_Y0 - 0.050, BD_Y0), (BD_Y1, BD_Y1 + 0.050)]
+    y_bp = 1.600
+    while y_bp < INT_Y1 - 0.300:
+        bp_stud_ys.append((round(y_bp, 4), round(y_bp + 0.050, 4)))
+        y_bp += 0.400
+    bp_stud_ys.append((INT_Y1 - 0.050, INT_Y1))
+    for idx, (sy0, sy1) in enumerate(bp_stud_ys, start=1):
         raked_x(BP_S0, BP_S1, sy0, sy1, Z_FFL + 0.050, Z_FFL + 0.050, z_joist_bot(sy0) - 0.050, z_joist_bot(sy1) - 0.050, f"BedPart_Stud_{idx:02d}", c_p_stud, L_BED_PART)
     bd_hole = [(BD_Y0, BD_Y1, BD_Z0, BD_Z1)]
     for side_lbl, ox0 in [("Living", BP_X0), ("Bedroom", BP_S1)]:
@@ -864,7 +899,7 @@ def build_variant(tag="3.0m", furnished=False):
             for pi, (py0, py1, pz0, pz1) in enumerate(subtract_holes_2d([(sy0, sy1, Z_FFL, z_joist_bot(sy0))], bd_hole), start=1):
                 raked_x(ox0, ox0 + OSB_T, py0, py1, pz0, pz0, min(pz1, z_joist_bot(py0)), min(pz1, z_joist_bot(py1)), f"BedPart_OSB_{side_lbl}_S{si:02d}_P{pi}", c_osb_int, L_BED_PART)
     add_box((BP_X0 - SK_T, INT_Y0 + SK_T, Z_FFL), (SK_T, BD_Y0 - (INT_Y0 + SK_T), SK_H), "Skirting_BedPart_Living_Front", c_skirt, L_SKIRT)
-    add_box((BP_X0 - SK_T, BD_Y1, Z_FFL), (SK_T, 3.131 - BD_Y1, SK_H), "Skirting_BedPart_Living_Mid", c_skirt, L_SKIRT)
+    add_box((BP_X0 - SK_T, BD_Y1, Z_FFL), (SK_T, K_Y0 - BD_Y1, SK_H), "Skirting_BedPart_Living_Mid", c_skirt, L_SKIRT)
     add_box((BP_X1, INT_Y0 + SK_T, Z_FFL), (SK_T, BD_Y0 - (INT_Y0 + SK_T), SK_H), "Skirting_BedPart_Bed_Front", c_skirt, L_SKIRT)
     add_box((BP_X1, BD_Y1, Z_FFL), (SK_T, (INT_Y1 - SK_T) - BD_Y1, SK_H), "Skirting_BedPart_Bed_Rear", c_skirt, L_SKIRT)
     add_box((BP_X0 - 0.004, BD_Y0, BD_Z0), (0.108, 0.024, BD_Z1 - BD_Z0), "BedDoor_Frame_HingeJamb", c_jamb_tr, L_BED_PART)
@@ -879,7 +914,6 @@ def build_variant(tag="3.0m", furnished=False):
     c_fridge, c_tile, c_fabric, c_fabric2 = (0.34, 0.36, 0.39, 1.0), (0.91, 0.91, 0.89, 1.0), (0.34, 0.43, 0.40, 1.0), (0.38, 0.47, 0.44, 1.0)
     c_mattress, c_duvet, c_headbd, c_ward, c_alarm = (0.95, 0.94, 0.91, 1.0), (0.45, 0.52, 0.58, 1.0), (0.42, 0.44, 0.46, 1.0), (0.90, 0.89, 0.86, 1.0), (0.96, 0.96, 0.95, 1.0)
 
-    K_Y0, K_Y1, K_X0 = 3.131, INT_Y1, 2.530
     K_Z_TOE, K_Z_CAB, K_Z_TOP = Z_FFL + 0.120, Z_FFL + 0.860, Z_FFL + 0.900
     add_box((2.511, K_Y0, Z_FFL), (0.019, 0.600, 0.900), "Kitchen_EndPanel_Left", c_cab, L_KITCHEN)
     add_box((4.930, K_Y0, Z_FFL), (BP_X0 - 4.930, 0.600, 1.980), "Kitchen_FillerPanel_Right", c_cab, L_KITCHEN)
@@ -894,7 +928,7 @@ def build_variant(tag="3.0m", furnished=False):
     add_box((3.730, K_Y0 + 0.100, K_Z_TOP + 0.700), (0.600, 0.500, 0.065), "Kitchen_PartF_CookerHood_30Ls", c_chrome, L_KITCHEN)
     add_box((3.880, K_Y1 - 0.280, K_Z_TOP + 0.765), (0.300, 0.280, 0.520), "Kitchen_PartF_HoodChimney", c_chrome, L_KITCHEN)
     add_box((3.965, INT_Y1, K_Z_TOP + 1.110), (0.130, 0.269, 0.130), "Kitchen_PartF_HoodDuct_125mm", c_chrome, L_KITCHEN)
-    add_box((3.950, 4.000, K_Z_TOP + 1.100), (0.160, 0.042, 0.160), "Kitchen_PartF_HoodCowl_Ext", c_anth, L_KITCHEN)
+    add_box((3.950, EXT_D, K_Z_TOP + 1.100), (0.160, 0.042, 0.160), "Kitchen_PartF_HoodCowl_Ext", c_anth, L_KITCHEN)
     add_box((4.335, K_Y0 + 0.010, Z_FFL), (0.590, 0.590, 1.980), "Kitchen_M4_FridgeFreezer_Body", c_fridge, L_KITCHEN)
     add_box((2.685, INT_Y1 - 0.220, 1.630), (1.015, 0.220, 0.034), "Kitchen_Oak_WallShelf", c_oak, L_KITCHEN)
 
@@ -909,8 +943,8 @@ def build_variant(tag="3.0m", furnished=False):
     add_box((3.665, INT_Y1 - 0.024, 1.700), (0.086, 0.024, 0.086), "DHW_IsolatorSwitch_16A", c_fan, L_DHW)
     g_tun = revolve([(0.012, 0.000), (0.026, 0.065), (0.026, 0.090)], name="DHW_G3_Visual_Tundish", color=c_tundish, segments=16)
     move_group(g_tun, 2.555, INT_Y1 - 0.085, 1.470); g_tun.layer = L_DHW
-    add_box((2.544, INT_Y1 - 0.085, 0.409), (0.022, 4.035 - (INT_Y1 - 0.085), 0.022), "DHW_G3_D2_WallExit_22mm", c_copper, L_DHW)
-    add_box((2.544, 4.013, 0.140), (0.022, 0.022, 0.280), "DHW_G3_D2_ExtDrop_22mm", c_copper, L_DHW)
+    add_box((2.544, INT_Y1 - 0.085, 0.409), (0.022, (EXT_D + 0.035) - (INT_Y1 - 0.085), 0.022), "DHW_G3_D2_WallExit_22mm", c_copper, L_DHW)
+    add_box((2.544, EXT_D + 0.013, 0.140), (0.022, 0.022, 0.280), "DHW_G3_D2_ExtDrop_22mm", c_copper, L_DHW)
     g_exp = revolve([(0.098, 0.000), (0.098, 0.280), (0.020, 0.300)], name="DHW_G3_ExpansionVessel_8L", color=c_cyl, segments=20)
     move_group(g_exp, 2.940, INT_Y1 - 0.160, 0.410); g_exp.layer = L_DHW
     add_box((2.640, INT_Y1 - 0.140, 0.600), (0.280, 0.055, 0.055), "DHW_G3_InletControlGroup_PRV", c_brass, L_DHW)
@@ -930,20 +964,22 @@ def build_variant(tag="3.0m", furnished=False):
     add_box((INT_X1 - 0.568, 0.324, Z_FFL + 0.060), (0.018, 0.594, 2.020), "Bedroom_Wardrobe_Door_L", c_ward, L_BED_FURN)
     add_box((INT_X1 - 0.568, 0.922, Z_FFL + 0.060), (0.018, 0.594, 2.020), "Bedroom_Wardrobe_Door_R", c_ward, L_BED_FURN)
 
-    # Living & Dining Furniture
-    SX0, SY0 = INT_X0 + 0.020, 0.460
+    # Living & Dining Furniture (scales cleanly into extra depth)
+    SX0, SY0 = INT_X0 + 0.020, round(0.460 + DY * 0.35, 4)
     add_box((SX0, SY0, Z_FFL + 0.120), (0.840, 1.800, 0.160), "Sofa_Base", c_fabric, L_LIV_FURN)
     add_box((SX0, SY0, Z_FFL + 0.280), (0.200, 1.800, 0.520), "Sofa_BackFrame", c_fabric, L_LIV_FURN)
     add_box((SX0, SY0, Z_FFL + 0.280), (0.840, 0.160, 0.340), "Sofa_Arm_Front", c_fabric, L_LIV_FURN)
     add_box((SX0, SY0 + 1.640, Z_FFL + 0.280), (0.840, 0.160, 0.340), "Sofa_Arm_Rear", c_fabric, L_LIV_FURN)
     add_box((SX0 + 0.180, SY0 + 0.165, Z_FFL + 0.280), (0.650, 0.730, 0.150), "Sofa_SeatCushion_1", c_fabric2, L_LIV_FURN)
     add_box((SX0 + 0.180, SY0 + 0.905, Z_FFL + 0.280), (0.650, 0.730, 0.150), "Sofa_SeatCushion_2", c_fabric2, L_LIV_FURN)
-    add_box((1.480, 0.910, Z_FFL + 0.390), (0.500, 0.900, 0.030), "CoffeeTable_Top", c_oak, L_LIV_FURN)
-    for li, (lx, ly) in enumerate([(1.500, 0.930), (1.940, 0.930), (1.500, 1.770), (1.940, 1.770)], start=1):
+    ct_y0 = round(0.910 + DY * 0.35, 4)
+    add_box((1.480, ct_y0, Z_FFL + 0.390), (0.500, 0.900, 0.030), "CoffeeTable_Top", c_oak, L_LIV_FURN)
+    for li, (lx, ly) in enumerate([(1.500, ct_y0 + 0.020), (1.940, ct_y0 + 0.020), (1.500, ct_y0 + 0.860), (1.940, ct_y0 + 0.860)], start=1):
         add_box((lx, ly, Z_FFL), (0.035, 0.035, 0.390), f"CoffeeTable_Leg_{li}", c_oak_dk, L_LIV_FURN)
-    add_box((BP_X0 - 0.300, 1.450, Z_FFL + 0.420), (0.300, 1.200, 0.240), "Living_FloatingMediaUnit", c_oak, L_LIV_FURN)
-    add_box((BP_X0 - 0.055, 1.570, Z_FFL + 0.920), (0.038, 0.960, 0.550), "Living_TV_43in", c_black, L_LIV_FURN)
-    DT_X0, DT_Y0 = 3.250, 1.650
+    tv_y0 = round(1.450 + DY * 0.45, 4)
+    add_box((BP_X0 - 0.300, tv_y0, Z_FFL + 0.420), (0.300, 1.200, 0.240), "Living_FloatingMediaUnit", c_oak, L_LIV_FURN)
+    add_box((BP_X0 - 0.055, tv_y0 + 0.120, Z_FFL + 0.920), (0.038, 0.960, 0.550), "Living_TV_43in", c_black, L_LIV_FURN)
+    DT_X0, DT_Y0 = 3.250, round(1.650 + DY * 0.65, 4)
     add_box((DT_X0, DT_Y0, Z_FFL + 0.710), (0.900, 0.750, 0.030), "DiningTable_Top", c_oak, L_LIV_FURN)
     for li, (lx, ly) in enumerate([(DT_X0 + 0.04, DT_Y0 + 0.04), (DT_X0 + 0.82, DT_Y0 + 0.04), (DT_X0 + 0.04, DT_Y0 + 0.67), (DT_X0 + 0.82, DT_Y0 + 0.67)], start=1):
         add_box((lx, ly, Z_FFL), (0.040, 0.040, 0.710), f"DiningTable_Leg_{li}", c_oak_dk, L_LIV_FURN)
@@ -953,7 +989,7 @@ def build_variant(tag="3.0m", furnished=False):
         add_box((back_x0, cy0, Z_FFL + 0.470), (0.040, 0.420, 0.360), f"DiningChair_{side}_Back", c_oak_dk, L_LIV_FURN)
 
     # Part B LD2 Interlinked Mains Fire Detection (mounted on raked roof joist soffits)
-    for nm, ax, ay in [("PartB_LD2_HeatAlarm_Kitchen", 3.400, 2.950), ("PartB_LD2_SmokeAlarm_Living", 2.800, 1.450), ("PartB_LD2_SmokeAlarm_Bedroom", 6.400, 1.450)]:
+    for nm, ax, ay in [("PartB_LD2_HeatAlarm_Kitchen", 3.400, round(INT_Y1 - 0.780, 4)), ("PartB_LD2_SmokeAlarm_Living", 2.800, round(1.450 + DY * 0.45, 4)), ("PartB_LD2_SmokeAlarm_Bedroom", 6.400, round(1.450 + DY * 0.45, 4))]:
         g_al = revolve([(0.058, 0.000), (0.058, 0.036), (0.052, 0.042)], name=nm, color=c_alarm, segments=16)
         move_group(g_al, ax, ay, z_joist_bot(ay) - 0.042); g_al.layer = L_FIRE_LD2
 

@@ -78,16 +78,122 @@ SIDE_STUD_YS = [800.0, 1400.0, 2000.0, 2600.0, 3200.0]        # 5 interior studs
 # ==============================================================================
 @dataclass(frozen=True)
 class HeightVariant:
-    tag: str              # "3.0m", "3.5m", "4.0m"
-    label: str            # "3.0 m Standard", "3.5 m Mid-Loft", "4.0 m Studio Loft"
+    tag: str              # "3.0m", "3.5m", "4.0m", "8x4.5x3.5m", "8x5x3.5m"
+    label: str            # "8×4×3.0 m Standard", etc.
     max_h: float          # 3000, 3500, 4000
     transom_h: float      # 108, 220, 280
     cler_h: float         # 300, 600, 950
+    ext_d: float = 4000.0
+    roof_joist_d: float = 106.0
+    roof_joist_cc: float = 600.0
+    screw_ys: tuple[float, ...] = (150.0, 2000.0, 3850.0)
     fascia_d: float = 220.0
 
     @property
+    def short_dims(self) -> str:
+        d_s = f"{self.ext_d/1000:.1f}".rstrip("0").rstrip(".")
+        h_s = f"{self.max_h/1000:.1f}".rstrip("0").rstrip(".")
+        return f"8×{d_s}×{h_s} m"
+
+    @property
+    def bound_rear(self) -> float:
+        return self.ext_d + 1000.0
+
+    @property
+    def str_y1(self) -> float:
+        return self.ext_d - 145.0
+
+    @property
+    def rw_y0(self) -> float:
+        return self.ext_d - 251.0
+
+    @property
+    def rw_y1(self) -> float:
+        return self.ext_d - 145.0
+
+    @property
+    def int_y1(self) -> float:
+        return self.ext_d - 269.0
+
+    @property
+    def int_d(self) -> float:
+        return self.int_y1 - INT_Y0
+
+    @property
+    def gia_m2(self) -> float:
+        return round((INT_X1 - INT_X0) * self.int_d / 1_000_000.0, 2)
+
+    @property
+    def gea_m2(self) -> float:
+        return round(EXT_W * self.ext_d / 1_000_000.0, 2)
+
+    @property
+    def workshop_m2(self) -> float:
+        return round(self.gia_m2 - 2.52 - 0.25, 2)
+
+    @property
+    def bedroom_m2(self) -> float:
+        return round(2.601 * (self.int_d / 1000.0), 2)
+
+    @property
+    def bath_y1(self) -> float:
+        return self.int_y1
+
+    @property
+    def bath_y0(self) -> float:
+        return self.int_y1 - 1200.0
+
+    @property
+    def bath_part_front_y0(self) -> float:
+        return self.bath_y0 - 142.0
+
+    @property
+    def bath_part_front_y1(self) -> float:
+        return self.bath_y0
+
+    @property
+    def y_roof_overhang(self) -> float:
+        return self.ext_d + 45.0
+
+    @property
+    def y_gutter_out(self) -> float:
+        return self.ext_d + 110.0
+
+    @property
+    def roof_plan_m2(self) -> float:
+        return round(EXT_W * self.y_roof_overhang / 1_000_000.0, 2)
+
+    @property
+    def roof_sloped_len_mm(self) -> float:
+        return round(self.y_roof_overhang * math.hypot(1.0, abs(ROOF_SLOPE)))
+
+    @property
+    def roof_sloped_m2(self) -> float:
+        return round(EXT_W * self.roof_sloped_len_mm / 1_000_000.0, 2)
+
+    @property
+    def side_stud_ys(self) -> list[float]:
+        ys, cur = [], 800.0
+        while cur < self.rw_y0 - 300.0:
+            ys.append(cur)
+            cur += 600.0
+        return ys
+
+    @property
+    def roof_joist_xs(self) -> list[float]:
+        return FLOOR_JOIST_XS if self.roof_joist_cc <= 450.0 else REAR_STUD_XS
+
+    @property
+    def screw_count(self) -> int:
+        return len(SCREW_XS) * len(self.screw_ys)
+
+    @property
+    def diag_check_mm(self) -> int:
+        return round(math.hypot(SCREW_XS[-1] - SCREW_XS[0], self.screw_ys[-1] - self.screw_ys[0]))
+
+    @property
     def rear_eaves(self) -> float:
-        return self.max_h - 280.0
+        return round(self.max_h + ROOF_SLOPE * self.ext_d)
 
     @property
     def cler_b(self) -> float:
@@ -112,7 +218,7 @@ class HeightVariant:
         return (self.max_h - 155.0) + ROOF_SLOPE * y
 
     def z_joist_bot(self, y: float) -> float:
-        return (self.max_h - 261.0) + ROOF_SLOPE * y
+        return (self.max_h - 155.0 - self.roof_joist_d) + ROOF_SLOPE * y
 
     @property
     def clear_front(self) -> float:
@@ -120,11 +226,11 @@ class HeightVariant:
 
     @property
     def clear_rear(self) -> float:
-        return self.z_joist_bot(EXT_D) - Z_FFL
+        return self.z_joist_bot(self.ext_d) - Z_FFL
 
     @property
     def gutter_z1(self) -> float:
-        return self.z_joist_top(Y_ROOF_OVERHANG) - 8.0
+        return self.z_joist_top(self.y_roof_overhang) - 8.0
 
     @property
     def gutter_z0(self) -> float:
@@ -155,17 +261,17 @@ class HeightVariant:
 
     @property
     def rear_wall_m2(self) -> float:
-        return round(8.0 * (self.z_joist_top(3983.0) - Z_PEST_T) / 1000.0, 2)
+        return round(8.0 * (self.z_joist_top(self.ext_d - 17.0) - Z_PEST_T) / 1000.0, 2)
 
     @property
     def side_wall_m2(self) -> float:
-        avg_h = ((self.z_joist_top(20.0) + self.z_joist_top(4000.0)) / 2.0 - Z_PEST_T) / 1000.0
-        return round(4.0 * avg_h, 2)
+        avg_h = ((self.z_joist_top(20.0) + self.z_joist_top(self.ext_d)) / 2.0 - Z_PEST_T) / 1000.0
+        return round((self.ext_d / 1000.0) * avg_h, 2)
 
     @property
     def int_volume_m3(self) -> float:
-        avg_int_h = ((self.z_joist_bot(INT_Y0) + self.z_joist_bot(INT_Y1)) / 2.0 - Z_FFL) / 1000.0
-        return round(25.93 * avg_int_h, 1)
+        avg_int_h = ((self.z_joist_bot(INT_Y0) + self.z_joist_bot(self.int_y1)) / 2.0 - Z_FFL) / 1000.0
+        return round(self.gia_m2 * avg_int_h, 1)
 
     @property
     def needs_two_tier_osb(self) -> bool:
@@ -173,9 +279,17 @@ class HeightVariant:
 
 
 HEIGHT_VARIANTS: dict[str, HeightVariant] = {
-    "3.0m": HeightVariant(tag="3.0m", label="3.0 m Standard", max_h=3000.0, transom_h=108.0, cler_h=300.0),
-    "3.5m": HeightVariant(tag="3.5m", label="3.5 m Mid-Loft", max_h=3500.0, transom_h=220.0, cler_h=600.0),
-    "4.0m": HeightVariant(tag="4.0m", label="4.0 m Studio Loft", max_h=4000.0, transom_h=280.0, cler_h=950.0),
+    "3.0m": HeightVariant(tag="3.0m", label="3.0 m Standard (8×4)", max_h=3000.0, transom_h=108.0, cler_h=300.0),
+    "3.5m": HeightVariant(tag="3.5m", label="3.5 m Mid-Loft (8×4)", max_h=3500.0, transom_h=220.0, cler_h=600.0),
+    "4.0m": HeightVariant(tag="4.0m", label="4.0 m Studio Loft (8×4)", max_h=4000.0, transom_h=280.0, cler_h=950.0),
+    "8x4.5x3.5m": HeightVariant(
+        tag="8x4.5x3.5m", label="8×4.5×3.5 m (<30m² Max)", max_h=3500.0, transom_h=220.0, cler_h=600.0,
+        ext_d=4500.0, roof_joist_d=150.0, roof_joist_cc=600.0, screw_ys=(150.0, 1550.0, 2950.0, 4350.0),
+    ),
+    "8x5x3.5m": HeightVariant(
+        tag="8x5x3.5m", label="8×5×3.5 m (33.4m² Expanded)", max_h=3500.0, transom_h=220.0, cler_h=600.0,
+        ext_d=5000.0, roof_joist_d=150.0, roof_joist_cc=400.0, screw_ys=(150.0, 1717.0, 3283.0, 4850.0),
+    ),
 }
 
 # Active variant (switched via set_active_variant before building a variant's packs)
@@ -398,7 +512,7 @@ class A3Sheet:
         self.text(tx0 + tw - 2.5, ty0 + 5.0, f"A3 | {PROJECT_META['date']}", size=1.8, fill="#CBD5E1", anchor="end")
 
         self.line(tx0, ty0 + 18.5, tx0 + tw, ty0 + 18.5, stroke="#374151", sw=0.22)
-        self.text(tx0 + 2.5, ty0 + 10.6, f"PROJECT — {v.label.upper()} VARIANT (8000 × 4000 × {int(v.max_h)} mm)", size=1.55, weight="bold", fill="#B45309")
+        self.text(tx0 + 2.5, ty0 + 10.6, f"PROJECT — {v.label.upper()} (8000 × {int(v.ext_d)} × {int(v.max_h)} mm)", size=1.55, weight="bold", fill="#B45309")
         self.text(tx0 + 2.5, ty0 + 13.5, PROJECT_META["project"], size=2.0, weight="bold", fill="#0F172A")
         self.text(tx0 + 2.5, ty0 + 16.5, f"Site: {PROJECT_META['site']}   |   Client: {PROJECT_META['client']}", size=1.8, fill="#334155")
 
@@ -639,42 +753,43 @@ class ElevTransform:
 
 
 def draw_unfurnished_shell_plan(sh: A3Sheet, tf: PlanTransform, show_boundaries: bool = True, show_openings: bool = True, show_wall_layers: bool = False, show_pocket_door: bool = True, fill_walls: str = "#CBD5E1") -> None:
+    v = get_variant()
     if show_boundaries:
-        sh.poly([(tf.x(BOUND_L), tf.y(0)), (tf.x(BOUND_L), tf.y(BOUND_REAR)), (tf.x(BOUND_R), tf.y(BOUND_REAR)), (tf.x(BOUND_R), tf.y(0))], fill="none", stroke="#DC2626", sw=0.35, dash="4.0,1.6,0.8,1.6", close=False)
+        sh.poly([(tf.x(BOUND_L), tf.y(0)), (tf.x(BOUND_L), tf.y(v.bound_rear)), (tf.x(BOUND_R), tf.y(v.bound_rear)), (tf.x(BOUND_R), tf.y(0))], fill="none", stroke="#DC2626", sw=0.35, dash="4.0,1.6,0.8,1.6", close=False)
 
-    x0, y0, w, h = tf.rect_mm(0, EXT_D, EXT_W, Y_ROOF_OVERHANG)
+    x0, y0, w, h = tf.rect_mm(0, v.ext_d, EXT_W, v.y_roof_overhang)
     sh.rect(x0, y0, w, h, fill="none", stroke="#475569", sw=0.16, dash="1.5,1.0")
-    x0, y0, w, h = tf.rect_mm(0, EXT_D, EXT_W, Y_GUTTER_OUT)
+    x0, y0, w, h = tf.rect_mm(0, v.ext_d, EXT_W, v.y_gutter_out)
     sh.rect(x0, y0, w, h, fill="#F1F5F9", stroke="#334155", sw=0.22, dash="2.2,1.2", opacity=0.7)
 
-    ox, oy, ow, oh = tf.rect_mm(0, 0, EXT_W, EXT_D)
+    ox, oy, ow, oh = tf.rect_mm(0, 0, EXT_W, v.ext_d)
     sh.rect(ox, oy, ow, oh, fill=fill_walls, stroke="#0F172A", sw=0.45)
 
     if show_wall_layers:
-        px, py, pw, ph = tf.rect_mm(70, 70, EXT_W - 70, EXT_D - 70)
+        px, py, pw, ph = tf.rect_mm(70, 70, EXT_W - 70, v.ext_d - 70)
         sh.rect(px, py, pw, ph, fill="none", stroke="#D97706", sw=0.14, dash="1.2,0.8")
-        sx, sy, sw_r, sh_r = tf.rect_mm(STR_X0, STR_Y0, STR_X1, STR_Y1)
+        sx, sy, sw_r, sh_r = tf.rect_mm(STR_X0, STR_Y0, STR_X1, v.str_y1)
         sh.rect(sx, sy, sw_r, sh_r, fill="none", stroke="#334155", sw=0.16)
 
-    ix, iy, iw, ih = tf.rect_mm(INT_X0, INT_Y0, INT_X1, INT_Y1)
+    ix, iy, iw, ih = tf.rect_mm(INT_X0, INT_Y0, INT_X1, v.int_y1)
     sh.rect(ix, iy, iw, ih, fill="#FFFFFF", stroke="#0F172A", sw=0.35)
 
-    rx, ry, rw, rh = tf.rect_mm(BATH_PART_RIGHT_X0, BATH_PART_FRONT_Y0, BATH_PART_RIGHT_X1, BATH_Y1)
+    rx, ry, rw, rh = tf.rect_mm(BATH_PART_RIGHT_X0, v.bath_part_front_y0, BATH_PART_RIGHT_X1, v.bath_y1)
     sh.rect(rx, ry, rw, rh, fill="#CBD5E1", stroke="#0F172A", sw=0.32)
 
-    fx, fy, fw, fh = tf.rect_mm(BATH_X0, BATH_PART_FRONT_Y0, POCKET_DOOR_X0, BATH_PART_FRONT_Y1)
+    fx, fy, fw, fh = tf.rect_mm(BATH_X0, v.bath_part_front_y0, POCKET_DOOR_X0, v.bath_part_front_y1)
     sh.rect(fx, fy, fw, fh, fill="#CBD5E1", stroke="#0F172A", sw=0.32)
 
     if show_pocket_door:
-        cx, cy, cw, ch = tf.rect_mm(POCKET_SVC_X1, BATH_PART_FRONT_Y0 + 35, POCKET_CAS_X1, BATH_PART_FRONT_Y1 - 35)
+        cx, cy, cw, ch = tf.rect_mm(POCKET_SVC_X1, v.bath_part_front_y0 + 35, POCKET_CAS_X1, v.bath_part_front_y1 - 35)
         sh.rect(cx, cy, cw, ch, fill="#FFFFFF", stroke="#475569", sw=0.18, dash="1.2,0.8")
-        dx, dy, dw, dh = tf.rect_mm(POCKET_DOOR_X0, BATH_PART_FRONT_Y0, POCKET_DOOR_X1, BATH_PART_FRONT_Y1)
+        dx, dy, dw, dh = tf.rect_mm(POCKET_DOOR_X0, v.bath_part_front_y0, POCKET_DOOR_X1, v.bath_part_front_y1)
         sh.rect(dx, dy, dw, dh, fill="#FFFFFF", stroke="none", sw=0)
-        sh.line(tf.x(POCKET_DOOR_X0), tf.y(BATH_PART_FRONT_Y0), tf.x(POCKET_DOOR_X0), tf.y(BATH_PART_FRONT_Y1), stroke="#0F172A", sw=0.32)
-        sh.line(tf.x(POCKET_DOOR_X1), tf.y(BATH_PART_FRONT_Y0), tf.x(POCKET_DOOR_X1), tf.y(BATH_PART_FRONT_Y1), stroke="#0F172A", sw=0.32)
-        lx, ly, lw, lh = tf.rect_mm(POCKET_DOOR_X0 - 150, (BATH_PART_FRONT_Y0 + BATH_PART_FRONT_Y1) / 2 - 20, POCKET_DOOR_X1 - 150, (BATH_PART_FRONT_Y0 + BATH_PART_FRONT_Y1) / 2 + 20)
+        sh.line(tf.x(POCKET_DOOR_X0), tf.y(v.bath_part_front_y0), tf.x(POCKET_DOOR_X0), tf.y(v.bath_part_front_y1), stroke="#0F172A", sw=0.32)
+        sh.line(tf.x(POCKET_DOOR_X1), tf.y(v.bath_part_front_y0), tf.x(POCKET_DOOR_X1), tf.y(v.bath_part_front_y1), stroke="#0F172A", sw=0.32)
+        lx, ly, lw, lh = tf.rect_mm(POCKET_DOOR_X0 - 150, (v.bath_part_front_y0 + v.bath_part_front_y1) / 2 - 20, POCKET_DOOR_X1 - 150, (v.bath_part_front_y0 + v.bath_part_front_y1) / 2 + 20)
         sh.rect(lx, ly, lw, lh, fill="#94A3B8", stroke="#0F172A", sw=0.22)
-        sh.line(tf.x(POCKET_DOOR_X1 - 80), tf.y(BATH_PART_FRONT_Y0 - 110), tf.x(POCKET_DOOR_X0 + 120), tf.y(BATH_PART_FRONT_Y0 - 110), stroke="#334155", sw=0.22, marker_end="arrow-end")
+        sh.line(tf.x(POCKET_DOOR_X1 - 80), tf.y(v.bath_part_front_y0 - 110), tf.x(POCKET_DOOR_X0 + 120), tf.y(v.bath_part_front_y0 - 110), stroke="#334155", sw=0.22, marker_end="arrow-end")
 
     if show_openings:
         for wx0, wx1 in [(1000.0, 2000.0), (6000.0, 7000.0)]:

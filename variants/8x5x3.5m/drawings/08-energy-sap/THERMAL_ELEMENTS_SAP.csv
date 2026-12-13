@@ -1,0 +1,10 @@
+Element,Orientation,Net_Area_m2,Thickness_mm,Primary_Insulation,Thermal_Conductivity_WmK,Est_U_Value_Wm2K,PartL_Target_Wm2K,g_Value_or_Notes
+Roof (4.0 deg),Upward,40.46,305,120mm Kingspan QuadCore + 100mm Rockwool,0.018 / 0.038,0.11,0.16,Kingspan KS1000RW panel alone U=0.15
+Front Wall (Cedar),TBC (Front),14.72,256,50mm Continuous Ext PIR + 100mm Rockwool,0.022 / 0.038,0.2,0.26,8×5×3.5 m front; zero steel cold-bridge
+Rear Wall (Steel),TBC (Rear),23.55,269,50mm Continuous Ext PIR + 100mm Rockwool,0.022 / 0.038,0.2,0.26,Euroclass A1 exterior cladding
+Left Wall (Steel),TBC (Left),15.58,269,50mm Continuous Ext PIR + 100mm Rockwool,0.022 / 0.038,0.2,0.26,Raked 4.0 deg
+Right Wall (Steel),TBC (Right),15.58,269,50mm Continuous Ext PIR + 100mm Rockwool,0.022 / 0.038,0.2,0.26,Raked 4.0 deg
+Suspended Floor,Exposed (50mm gap),33.39,181,50mm Rigid PIR + 100mm Rockwool,0.022 / 0.038,0.19,0.2,3mm wind-tight recycled-plastic pest sheet
+Central French Door (D1),TBC (Front),4.2,70,Low-E Argon Double Glazed,—,1.2,1.4,g-value ~0.50 TBC manufacturer cert
+"Front Tall Windows (W1, W2)",TBC (Front),3.81,70,Low-E Argon Double Glazed,—,1.2,1.4,g-value ~0.50 TBC manufacturer cert
+Clerestory Windows C1-C3 (8x5x3.5m),TBC (Front),3.6,62,Low-E Argon Double Glazed,—,1.2,1.4,3 x 2000x600mm; Part O solar check TBC

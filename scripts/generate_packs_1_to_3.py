@@ -7,6 +7,7 @@ Generate Drawing Packs 1, 2, and 3 for the currently active HeightVariant (3.0m 
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from drawings_lib import (
     A3Sheet,
@@ -37,6 +38,7 @@ from drawings_lib import (
     POCKET_DOOR_X1,
     PlanTransform,
     REAR_STUD_XS,
+    ROOF_SLOPE,
     RW_Y0,
     RW_Y1,
     SCREW_XS,
@@ -81,7 +83,7 @@ def build_pl_01(out_dir: Path) -> None:
     sh.view_title(18, 22, "Proposed Site / Block Plan", "1:200")
     tf = PlanTransform(ox=78.0, oy=106.0, denom=200)
 
-    px0, py0, pw, ph = tf.rect_mm(-1000, -14000, 9000, 5000)
+    px0, py0, pw, ph = tf.rect_mm(-1000, -14000, 9000, v.bound_rear)
     sh.rect(px0, py0, pw, ph, fill="#F7FAF5", stroke="none", sw=0)
 
     sh.text(tf.x(4000), tf.y(-2500), "EXISTING REAR GARDEN", size=1.9, fill="#4B5563", anchor="middle")
@@ -91,7 +93,7 @@ def build_pl_01(out_dir: Path) -> None:
     sh.rect(sk_x, sk_y, sk_w, sk_h, fill="#DBEAFE", stroke="#1D4ED8", sw=0.25, dash="1.5,1.0")
     sh.text(sk_x + sk_w / 2, sk_y + sk_h / 2 + 0.7, "SOAKAWAY", size=1.6, weight="bold", fill="#1E40AF", anchor="middle")
     sh.text(sk_x + sk_w / 2, sk_y + sk_h + 2.8, "BRE 365 (≥5.0m)", size=1.6, fill="#1E40AF", anchor="middle")
-    sh.poly([(tf.x(150), tf.y(4055)), (tf.x(-450), tf.y(4055)), (tf.x(-450), tf.y(-6400)), (tf.x(1000), tf.y(-6400))], fill="none", stroke="#2563EB", sw=0.25, dash="2.0,1.0", close=False)
+    sh.poly([(tf.x(150), tf.y(v.ext_d + 55)), (tf.x(-450), tf.y(v.ext_d + 55)), (tf.x(-450), tf.y(-6400)), (tf.x(1000), tf.y(-6400))], fill="none", stroke="#2563EB", sw=0.25, dash="2.0,1.0", close=False)
     sh.dim_v(tf.y(0), tf.y(-5600), tf.x(7400), tf.x(2600), tf.x(2600), "≥ 5000 (TBC)", text_dx=-1.6, color="#1D4ED8", font_size=1.75)
 
     hx, hy, hw, hh = tf.rect_mm(-400, -14000, 8400, -11200)
@@ -100,27 +102,27 @@ def build_pl_01(out_dir: Path) -> None:
     sh.text(tf.x(4000), hy + hh / 2 + 2.4, "(DISTANCE & FOOTPRINT TBC)", size=1.65, fill="#4B5563", anchor="middle")
     sh.dim_v(tf.y(0), tf.y(-11200), tf.x(9800), tf.x(8000), tf.x(8400), "DIST. TO HOUSE (TBC)", text_dx=2.8, color="#475569", font_size=1.85)
 
-    rx0, ry0, rw, rh = tf.rect_mm(-1000, -14000, 9000, 5000)
+    rx0, ry0, rw, rh = tf.rect_mm(-1000, -14000, 9000, v.bound_rear)
     sh.rect(rx0, ry0, rw, rh, fill="none", stroke="#DC2626", sw=0.55)
     sh.text(rx0 + 1.5, ry0 - 1.5, "RED LINE — APPLICATION SITE BOUNDARY (TBC)", size=1.85, weight="bold", fill="#DC2626")
 
-    bx, by, bw, bh = tf.rect_mm(0, 0, EXT_W, EXT_D)
+    bx, by, bw, bh = tf.rect_mm(0, 0, EXT_W, v.ext_d)
     sh.rect(bx, by, bw, bh, fill="#94A3B8", stroke="#0F172A", sw=0.45)
-    gx, gy, gw, gh = tf.rect_mm(0, EXT_D, EXT_W, Y_GUTTER_OUT)
+    gx, gy, gw, gh = tf.rect_mm(0, v.ext_d, EXT_W, v.y_gutter_out)
     sh.rect(gx, gy, gw, gh, fill="#CBD5E1", stroke="#1E293B", sw=0.22, dash="1.4,0.8")
-    sh.text(tf.x(4000), tf.y(2250), f"PROPOSED WORKSHOP ({v.tag})", size=2.0, weight="bold", fill="#0F172A", anchor="middle", halo=True)
-    sh.text(tf.x(4000), tf.y(1400), "8000 × 4000 mm (32.00 m² GEA)", size=1.75, fill="#0F172A", anchor="middle", halo=True)
+    sh.text(tf.x(4000), tf.y(v.ext_d * 0.56), f"PROPOSED WORKSHOP ({v.short_dims})", size=2.0, weight="bold", fill="#0F172A", anchor="middle", halo=True)
+    sh.text(tf.x(4000), tf.y(v.ext_d * 0.34), f"8000 × {int(v.ext_d)} mm ({v.gea_m2:.2f} m² GEA)", size=1.75, fill="#0F172A", anchor="middle", halo=True)
 
     sh.dim_h(tf.x(BOUND_L), tf.x(0), tf.y(-900), tf.y(0), tf.y(0), "1000", text_dy=3.1, color="#DC2626", font_size=1.9)
     sh.dim_h(tf.x(0), tf.x(EXT_W), tf.y(-900), tf.y(0), tf.y(0), "8000", text_dy=3.1, color="#0F172A", font_size=1.9)
     sh.dim_h(tf.x(EXT_W), tf.x(BOUND_R), tf.y(-900), tf.y(0), tf.y(0), "1000", text_dy=3.1, color="#DC2626", font_size=1.9)
-    sh.dim_v(tf.y(BOUND_REAR), tf.y(Y_GUTTER_OUT), tf.x(-2200), tf.x(0), tf.x(0), "890 GUTTER", text_dx=-1.4, color="#DC2626", font_size=1.75)
-    sh.dim_v(tf.y(EXT_D), tf.y(0), tf.x(-2200), tf.x(0), tf.x(0), "4000", text_dx=-1.4, color="#0F172A", font_size=1.9)
-    sh.dim_v(tf.y(BOUND_REAR), tf.y(EXT_D), tf.x(9800), tf.x(8000), tf.x(8000), "1000 WALL", text_dx=2.6, color="#DC2626", font_size=1.75)
+    sh.dim_v(tf.y(v.bound_rear), tf.y(v.y_gutter_out), tf.x(-2200), tf.x(0), tf.x(0), "890 GUTTER", text_dx=-1.4, color="#DC2626", font_size=1.75)
+    sh.dim_v(tf.y(v.ext_d), tf.y(0), tf.x(-2200), tf.x(0), tf.x(0), f"{int(v.ext_d)}", text_dx=-1.4, color="#0F172A", font_size=1.9)
+    sh.dim_v(tf.y(v.bound_rear), tf.y(v.ext_d), tf.x(9800), tf.x(8000), tf.x(8000), "1000 WALL", text_dx=2.6, color="#DC2626", font_size=1.75)
 
-    sh.text(tf.x(-1000) - 1.5, tf.y(2200), "LEFT BOUNDARY", size=1.75, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
-    sh.text(tf.x(9000) + 2.8, tf.y(2200), "RIGHT BOUNDARY", size=1.75, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
-    sh.text(tf.x(4000), tf.y(BOUND_REAR) - 4.5, "REAR BOUNDARY (Y = +5000)", size=1.85, weight="bold", fill="#DC2626", anchor="middle")
+    sh.text(tf.x(-1000) - 1.5, tf.y(v.ext_d * 0.55), "LEFT BOUNDARY", size=1.75, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
+    sh.text(tf.x(9000) + 2.8, tf.y(v.ext_d * 0.55), "RIGHT BOUNDARY", size=1.75, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
+    sh.text(tf.x(4000), tf.y(v.bound_rear) - 4.5, f"REAR BOUNDARY (Y = +{int(v.bound_rear)})", size=1.85, weight="bold", fill="#DC2626", anchor="middle")
 
     sh.view_title(225, 22, "OS Location Plan Placeholder", "1:1250")
     sh.rect(225, 32, 178, 112, fill="#F8FAFC", stroke="#334155", sw=0.4, dash="3.0,1.5")
@@ -145,7 +147,7 @@ def build_pl_01(out_dir: Path) -> None:
         f"Planning Site & Boundary Notes ({v.label})",
         [
             "1. Proposed Use: Detached Hobby Workshop & Home Gym strictly incidental to main dwelling.",
-            "2. External Footprint: 8000 × 4000 mm (32.00 m² GEA); Internal GIA: 25.93 m² (< 30 m²).",
+            f"2. External Footprint: 8000 × {int(v.ext_d)} mm ({v.gea_m2:.2f} m² GEA); Internal GIA: {v.gia_m2:.2f} m² ({'< 30 m²' if v.gia_m2 < 30 else '> 30 m² Mandatory BC'}).",
             "3. Boundary Setbacks: 1000 mm clear to Left, Right & Rear walls; 890 mm clear from rear gutter.",
             "4. Zero Boundary Encroachment: No eaves, fascia, gutter or foundation crosses site boundaries.",
             f"5. Maximum Height: {int(v.max_h)} mm at front edge, sloping 4.0° down to {int(v.rear_eaves)} mm at rear boundary.",
@@ -163,7 +165,7 @@ def build_pl_01(out_dir: Path) -> None:
         [
             "Red Solid Line: Application Site Boundary (TBC)",
             "Dashed Blue Line: Surface Water Drainage to Soakaway",
-            f"Grey Block: Outbuilding 8000 × 4000 × {int(v.max_h)} mm",
+            f"Grey Block: Outbuilding 8000 × {int(v.ext_d)} × {int(v.max_h)} mm",
             "Dashed Perimeter at Rear: 45 mm Overhang + 110 mm Gutter",
         ],
         size=1.8, leading=2.7, accent="#334155",
@@ -182,19 +184,19 @@ def build_pl_02(out_dir: Path) -> None:
     )
 
     sh.view_title(18, 22, f"Proposed Floor Plan — {v.label} (Unfurnished Incidental Use)", "1:50")
-    tf = PlanTransform(ox=54.0, oy=192.0, denom=50)
+    tf = PlanTransform(ox=54.0, oy=202.0 if v.ext_d > 4000 else 192.0, denom=50)
     draw_unfurnished_shell_plan(sh, tf, show_boundaries=True, show_openings=True, show_wall_layers=False, show_pocket_door=True)
 
-    sh.text(tf.x(5100), tf.y(2050), "HOBBY WORKSHOP & HOME GYM", size=3.1, weight="bold", fill="#0F172A", anchor="middle")
-    sh.text(tf.x(5100), tf.y(1700), "(Incidental to Main Dwelling — Open Unfurnished Floor)", size=2.0, fill="#475569", anchor="middle")
-    sh.text(tf.x(5100), tf.y(1350), "Main Space: 23.16 m²   |   FFL +0.231 m", size=2.1, weight="bold", fill="#1E293B", anchor="middle")
-    sh.text(tf.x(5100), tf.y(1020), f"Ceiling: Exposed Roof Joists (H = {v.clear_front/1000:.2f}m → {v.clear_rear/1000:.2f}m)", size=1.85, fill="#475569", anchor="middle")
+    sh.text(tf.x(5100), tf.y(v.int_y1 * 0.56), "HOBBY WORKSHOP & HOME GYM", size=3.1, weight="bold", fill="#0F172A", anchor="middle")
+    sh.text(tf.x(5100), tf.y(v.int_y1 * 0.46), "(Incidental to Main Dwelling — Open Unfurnished Floor)", size=2.0, fill="#475569", anchor="middle")
+    sh.text(tf.x(5100), tf.y(v.int_y1 * 0.36), f"Main Space: {v.workshop_m2:.2f} m²   |   FFL +0.231 m", size=2.1, weight="bold", fill="#1E293B", anchor="middle")
+    sh.text(tf.x(5100), tf.y(v.int_y1 * 0.27), f"Ceiling: Exposed {int(v.roof_joist_d)} mm Joists (H = {v.clear_front/1000:.2f}m → {v.clear_rear/1000:.2f}m)", size=1.85, fill="#475569", anchor="middle")
 
-    sh.text(tf.x(1320), tf.y(3230), "WASHROOM / WC", size=2.2, weight="bold", fill="#0F172A", anchor="middle")
-    sh.text(tf.x(1320), tf.y(2960), "2100 × 1200 mm", size=1.85, fill="#334155", anchor="middle")
-    sh.text(tf.x(1320), tf.y(2710), "2.52 m² (Full-H Part.)", size=1.8, weight="bold", fill="#334155", anchor="middle")
+    sh.text(tf.x(1320), tf.y(v.bath_y0 + 700), "WASHROOM / WC", size=2.2, weight="bold", fill="#0F172A", anchor="middle")
+    sh.text(tf.x(1320), tf.y(v.bath_y0 + 430), "2100 × 1200 mm", size=1.85, fill="#334155", anchor="middle")
+    sh.text(tf.x(1320), tf.y(v.bath_y0 + 180), "2.52 m² (Full-H Part.)", size=1.8, weight="bold", fill="#334155", anchor="middle")
 
-    sh.callout(tf.x(1950), tf.y(2460), tf.x(2800), tf.y(2780), ["838 × 1981 mm Pocket Sliding Door", "(Part M4(1) Width, 10 mm Undercut)"], anchor="start", size=1.8)
+    sh.callout(tf.x(1950), tf.y(v.bath_part_front_y0 + 70), tf.x(2800), tf.y(v.bath_part_front_y0 + 390), ["838 × 1981 mm Pocket Sliding Door", "(Part M4(1) Width, 10 mm Undercut)"], anchor="start", size=1.8)
 
     sh.dim_h(tf.x(BOUND_L), tf.x(0), tf.y(-1250), tf.y(0), tf.y(0), "1000", text_dy=3.0, color="#DC2626")
     sh.dim_h(tf.x(0), tf.x(EXT_W), tf.y(-1250), tf.y(0), tf.y(0), "8000 OVERALL EXTERNAL", text_dy=3.0, color="#0F172A")
@@ -207,49 +209,50 @@ def build_pl_02(out_dir: Path) -> None:
     sh.dim_h(tf.x(6000), tf.x(7000), tf.y(-600), tf.y(0), tf.y(0), "1000 W2", text_dy=-1.1, font_size=1.75)
     sh.dim_h(tf.x(7000), tf.x(8000), tf.y(-600), tf.y(0), tf.y(0), "1000", text_dy=-1.1, font_size=1.75)
 
-    sh.dim_v(tf.y(EXT_D), tf.y(0), tf.x(-600), tf.x(0), tf.x(0), "4000 OVERALL", text_dx=-1.4, color="#0F172A")
-    sh.dim_v(tf.y(BOUND_REAR), tf.y(Y_GUTTER_OUT), tf.x(-600), tf.x(0), tf.x(0), "890 GUTTER", text_dx=-1.4, color="#DC2626", font_size=1.7)
-    sh.dim_v(tf.y(BOUND_REAR), tf.y(EXT_D), tf.x(8550), tf.x(8000), tf.x(8000), "1000 WALL", text_dx=2.5, color="#DC2626", font_size=1.7)
-    sh.dim_v(tf.y(INT_Y1), tf.y(INT_Y0), tf.x(7350), tf.x(INT_X1), tf.x(INT_X1), "3475 INT.", text_dx=-1.3, color="#334155", font_size=1.8)
-    sh.dim_h(tf.x(INT_X0), tf.x(INT_X1), tf.y(580), tf.y(INT_Y0), tf.y(INT_Y0), "7462 INTERNAL CLEAR (GIA = 25.93 m²)", text_dy=-1.1, color="#334155", font_size=1.8)
+    sh.dim_v(tf.y(v.ext_d), tf.y(0), tf.x(-600), tf.x(0), tf.x(0), f"{int(v.ext_d)} OVERALL", text_dx=-1.4, color="#0F172A")
+    sh.dim_v(tf.y(v.bound_rear), tf.y(v.y_gutter_out), tf.x(-600), tf.x(0), tf.x(0), "890 GUTTER", text_dx=-1.4, color="#DC2626", font_size=1.7)
+    sh.dim_v(tf.y(v.bound_rear), tf.y(v.ext_d), tf.x(8550), tf.x(8000), tf.x(8000), "1000 WALL", text_dx=2.5, color="#DC2626", font_size=1.7)
+    sh.dim_v(tf.y(v.int_y1), tf.y(INT_Y0), tf.x(7350), tf.x(INT_X1), tf.x(INT_X1), f"{int(v.int_d)} INT.", text_dx=-1.3, color="#334155", font_size=1.8)
+    sh.dim_h(tf.x(INT_X0), tf.x(INT_X1), tf.y(580), tf.y(INT_Y0), tf.y(INT_Y0), f"7462 INTERNAL CLEAR (GIA = {v.gia_m2:.2f} m²)", text_dy=-1.1, color="#334155", font_size=1.8)
 
-    sh.text(tf.x(4000), tf.y(BOUND_REAR) - 2.2, "REAR SITE BOUNDARY (Y = +5000)", size=1.85, weight="bold", fill="#DC2626", anchor="middle")
-    sh.text(tf.x(BOUND_L) - 2.0, tf.y(2000), "LEFT BOUNDARY", size=1.75, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
-    sh.text(tf.x(BOUND_R) + 3.0, tf.y(2000), "RIGHT BOUNDARY", size=1.75, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
+    sh.text(tf.x(4000), tf.y(v.bound_rear) - 2.2, f"REAR SITE BOUNDARY (Y = +{int(v.bound_rear)})", size=1.85, weight="bold", fill="#DC2626", anchor="middle")
+    sh.text(tf.x(BOUND_L) - 2.0, tf.y(v.ext_d / 2), "LEFT BOUNDARY", size=1.75, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
+    sh.text(tf.x(BOUND_R) + 3.0, tf.y(v.ext_d / 2), "RIGHT BOUNDARY", size=1.75, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
 
     sh.view_title(272, 22, "Proposed Roof Plan", "1:100")
-    rt = PlanTransform(ox=292.0, oy=106.0, denom=100)
-    sh.poly([(rt.x(-1000), rt.y(0)), (rt.x(-1000), rt.y(5000)), (rt.x(9000), rt.y(5000)), (rt.x(9000), rt.y(0))], fill="none", stroke="#DC2626", sw=0.3, dash="3.5,1.5,0.7,1.5", close=False)
-    rx, ry, rw, rh = rt.rect_mm(0, 0, EXT_W, Y_ROOF_OVERHANG)
+    rt = PlanTransform(ox=292.0, oy=108.0, denom=100)
+    sh.poly([(rt.x(-1000), rt.y(0)), (rt.x(-1000), rt.y(v.bound_rear)), (rt.x(9000), rt.y(v.bound_rear)), (rt.x(9000), rt.y(0))], fill="none", stroke="#DC2626", sw=0.3, dash="3.5,1.5,0.7,1.5", close=False)
+    rx, ry, rw, rh = rt.rect_mm(0, 0, EXT_W, v.y_roof_overhang)
     sh.rect(rx, ry, rw, rh, fill="url(#hatch-roof-rib)", stroke="#0F172A", sw=0.4)
     for i in range(1, 8):
-        sh.line(rt.x(i * 1000), rt.y(0), rt.x(i * 1000), rt.y(Y_ROOF_OVERHANG), stroke="#94A3B8", sw=0.16)
-    gx, gy, gw, gh = rt.rect_mm(0, EXT_D, EXT_W, Y_GUTTER_OUT)
+        sh.line(rt.x(i * 1000), rt.y(0), rt.x(i * 1000), rt.y(v.y_roof_overhang), stroke="#94A3B8", sw=0.16)
+    gx, gy, gw, gh = rt.rect_mm(0, v.ext_d, EXT_W, v.y_gutter_out)
     sh.rect(gx, gy, gw, gh, fill="#1E293B", stroke="#0F172A", sw=0.25)
-    sh.circle(rt.x(154), rt.y(4054), 0.75, fill="#FFFFFF", stroke="#0F172A", sw=0.25)
-    sh.line(rt.x(4000), rt.y(650), rt.x(4000), rt.y(3350), stroke="#FFFFFF", sw=0.55, marker_end="arrow-end")
-    sh.text(rt.x(4000), rt.y(2000), "FALL 4.0° (-280 mm)", size=2.0, weight="bold", fill="#0F172A", anchor="middle", halo=True)
-    sh.text(rt.x(4000), rt.y(4600), "110 mm BLACK GUTTER (890 mm TO REAR BOUNDARY)", size=1.65, weight="bold", fill="#DC2626", anchor="middle", halo=True)
+    sh.circle(rt.x(154), rt.y(v.ext_d + 54), 0.75, fill="#FFFFFF", stroke="#0F172A", sw=0.25)
+    sh.line(rt.x(4000), rt.y(650), rt.x(4000), rt.y(v.ext_d - 650), stroke="#FFFFFF", sw=0.55, marker_end="arrow-end")
+    drop_mm = int(round(v.max_h - v.rear_eaves))
+    sh.text(rt.x(4000), rt.y(v.ext_d / 2), f"FALL 4.0° (-{drop_mm} mm)", size=2.0, weight="bold", fill="#0F172A", anchor="middle", halo=True)
+    sh.text(rt.x(4000), rt.y(v.ext_d + 600), "110 mm BLACK GUTTER (890 mm TO REAR BOUNDARY)", size=1.65, weight="bold", fill="#DC2626", anchor="middle", halo=True)
     sh.dim_h(rt.x(0), rt.x(EXT_W), rt.y(-650), rt.y(0), rt.y(0), "8000", text_dy=2.8, font_size=1.8)
-    sh.dim_v(rt.y(Y_ROOF_OVERHANG), rt.y(0), rt.x(8600), rt.x(8000), rt.x(8000), "4045", text_dx=2.5, font_size=1.8)
+    sh.dim_v(rt.y(v.y_roof_overhang), rt.y(0), rt.x(8600), rt.x(8000), rt.x(8000), f"{int(v.y_roof_overhang)}", text_dx=2.5, font_size=1.8)
     sh.text(292, 121, "Kingspan QuadCore KS1000RW (Anthracite Black, 8 × 1000 mm panels)", size=1.8, fill="#334155")
-    sh.text(292, 124.2, "Drained Roof Plan Area: 32.36 m²  |  RWP Ø68 mm at Rear-Left Corner", size=1.8, weight="bold", fill="#0F172A")
+    sh.text(292, 124.2, f"Drained Roof Plan Area: {v.roof_plan_m2:.2f} m²  |  RWP Ø68 mm at Rear-Left Corner", size=1.8, weight="bold", fill="#0F172A")
 
     sh.table(
         272, 134, [56, 36, 40],
         ["Metric", "Value", "Regulatory Note"],
         [
-            ["External Footprint (GEA)", "32.00 m²", "8000 × 4000 mm"],
-            ["Gross Internal Area (GIA)", "25.93 m²", "< 30 m² (7462 × 3475)"],
-            ["Main Workshop & Gym", "23.16 m²", "Open Unfurnished"],
+            ["External Footprint (GEA)", f"{v.gea_m2:.2f} m²", f"8000 × {int(v.ext_d)} mm"],
+            ["Gross Internal Area (GIA)", f"{v.gia_m2:.2f} m²", f"{'< 30 m²' if v.gia_m2 < 30 else '> 30 m² BC'} (7462×{int(v.int_d)})"],
+            ["Main Workshop & Gym", f"{v.workshop_m2:.2f} m²", "Open Unfurnished"],
             ["Washroom / WC", "2.52 m²", "2100 × 1200 mm"],
-            ["Drained Roof Plan Area", "32.36 m²", "8000 × 4045 mm (H3)"],
+            ["Drained Roof Plan Area", f"{v.roof_plan_m2:.2f} m²", f"8000 × {int(v.y_roof_overhang)} (H3)"],
             ["Max Roof Height (Front)", f"{int(v.max_h)} mm", f"+{v.max_h/1000:.3f} m above GL"],
             ["Rear Eaves Height", f"{int(v.rear_eaves)} mm", "4.0° Single Pitch"],
             ["Clerestory Windows (3×)", f"2000 × {int(v.cler_h)}", f"{int(v.transom_h)} mm Transom"],
             ["Boundary Setbacks", "1000 / 890", "Walls / Rear Gutter"],
         ],
-        row_h=5.0, header_h=5.4, font_size=1.78, title=f"Schedule of Areas & Heights ({v.tag})", aligns=["start", "end", "start"],
+        row_h=5.0, header_h=5.4, font_size=1.78, title=f"Schedule of Areas & Heights ({v.short_dims})", aligns=["start", "end", "start"],
     )
 
     sh.scale_bar(20, 258, 50)
@@ -320,7 +323,7 @@ def _draw_rear_elevation_100(sh: A3Sheet, ox: float, oy: float, denom: int = 100
         x, y, w, h = et.rect_mm(sx - 50, 0, sx + 50, Z_SCREW_T)
         sh.rect(x, y, w, h, fill="#64748B", stroke="#1E293B", sw=0.16)
 
-    z_rclad = v.z_joist_top(EXT_D)
+    z_rclad = v.z_joist_top(v.ext_d)
     x, y, w, h = et.rect_mm(0, Z_PEST_T, EXT_W, z_rclad)
     sh.rect(x, y, w, h, fill="url(#hatch-anth-rib)", stroke="#0F172A", sw=0.35)
     x, y, w, h = et.rect_mm(0, z_rclad, EXT_W, v.rear_eaves)
@@ -342,41 +345,42 @@ def _draw_rear_elevation_100(sh: A3Sheet, ox: float, oy: float, denom: int = 100
 def _draw_side_elevation_100(sh: A3Sheet, ox: float, oy: float, side: str = "left", denom: int = 100) -> None:
     v = get_variant()
     flip = side == "left"
-    et = ElevTransform(ox, oy, denom, flip_h=flip, span_h=EXT_D)
-    y_min_view, y_max_view = -600.0, 5300.0
+    et = ElevTransform(ox, oy, denom, flip_h=flip, span_h=v.ext_d)
+    y_min_view, y_max_view = -600.0, v.bound_rear + 300.0
     xa, xb = min(et.x(y_min_view), et.x(y_max_view)), max(et.x(y_min_view), et.x(y_max_view))
     sh.rect(xa, et.y(0), xb - xa, 4.0, fill="url(#hatch-earth)", stroke="none", sw=0)
     sh.line(xa, et.y(0), xb, et.y(0), stroke="#0F172A", sw=0.45)
 
-    sh.line(et.x(BOUND_REAR), et.y(0), et.x(BOUND_REAR), et.y(v.max_h + 250), stroke="#DC2626", sw=0.3, dash="3.5,1.4,0.7,1.4")
+    sh.line(et.x(v.bound_rear), et.y(0), et.x(v.bound_rear), et.y(v.max_h + 250), stroke="#DC2626", sw=0.3, dash="3.5,1.4,0.7,1.4")
     dx_lbl = -1.6 if flip else 2.5
-    sh.text(et.x(BOUND_REAR) + dx_lbl, et.y(1450), "REAR BOUNDARY", size=1.5, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
+    sh.text(et.x(v.bound_rear) + dx_lbl, et.y(1450), "REAR BOUNDARY", size=1.5, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
 
-    for sy in SCREW_YS:
+    for sy in v.screw_ys:
         x, y, w, h = et.rect_mm(sy - 50, 0, sy + 50, Z_SCREW_T)
         sh.rect(x, y, w, h, fill="#64748B", stroke="#1E293B", sw=0.16)
 
-    wall_pts = [(et.x(0), et.y(Z_PEST_T)), (et.x(EXT_D), et.y(Z_PEST_T)), (et.x(EXT_D), et.y(v.z_roof_top(EXT_D) - 220)), (et.x(0), et.y(v.z_roof_top(0) - 220))]
+    wall_pts = [(et.x(0), et.y(Z_PEST_T)), (et.x(v.ext_d), et.y(Z_PEST_T)), (et.x(v.ext_d), et.y(v.z_roof_top(v.ext_d) - 220)), (et.x(0), et.y(v.z_roof_top(0) - 220))]
     sh.poly(wall_pts, fill="url(#hatch-anth-rib)", stroke="#0F172A", sw=0.35)
 
-    verge_pts = [(et.x(0), et.y(v.z_roof_top(0) - 220)), (et.x(Y_ROOF_OVERHANG), et.y(v.z_roof_top(Y_ROOF_OVERHANG) - 220)), (et.x(Y_ROOF_OVERHANG), et.y(v.z_roof_top(Y_ROOF_OVERHANG))), (et.x(0), et.y(v.z_roof_top(0)))]
+    verge_pts = [(et.x(0), et.y(v.z_roof_top(0) - 220)), (et.x(v.y_roof_overhang), et.y(v.z_roof_top(v.y_roof_overhang) - 220)), (et.x(v.y_roof_overhang), et.y(v.z_roof_top(v.y_roof_overhang))), (et.x(0), et.y(v.z_roof_top(0)))]
     sh.poly(verge_pts, fill="#1F242B", stroke="#0F172A", sw=0.35)
 
-    gx, gy, gw, gh = et.rect_mm(EXT_D, v.gutter_z0, Y_GUTTER_OUT, v.gutter_z1)
+    gx, gy, gw, gh = et.rect_mm(v.ext_d, v.gutter_z0, v.y_gutter_out, v.gutter_z1)
     sh.rect(gx, gy, gw, gh, fill="#111827", stroke="#0F172A", sw=0.25)
 
-    sh.text(et.x(2000), et.y(v.max_h + 140), "4.0° PITCH (-280 mm)", size=1.7, weight="bold", fill="#1E293B", anchor="middle")
+    drop_mm = int(round(v.max_h - v.rear_eaves))
+    sh.text(et.x(v.ext_d / 2), et.y(v.max_h + 140), f"4.0° PITCH (-{drop_mm} mm)", size=1.7, weight="bold", fill="#1E293B", anchor="middle")
 
     if flip:
-        sh.dim_h(et.x(BOUND_REAR), et.x(Y_GUTTER_OUT), et.y(-650), et.y(0), et.y(0), "890", text_dy=2.8, color="#DC2626", font_size=1.7)
-        sh.dim_h(et.x(EXT_D), et.x(0), et.y(-650), et.y(0), et.y(0), "4000", text_dy=2.8, font_size=1.8)
+        sh.dim_h(et.x(v.bound_rear), et.x(v.y_gutter_out), et.y(-650), et.y(0), et.y(0), "890", text_dy=2.8, color="#DC2626", font_size=1.7)
+        sh.dim_h(et.x(v.ext_d), et.x(0), et.y(-650), et.y(0), et.y(0), f"{int(v.ext_d)}", text_dy=2.8, font_size=1.8)
         sh.level_marker(et.x(0) + 1.5, et.y(v.max_h), f"+{v.max_h/1000:.3f}", side="right")
-        sh.level_marker(et.x(BOUND_REAR) - 1.5, et.y(v.rear_eaves), f"+{v.rear_eaves/1000:.3f}", side="left")
+        sh.level_marker(et.x(v.bound_rear) - 1.5, et.y(v.rear_eaves), f"+{v.rear_eaves/1000:.3f}", side="left")
     else:
-        sh.dim_h(et.x(0), et.x(EXT_D), et.y(-650), et.y(0), et.y(0), "4000", text_dy=2.8, font_size=1.8)
-        sh.dim_h(et.x(Y_GUTTER_OUT), et.x(BOUND_REAR), et.y(-650), et.y(0), et.y(0), "890", text_dy=2.8, color="#DC2626", font_size=1.7)
+        sh.dim_h(et.x(0), et.x(v.ext_d), et.y(-650), et.y(0), et.y(0), f"{int(v.ext_d)}", text_dy=2.8, font_size=1.8)
+        sh.dim_h(et.x(v.y_gutter_out), et.x(v.bound_rear), et.y(-650), et.y(0), et.y(0), "890", text_dy=2.8, color="#DC2626", font_size=1.7)
         sh.level_marker(et.x(0) - 1.5, et.y(v.max_h), f"+{v.max_h/1000:.3f}", side="left")
-        sh.level_marker(et.x(BOUND_REAR) + 1.5, et.y(v.rear_eaves), f"+{v.rear_eaves/1000:.3f}", side="right")
+        sh.level_marker(et.x(v.bound_rear) + 1.5, et.y(v.rear_eaves), f"+{v.rear_eaves/1000:.3f}", side="right")
 
 
 def build_pl_03(out_dir: Path) -> None:
@@ -457,14 +461,14 @@ def build_pl_04(out_dir: Path) -> None:
         18, 32, [52, 34, 40, 128],
         ["Parameter", "Proposed", "Benchmark / Limit", "Planning Assessment Note"],
         [
-            ["External Footprint (GEA)", "32.00 m²", "8000 × 4000 mm", "Modest single-storey footprint proportioned to rear garden"],
-            ["Gross Internal Area (GIA)", "25.93 m²", "< 30.0 m²", "7462 × 3475 mm clear internal; Workshop/Gym (23.16 m²) + WC (2.52 m²)"],
-            ["Drained Roof Plan Area", "32.36 m²", "8000 × 4045 mm", "Includes 45 mm rear drip overhang; drains to BRE 365 soakaway"],
+            ["External Footprint (GEA)", f"{v.gea_m2:.2f} m²", f"8000 × {int(v.ext_d)} mm", "Single-storey footprint proportioned to rear garden"],
+            ["Gross Internal Area (GIA)", f"{v.gia_m2:.2f} m²", "< 30.0 m²" if v.gia_m2 < 30 else "> 30.0 m² (Mandatory BC)", f"7462 × {int(v.int_d)} mm clear; Workshop ({v.workshop_m2:.2f} m²) + WC (2.52 m²)"],
+            ["Drained Roof Plan Area", f"{v.roof_plan_m2:.2f} m²", f"8000 × {int(v.y_roof_overhang)} mm", "Includes 45 mm rear drip overhang; drains to BRE 365 soakaway"],
             ["Maximum Height (Front)", f"{int(v.max_h)} mm", f"+{v.max_h/1000:.3f} m above GL", "Highest point faces applicant's own garden; monopitch falls away to rear"],
-            ["Rear Eaves Height", f"{int(v.rear_eaves)} mm", f"+{v.rear_eaves/1000:.3f} m above GL", "4.0° single-pitch drop (-280 mm) towards rear boundary"],
+            ["Rear Eaves Height", f"{int(v.rear_eaves)} mm", f"+{v.rear_eaves/1000:.3f} m above GL", f"4.0° single-pitch drop (-{int(v.max_h - v.rear_eaves)} mm) towards rear boundary"],
             ["Clerestory Glazing (3×)", f"2000 × {int(v.cler_h)} mm", f"Total {v.total_so_glazing_m2:.2f} m² SO", f"Proportioned {int(v.transom_h)} mm transom & {int(v.upper_cedar_frieze)} mm upper cedar frieze"],
             ["Boundary Setbacks", "1000 mm", "890 mm at gutter", "Clear 1000 mm on Left, Right & Rear walls; zero overhang over boundaries"],
-            ["Foundation System", "15 Ground Screws", "50 mm air gap", "Zero deep concrete trenching; low carbon & root-friendly installation"],
+            ["Foundation System", f"{v.screw_count} Ground Screws", "50 mm air gap", "Zero deep concrete trenching; low carbon & root-friendly installation"],
         ],
         row_h=6.2, header_h=6.2, font_size=1.85, title="1. Dimensional, Height & Setback Summary", aligns=["start", "end", "start", "start"],
     )
@@ -500,11 +504,11 @@ def build_pl_04(out_dir: Path) -> None:
     sh.note_box(
         18, 186, 254, "4. Surface Water Drainage, Ecology & Neighbour Amenity",
         [
-            "• Surface Water (Part H3 / SuDS): Roof area (32.36 m²) drains via the rear box gutter and Ø68 mm rear-left downpipe to a new on-site BRE Digest 365",
+            f"• Surface Water (Part H3 / SuDS): Roof area ({v.roof_plan_m2:.2f} m²) drains via the rear box gutter and Ø68 mm rear-left downpipe to a new on-site BRE Digest 365",
             "  infiltration soakaway located ≥ 5.0 m from the outbuilding, main house, and site boundaries (percolation test TBC on site). Zero run-off onto neighbour land.",
             "• Foul Drainage: Washroom/WC connects to the existing domestic foul sewer serving the main dwelling (route TBC on site drainage survey).",
             "• Neighbour Privacy & Daylight: No windows face Left, Right, or Rear boundaries; confirm 45° daylight/overshadowing check against adjoining gardens.",
-            "• Low-Impact Foundations: 15 galvanised ground screws eliminate concrete strip foundations, minimising spoil removal and protecting adjacent tree root zones.",
+            f"• Low-Impact Foundations: {v.screw_count} galvanised ground screws eliminate concrete strip foundations, minimising spoil removal and protecting adjacent tree root zones.",
         ],
         size=1.9, leading=3.15, accent="#334155",
     )
@@ -559,15 +563,15 @@ def build_bc_01(out_dir: Path) -> None:
     )
 
     sh.view_title(18, 22, f"Detailed GA Floor Plan — {v.label} (Unfurnished Habitable-Grade)", "1:50")
-    tf = PlanTransform(ox=52.0, oy=194.0, denom=50)
+    tf = PlanTransform(ox=52.0, oy=202.0 if v.ext_d > 4000 else 194.0, denom=50)
     draw_unfurnished_shell_plan(sh, tf, show_boundaries=True, show_openings=True, show_wall_layers=True, show_pocket_door=True)
 
     sx = tf.x(4300)
-    sh.line(sx, tf.y(-850), sx, tf.y(4650), stroke="#0284C7", sw=0.32, dash="4.0,1.2,0.8,1.2")
+    sh.line(sx, tf.y(-850), sx, tf.y(v.ext_d + 650), stroke="#0284C7", sw=0.32, dash="4.0,1.2,0.8,1.2")
     sh.circle(sx, tf.y(-850), 2.4, fill="#0284C7", stroke="#0F172A", sw=0.2)
     sh.text(sx, tf.y(-850) + 0.8, "A", size=2.1, weight="bold", fill="#FFFFFF", anchor="middle")
-    sh.circle(sx, tf.y(4650), 2.4, fill="#0284C7", stroke="#0F172A", sw=0.2)
-    sh.text(sx, tf.y(4650) + 0.8, "A", size=2.1, weight="bold", fill="#FFFFFF", anchor="middle")
+    sh.circle(sx, tf.y(v.ext_d + 650), 2.4, fill="#0284C7", stroke="#0F172A", sw=0.2)
+    sh.text(sx, tf.y(v.ext_d + 650) + 0.8, "A", size=2.1, weight="bold", fill="#FFFFFF", anchor="middle")
 
     sy = tf.y(1900)
     sh.line(tf.x(-750), sy, tf.x(8750), sy, stroke="#0284C7", sw=0.32, dash="4.0,1.2,0.8,1.2")
@@ -576,46 +580,46 @@ def build_bc_01(out_dir: Path) -> None:
     sh.circle(tf.x(8750), sy, 2.4, fill="#0284C7", stroke="#0F172A", sw=0.2)
     sh.text(tf.x(8750), sy + 0.8, "B", size=2.1, weight="bold", fill="#FFFFFF", anchor="middle")
 
-    mx, my, mw, mh = tf.rect_mm(BATH_X0 + 40, BATH_Y0 + 40, BATH_X1 - 40, BATH_Y1 - 40)
+    mx, my, mw, mh = tf.rect_mm(BATH_X0 + 40, v.bath_y0 + 40, BATH_X1 - 40, v.bath_y1 - 40)
     sh.rect(mx, my, mw, mh, fill="#EFF6FF", stroke="#2563EB", sw=0.22, dash="1.5,0.9", opacity=0.65)
-    sh.text(tf.x(1320), tf.y(3320), "WASHROOM / WC (2.52 m²)", size=2.0, weight="bold", fill="#0F172A", anchor="middle")
-    sh.text(tf.x(1320), tf.y(3040), "2100 × 1200 mm CLEAR", size=1.75, fill="#1E40AF", anchor="middle")
-    sh.text(tf.x(1320), tf.y(2780), "M4(1) Activity Zone Verified", size=1.65, fill="#1E40AF", anchor="middle")
+    sh.text(tf.x(1320), tf.y(v.bath_y0 + 790), "WASHROOM / WC (2.52 m²)", size=2.0, weight="bold", fill="#0F172A", anchor="middle")
+    sh.text(tf.x(1320), tf.y(v.bath_y0 + 510), "2100 × 1200 mm CLEAR", size=1.75, fill="#1E40AF", anchor="middle")
+    sh.text(tf.x(1320), tf.y(v.bath_y0 + 250), "M4(1) Activity Zone Verified", size=1.65, fill="#1E40AF", anchor="middle")
 
-    for ax, ay, lbl in [(2800, 1450, "LD2-S1"), (3400, 3050, "LD2-H1"), (6400, 1450, "LD2-S2")]:
+    for ax, ay, lbl in [(2800, 1450, "LD2-S1"), (3400, v.int_y1 - 680, "LD2-H1"), (6400, 1450, "LD2-S2")]:
         sh.circle(tf.x(ax), tf.y(ay), 1.8, fill="#FEE2E2", stroke="#DC2626", sw=0.28)
         sh.text(tf.x(ax), tf.y(ay) + 0.65, "F", size=1.8, weight="bold", fill="#DC2626", anchor="middle")
         sh.text(tf.x(ax), tf.y(ay) + 3.5, lbl, size=1.55, weight="bold", fill="#DC2626", anchor="middle", halo=True)
 
-    sh.rect(tf.x(1625), tf.y(3960), 150 * tf.s, 230 * tf.s, fill="#DBEAFE", stroke="#1D4ED8", sw=0.24)
-    sh.callout(tf.x(1700), tf.y(3850), tf.x(1850), tf.y(4550), ["Part F 15 L/s Extract Fan", "X=1700, Z=2331 (BS 7671 Outside Zone)"], anchor="start", color="#1D4ED8", size=1.7)
+    sh.rect(tf.x(1625), tf.y(v.ext_d - 40), 150 * tf.s, 230 * tf.s, fill="#DBEAFE", stroke="#1D4ED8", sw=0.24)
+    sh.callout(tf.x(1700), tf.y(v.ext_d - 150), tf.x(1850), tf.y(v.ext_d + 550), ["Part F 15 L/s Extract Fan", "X=1700, Z=2331 (BS 7671 Outside Zone)"], anchor="start", color="#1D4ED8", size=1.7)
 
-    sh.rect(tf.x(3837), tf.y(3960), 126 * tf.s, 230 * tf.s, fill="#E0F2FE", stroke="#0284C7", sw=0.24, dash="0.8,0.6")
-    sh.callout(tf.x(3900), tf.y(3850), tf.x(4950), tf.y(4550), ["Capped Ø125 mm Insulated Duct Sleeve", "(Workshop Extract / Future-Proofed)"], anchor="start", color="#0284C7", size=1.7)
+    sh.rect(tf.x(3837), tf.y(v.ext_d - 40), 126 * tf.s, 230 * tf.s, fill="#E0F2FE", stroke="#0284C7", sw=0.24, dash="0.8,0.6")
+    sh.callout(tf.x(3900), tf.y(v.ext_d - 150), tf.x(4950), tf.y(v.ext_d + 550), ["Capped Ø125 mm Insulated Duct Sleeve", "(Workshop Extract / Future-Proofed)"], anchor="start", color="#0284C7", size=1.7)
 
     px, py, pw, ph = tf.rect_mm(5000, 132, 5350, 256)
     sh.rect(px, py, pw, ph, fill="#FEF3C7", stroke="#B45309", sw=0.26)
     sh.callout(tf.x(5175), tf.y(245), tf.x(5450), tf.y(950), ["Solid Front Stud Pier (X=5000..5350)", "Zero-Rework Partition Landing Zone"], anchor="start", color="#92400E", size=1.7)
 
-    for wx, wy, tag in [(2600, 130, "W1"), (6200, 3860, "W2"), (135, 1350, "W2"), (7865, 2800, "W2"), (2440, 3100, "P1")]:
+    for wx, wy, tag in [(2600, 130, "W1"), (6200, v.ext_d - 140, "W2"), (135, 1350, "W2"), (7865, v.ext_d - 1200, "W2"), (2440, v.bath_y0 + 570, "P1")]:
         sh.circle(tf.x(wx), tf.y(wy), 2.3, fill="#0F172A", stroke="#FFFFFF", sw=0.2)
         sh.text(tf.x(wx), tf.y(wy) + 0.75, tag, size=1.75, weight="bold", fill="#FFFFFF", anchor="middle")
 
     for wx, lbl in [(1500, "W1: Egress + Part K + Trickle"), (6500, "W2: Egress + Part K + Trickle"), (4000, "D1: PAS 24 + Part K + 2× Trickle")]:
         sh.text(tf.x(wx), tf.y(-340), lbl, size=1.55, weight="bold", fill="#1E40AF", anchor="middle", halo=True)
 
-    sh.callout(tf.x(1950), tf.y(2460), tf.x(2580), tf.y(2260), ["838 × 1981 mm Pocket Door (Part M4(1))", "10 mm Part F Undercut (8380 mm² ≥ 7600 mm²)"], anchor="start", size=1.65)
+    sh.callout(tf.x(1950), tf.y(v.bath_part_front_y0 + 70), tf.x(2580), tf.y(v.bath_part_front_y0 - 130), ["838 × 1981 mm Pocket Door (Part M4(1))", "10 mm Part F Undercut (8380 mm² ≥ 7600 mm²)"], anchor="start", size=1.65)
 
-    sh.text(tf.x(5750), tf.y(2400), "HOBBY WORKSHOP & HOME GYM", size=2.7, weight="bold", fill="#0F172A", anchor="middle", halo=True)
-    sh.text(tf.x(5750), tf.y(2080), f"GIA = 25.93 m²  |  FFL +0.231 m  |  H={v.tag}", size=1.85, weight="bold", fill="#334155", anchor="middle", halo=True)
+    sh.text(tf.x(5750), tf.y(v.int_y1 * 0.64), "HOBBY WORKSHOP & HOME GYM", size=2.7, weight="bold", fill="#0F172A", anchor="middle", halo=True)
+    sh.text(tf.x(5750), tf.y(v.int_y1 * 0.55), f"GIA = {v.gia_m2:.2f} m²  |  FFL +0.231 m  |  {v.short_dims}", size=1.85, weight="bold", fill="#334155", anchor="middle", halo=True)
 
     sh.dim_h(tf.x(0), tf.x(EXT_W), tf.y(-1300), tf.y(0), tf.y(0), "8000 EXTERNAL FOOTPRINT", text_dy=3.0)
     sh.dim_h(tf.x(INT_X0), tf.x(INT_X1), tf.y(520), tf.y(INT_Y0), tf.y(INT_Y0), "7462 CLEAR INTERNAL", text_dy=-1.1, font_size=1.8)
-    sh.dim_h(tf.x(BATH_X0), tf.x(BATH_X1), tf.y(3520), tf.y(BATH_Y1), tf.y(BATH_Y1), "2100", text_dy=2.4, font_size=1.7)
-    sh.dim_h(tf.x(BATH_PART_RIGHT_X1), tf.x(INT_X1), tf.y(3520), tf.y(BATH_Y1), tf.y(BATH_Y1), "5220", text_dy=2.4, font_size=1.7)
-    sh.dim_v(tf.y(EXT_D), tf.y(0), tf.x(-450), tf.x(0), tf.x(0), "4000", text_dx=-1.3)
-    sh.dim_v(tf.y(BOUND_REAR), tf.y(Y_GUTTER_OUT), tf.x(-450), tf.x(0), tf.x(0), "890 GUTTER", text_dx=-1.3, color="#DC2626", font_size=1.65)
-    sh.dim_v(tf.y(INT_Y1), tf.y(INT_Y0), tf.x(7420), tf.x(INT_X1), tf.x(INT_X1), "3475 CLEAR", text_dx=-1.3, font_size=1.75)
+    sh.dim_h(tf.x(BATH_X0), tf.x(BATH_X1), tf.y(v.bath_y1 - 210), tf.y(v.bath_y1), tf.y(v.bath_y1), "2100", text_dy=2.4, font_size=1.7)
+    sh.dim_h(tf.x(BATH_PART_RIGHT_X1), tf.x(INT_X1), tf.y(v.bath_y1 - 210), tf.y(v.bath_y1), tf.y(v.bath_y1), "5220", text_dy=2.4, font_size=1.7)
+    sh.dim_v(tf.y(v.ext_d), tf.y(0), tf.x(-450), tf.x(0), tf.x(0), f"{int(v.ext_d)}", text_dx=-1.3)
+    sh.dim_v(tf.y(v.bound_rear), tf.y(v.y_gutter_out), tf.x(-450), tf.x(0), tf.x(0), "890 GUTTER", text_dx=-1.3, color="#DC2626", font_size=1.65)
+    sh.dim_v(tf.y(v.int_y1), tf.y(INT_Y0), tf.x(7420), tf.x(INT_X1), tf.x(INT_X1), f"{int(v.int_d)} CLEAR", text_dx=-1.3, font_size=1.75)
 
     sh.note_box(
         276, 20, 128, "Wall & Partition Type Schedule",
@@ -641,7 +645,7 @@ def build_bc_01(out_dir: Path) -> None:
     sh.note_box(
         276, 122, 128, f"Building Control Key Provisions ({v.tag})",
         [
-            f"• Part A: 15 Ground Screws + 106 mm LGSF ({'SE check slenderness' if v.max_h > 3000 else 'inline 600 c/c'})",
+            f"• Part A: {v.screw_count} Ground Screws + {int(v.roof_joist_d)} mm roof @ {int(v.roof_joist_cc)} c/c",
             "  engineered for habitable floor & roof loads.",
             "• Part B: Euroclass A1 steel on all 3 walls @ 1.0 m",
             "  from boundaries; W1/W2 egress hinges; LD2 alarms.",
@@ -676,28 +680,29 @@ def build_bc_02(out_dir: Path) -> None:
     y_title_b = 126.0 if v.max_h <= 3000 else (132.0 if v.max_h <= 3500 else 136.0)
 
     sh.view_title(18, 19, f"Cross Section A-A — {v.label} (Front-to-Rear @ X = 4300 mm)", "1:50")
-    ea = ElevTransform(ox=48.0, oy=oy_a, denom=50, span_h=EXT_D)
+    ea = ElevTransform(ox=48.0, oy=oy_a, denom=50, span_h=v.ext_d)
 
-    sh.rect(ea.x(-600), ea.y(0), 6000 * ea.s, 4.0, fill="url(#hatch-earth)", stroke="none", sw=0)
-    sh.line(ea.x(-600), ea.y(0), ea.x(5400), ea.y(0), stroke="#0F172A", sw=0.45)
+    sh.rect(ea.x(-600), ea.y(0), (v.bound_rear + 1000) * ea.s, 4.0, fill="url(#hatch-earth)", stroke="none", sw=0)
+    sh.line(ea.x(-600), ea.y(0), ea.x(v.bound_rear + 400), ea.y(0), stroke="#0F172A", sw=0.45)
 
-    sh.line(ea.x(BOUND_REAR), ea.y(0), ea.x(BOUND_REAR), ea.y(v.max_h + 180), stroke="#DC2626", sw=0.35, dash="3.5,1.4,0.7,1.4")
-    sh.text(ea.x(BOUND_REAR) + 2.5, ea.y(v.rear_eaves / 2), "REAR BOUNDARY (Y=5000)", size=1.65, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
+    sh.line(ea.x(v.bound_rear), ea.y(0), ea.x(v.bound_rear), ea.y(v.max_h + 180), stroke="#DC2626", sw=0.35, dash="3.5,1.4,0.7,1.4")
+    sh.text(ea.x(v.bound_rear) + 2.5, ea.y(v.rear_eaves / 2), f"REAR BOUNDARY (Y={int(v.bound_rear)})", size=1.65, weight="bold", fill="#DC2626", anchor="middle", rotate=-90)
 
-    for sy in SCREW_YS:
+    for sy in v.screw_ys:
         x, y, w, h = ea.rect_mm(sy - 70, 0, sy + 70, Z_SCREW_T)
         sh.rect(x, y, w, h, fill="#64748B", stroke="#0F172A", sw=0.2)
         sh.line(ea.x(sy), ea.y(0), ea.x(sy), ea.y(-200), stroke="#64748B", sw=0.32, dash="1.0,0.6")
 
     for z0, z1, x0, x1, fl in [
-        (Z_SCREW_T, Z_PEST_T, 0, EXT_D, "#111827"),
-        (Z_PEST_T, Z_JOIST_T, STR_Y0, STR_Y1, "url(#hatch-rockwool)"),
-        (Z_JOIST_T, Z_PIR_T, STR_Y0, STR_Y1, "url(#hatch-pir)"),
-        (Z_PIR_T, Z_FFL, STR_Y0, STR_Y1, "url(#hatch-osb)"),
+        (Z_SCREW_T, Z_PEST_T, 0, v.ext_d, "#111827"),
+        (Z_PEST_T, Z_JOIST_T, STR_Y0, v.str_y1, "url(#hatch-rockwool)"),
+        (Z_JOIST_T, Z_PIR_T, STR_Y0, v.str_y1, "url(#hatch-pir)"),
+        (Z_PIR_T, Z_FFL, STR_Y0, v.str_y1, "url(#hatch-osb)"),
     ]:
         x, y, w, h = ea.rect_mm(x0, z0, x1, z1)
         sh.rect(x, y, w, h, fill=fl, stroke="#0F172A", sw=0.22)
-    for ry0, ry1 in [(STR_Y0, STR_Y0 + 50), (1975, 2025), (STR_Y1 - 50, STR_Y1)]:
+    bridg_bars = [(STR_Y0, STR_Y0 + 50)] + [(by - 25, by + 25) for by in v.screw_ys[1:-1]] + [(v.str_y1 - 50, v.str_y1)]
+    for ry0, ry1 in bridg_bars:
         x, y, w, h = ea.rect_mm(ry0, Z_PEST_T, ry1, Z_JOIST_T)
         sh.rect(x, y, w, h, fill="url(#hatch-steel)", stroke="#0F172A", sw=0.24)
 
@@ -715,24 +720,24 @@ def build_bc_02(out_dir: Path) -> None:
     sh.rect(x, y, w, h, fill="#1F242B", stroke="#0F172A", sw=0.24)
 
     # Rear Wall
-    z_rw_top = v.z_joist_bot(RW_Y0)
+    z_rw_top = v.z_joist_bot(v.rw_y0)
     for y0, y1, fl in [
-        (INT_Y1, RW_Y0, "url(#hatch-osb)"),
-        (RW_Y0, RW_Y1, "url(#hatch-rockwool)"),
-        (RW_Y1, 3867, "url(#hatch-osb)"),
-        (3867, 3917, "url(#hatch-pir)"),
-        (3917, 3967, "#FFFFFF"),
-        (3967, EXT_D, "#3B4048"),
+        (v.int_y1, v.rw_y0, "url(#hatch-osb)"),
+        (v.rw_y0, v.rw_y1, "url(#hatch-rockwool)"),
+        (v.rw_y1, v.rw_y1 + 12, "url(#hatch-osb)"),
+        (v.rw_y1 + 12, v.rw_y1 + 62, "url(#hatch-pir)"),
+        (v.rw_y1 + 62, v.ext_d - 33, "#FFFFFF"),
+        (v.ext_d - 33, v.ext_d, "#3B4048"),
     ]:
-        x, y, w, h = ea.rect_mm(y0, Z_PEST_T if y0 >= RW_Y1 else Z_FFL, y1, v.z_joist_top(y1) if y0 >= RW_Y1 else z_rw_top)
+        x, y, w, h = ea.rect_mm(y0, Z_PEST_T if y0 >= v.rw_y1 else Z_FFL, y1, v.z_joist_top(y1) if y0 >= v.rw_y1 else z_rw_top)
         sh.rect(x, y, w, h, fill=fl, stroke="#0F172A", sw=0.2)
 
     # Roof joists & Kingspan KS1000RW
-    sh.poly([(ea.x(STR_Y0), ea.y(v.z_joist_bot(STR_Y0))), (ea.x(STR_Y1), ea.y(v.z_joist_bot(STR_Y1))), (ea.x(STR_Y1), ea.y(v.z_joist_top(STR_Y1))), (ea.x(STR_Y0), ea.y(v.z_joist_top(STR_Y0)))], fill="url(#hatch-steel)", stroke="#0F172A", sw=0.28)
-    sh.poly([(ea.x(0), ea.y(v.z_joist_top(0))), (ea.x(Y_ROOF_OVERHANG), ea.y(v.z_joist_top(Y_ROOF_OVERHANG))), (ea.x(Y_ROOF_OVERHANG), ea.y(v.z_joist_top(Y_ROOF_OVERHANG) + 120)), (ea.x(0), ea.y(v.z_joist_top(0) + 120))], fill="url(#hatch-pir)", stroke="#0F172A", sw=0.26)
-    sh.line(ea.x(0), ea.y(v.z_roof_top(0)), ea.x(Y_ROOF_OVERHANG), ea.y(v.z_roof_top(Y_ROOF_OVERHANG)), stroke="#111827", sw=0.45)
+    sh.poly([(ea.x(STR_Y0), ea.y(v.z_joist_bot(STR_Y0))), (ea.x(v.str_y1), ea.y(v.z_joist_bot(v.str_y1))), (ea.x(v.str_y1), ea.y(v.z_joist_top(v.str_y1))), (ea.x(STR_Y0), ea.y(v.z_joist_top(STR_Y0)))], fill="url(#hatch-steel)", stroke="#0F172A", sw=0.28)
+    sh.poly([(ea.x(0), ea.y(v.z_joist_top(0))), (ea.x(v.y_roof_overhang), ea.y(v.z_joist_top(v.y_roof_overhang))), (ea.x(v.y_roof_overhang), ea.y(v.z_joist_top(v.y_roof_overhang) + 120)), (ea.x(0), ea.y(v.z_joist_top(0) + 120))], fill="url(#hatch-pir)", stroke="#0F172A", sw=0.26)
+    sh.line(ea.x(0), ea.y(v.z_roof_top(0)), ea.x(v.y_roof_overhang), ea.y(v.z_roof_top(v.y_roof_overhang)), stroke="#111827", sw=0.45)
 
-    gx, gy, gw, gh = ea.rect_mm(EXT_D, v.gutter_z0, Y_GUTTER_OUT, v.gutter_z1)
+    gx, gy, gw, gh = ea.rect_mm(v.ext_d, v.gutter_z0, v.y_gutter_out, v.gutter_z1)
     sh.rect(gx, gy, gw, gh, fill="#111827", stroke="#0F172A", sw=0.25)
 
     sh.level_marker(ea.x(-500), ea.y(v.max_h), f"+{v.max_h/1000:.3f} MAX", side="left")
@@ -741,11 +746,11 @@ def build_bc_02(out_dir: Path) -> None:
     sh.level_marker(ea.x(-500), ea.y(0), "±0.000 GL", side="left")
 
     sh.dim_v(ea.y(v.z_joist_bot(INT_Y0)), ea.y(Z_FFL), ea.x(950), ea.x(950), ea.x(950), f"{int(round(v.z_joist_bot(INT_Y0)-Z_FFL))} CLEAR", text_dx=-1.4, font_size=1.7)
-    sh.dim_v(ea.y(v.z_joist_bot(INT_Y1)), ea.y(Z_FFL), ea.x(3150), ea.x(3150), ea.x(3150), f"{int(round(v.z_joist_bot(INT_Y1)-Z_FFL))} CLEAR", text_dx=-1.4, font_size=1.7)
-    sh.dim_h(ea.x(0), ea.x(EXT_D), ea.y(-420), ea.y(0), ea.y(0), "4000", text_dy=2.8)
-    sh.dim_h(ea.x(Y_GUTTER_OUT), ea.x(BOUND_REAR), ea.y(-420), ea.y(0), ea.y(0), "890 GUTTER", text_dy=2.8, color="#DC2626", font_size=1.7)
-    sh.text(ea.x(2000), ea.y(v.max_h + 80), "KINGSPAN KS1000RW (120+35 mm) — 4.0° PITCH (-280 mm)", size=1.8, weight="bold", fill="#0F172A", anchor="middle")
-    sh.text(ea.x(2000), ea.y(v.z_joist_bot(2000) - 380), "UNLINED CEILING (EXPOSED 106 mm ROOF JOISTS + KINGSPAN LINER)", size=1.7, fill="#334155", anchor="middle")
+    sh.dim_v(ea.y(v.z_joist_bot(v.int_y1)), ea.y(Z_FFL), ea.x(v.ext_d - 850), ea.x(v.ext_d - 850), ea.x(v.ext_d - 850), f"{int(round(v.z_joist_bot(v.int_y1)-Z_FFL))} CLEAR", text_dx=-1.4, font_size=1.7)
+    sh.dim_h(ea.x(0), ea.x(v.ext_d), ea.y(-420), ea.y(0), ea.y(0), f"{int(v.ext_d)}", text_dy=2.8)
+    sh.dim_h(ea.x(v.y_gutter_out), ea.x(v.bound_rear), ea.y(-420), ea.y(0), ea.y(0), "890 GUTTER", text_dy=2.8, color="#DC2626", font_size=1.7)
+    sh.text(ea.x(v.ext_d / 2), ea.y(v.max_h + 80), f"KINGSPAN KS1000RW (120+35 mm) — 4.0° PITCH (-{int(v.max_h - v.rear_eaves)} mm)", size=1.8, weight="bold", fill="#0F172A", anchor="middle")
+    sh.text(ea.x(v.ext_d / 2), ea.y(v.z_joist_bot(v.ext_d / 2) - 380), f"UNLINED CEILING (EXPOSED {int(v.roof_joist_d)} mm ROOF JOISTS @ {int(v.roof_joist_cc)} c/c)", size=1.7, fill="#334155", anchor="middle")
 
     # Longitudinal Section B-B
     sh.view_title(18, y_title_b, "Longitudinal Section B-B (Left-to-Right @ Y = 1900 mm, Looking Rear)", "1:50")
@@ -784,7 +789,7 @@ def build_bc_02(out_dir: Path) -> None:
 
     x, y, w, h = eb.rect_mm(STR_X0, z_jb_mid, STR_X1, z_jt_mid)
     sh.rect(x, y, w, h, fill="url(#hatch-rockwool)", stroke="#0F172A", sw=0.22)
-    for rx in [STR_X0 + 25] + REAR_STUD_XS + [STR_X1 - 25]:
+    for rx in [STR_X0 + 25] + v.roof_joist_xs + [STR_X1 - 25]:
         x, y, w, h = eb.rect_mm(rx - 25, z_jb_mid, rx + 25, z_jt_mid)
         sh.rect(x, y, w, h, fill="url(#hatch-steel)", stroke="#0F172A", sw=0.18)
     x, y, w, h = eb.rect_mm(0, z_jt_mid, EXT_W, z_jt_mid + 120)
@@ -795,7 +800,7 @@ def build_bc_02(out_dir: Path) -> None:
             sh.poly([(eb.x(cx - 36), eb.y(z_jt_mid + 120)), (eb.x(cx + 36), eb.y(z_jt_mid + 120)), (eb.x(cx + 18), eb.y(z_rt_mid)), (eb.x(cx - 18), eb.y(z_rt_mid))], fill="#2B2E33", stroke="#0F172A", sw=0.16)
 
     # Full-height washroom partition up to roof joists
-    z_bath_top = v.z_joist_bot(2389.0)
+    z_bath_top = v.z_joist_bot(v.bath_part_front_y0)
     x, y, w, h = eb.rect_mm(BATH_X0, Z_FFL, BATH_PART_RIGHT_X1, z_bath_top)
     sh.rect(x, y, w, h, fill="#F5EBDC", stroke="#0F172A", sw=0.28)
     dx, dy, dw, dh = eb.rect_mm(POCKET_DOOR_X0, Z_FFL, POCKET_DOOR_X1, Z_FFL + POCKET_DOOR_H)
@@ -823,8 +828,8 @@ def build_bc_02(out_dir: Path) -> None:
             ["231 → 2331", "2100 mm", "Central French Door D1 (head flush W1/W2)"],
             [f"2331 → {int(v.cler_b)}", f"{int(v.transom_h)} mm", "Cedar Transom Band + Boxed LGSF Header"],
             [f"{int(v.cler_b)} → {int(v.cler_t)}", f"{int(v.cler_h)} mm", "3× Clerestory Windows C1/C2/C3"],
-            [f"{int(v.z_joist_bot(0))} → {int(v.z_joist_bot(EXT_D))}", "4.0° slope", "Underside of 106 mm Roof Joists (unlined)"],
-            [f"{int(v.z_joist_top(0))} → {int(v.z_joist_top(EXT_D))}", "106 mm", "Top of Roof Joists / Kingspan Liner"],
+            [f"{int(v.z_joist_bot(0))} → {int(v.z_joist_bot(v.ext_d))}", "4.0° slope", f"Underside of {int(v.roof_joist_d)} mm Roof Joists (unlined)"],
+            [f"{int(v.z_joist_top(0))} → {int(v.z_joist_top(v.ext_d))}", f"{int(v.roof_joist_d)} mm", "Top of Roof Joists / Kingspan Liner"],
             [f"{int(v.max_h)} → {int(v.rear_eaves)}", "155 mm", "Kingspan KS1000RW (120 core + 35 crowns)"],
         ],
         row_h=5.2, header_h=5.4, font_size=1.72, title=f"Master Vertical Elevation Stack ({v.tag})",
@@ -834,9 +839,9 @@ def build_bc_02(out_dir: Path) -> None:
         262, 104, 142, "Section Compliance Notes",
         [
             "• Floor Joists @ 400 mm c/c bear over 106 mm rim-beam",
-            "  directly above the 5 × 3 ground screw grid.",
-            "• Roof Joists @ 600 mm c/c align inline over rear wall",
-            "  studs for direct Eurocode 3 vertical load transfer.",
+            f"  directly above the 5 × {len(v.screw_ys)} ({v.screw_count}) ground screw grid.",
+            f"• Roof Joists ({int(v.roof_joist_d)} mm @ {int(v.roof_joist_cc)} c/c) span front-to-back",
+            "  for direct Eurocode 3 vertical & snow load transfer.",
             "• Ceiling remains completely unlined; washroom partitions",
             "  rise full-height cleanly to the sloped roof joists.",
             f"• {int(v.upper_cedar_frieze)} mm upper cedar frieze sits cleanly between clerestory",
@@ -935,31 +940,39 @@ def build_bc_03(out_dir: Path) -> None:
 
     tx_3a = x3a(span_y + (140 if d3a_denom == 10 else 220))
     sh.callout(x3a(-6), y3a(v.max_h - 80), tx_3a, y3a(v.max_h - 20), [f"220 mm Anthracite Fascia (+{v.max_h/1000:.3f} m MAX)", f"Overlaps {int(v.upper_cedar_frieze)} mm Cedar Frieze Above Clerestory"], anchor="start", size=1.7)
-    sh.callout(x3a(185), y3a(v.z_joist_bot(185) + 50), tx_3a, y3a(v.z_joist_bot(185) - 60), ["Continuous Boxed 106 mm Front Ring-Header", "Carrying Roof Joists Over 2000 mm Clerestories"], anchor="start", size=1.7)
+    sh.callout(x3a(185), y3a(v.z_joist_bot(185) + 50), tx_3a, y3a(v.z_joist_bot(185) - 60), [f"Continuous Boxed {int(v.roof_joist_d)} mm Front Ring-Header", f"Carrying {int(v.roof_joist_d)} mm Roof Joists @ {int(v.roof_joist_cc)} c/c"], anchor="start", size=1.7)
     sh.callout(x3a(100), y3a((v.cler_b + v.cler_t) / 2), tx_3a, y3a((v.cler_b + v.cler_t) / 2), [f"{int(v.cler_h)} mm Clerestory Window (Z={int(v.cler_b)}..{int(v.cler_t)})", "Integrated Part F Trickle Vent in Head"], anchor="start", size=1.7)
     sh.callout(x3a(185), y3a(Z_LHEAD + 53), tx_3a, y3a(Z_LHEAD + 60), [f"{int(v.transom_h)} mm Transom Band (106 mm Boxed LGSF Header)", "Separating Main Openings (+2331) & Clerestory"], anchor="start", size=1.7)
 
     # DETAIL 3B (1:10): Rear 45mm Overhang & 110mm Box Gutter
-    sh.view_title(172, 134, f"Detail 03B — Rear 45 mm Overhang & 110 mm Box Gutter ({v.tag})", "1:10")
+    sh.view_title(172, 134, f"Detail 03B — Rear 45 mm Overhang & 110 mm Box Gutter ({v.short_dims})", "1:10")
     z_ref_3b = v.rear_eaves - 620.0
-    def x3b(y_r: float) -> float: return 200.0 + (y_r - 3500.0) * 0.10
+    y_start_3b = v.ext_d - 500.0
+    def x3b(y_r: float) -> float: return 200.0 + (y_r - y_start_3b) * 0.10
     def y3b(z_r: float) -> float: return 225.0 - (z_r - z_ref_3b) * 0.10
 
-    for y0, y1, fl in [(3731, 3749, "url(#hatch-osb)"), (3749, 3855, "url(#hatch-rockwool)"), (3855, 3867, "url(#hatch-osb)"), (3867, 3917, "url(#hatch-pir)"), (3917, 3967, "#FFFFFF"), (3967, 4000, "#3B4048")]:
-        ztop = v.z_joist_bot(y0) if y1 <= 3855 else v.z_joist_top(y1)
+    for y0, y1, fl in [
+        (v.int_y1, v.rw_y0, "url(#hatch-osb)"),
+        (v.rw_y0, v.rw_y1, "url(#hatch-rockwool)"),
+        (v.rw_y1, v.rw_y1 + 12, "url(#hatch-osb)"),
+        (v.rw_y1 + 12, v.rw_y1 + 62, "url(#hatch-pir)"),
+        (v.rw_y1 + 62, v.rw_y1 + 112, "#FFFFFF"),
+        (v.rw_y1 + 112, v.ext_d, "#3B4048"),
+    ]:
+        ztop = v.z_joist_bot(y0) if y1 <= v.rw_y1 else v.z_joist_top(y1)
         sh.rect(x3b(y0), y3b(ztop), (y1 - y0) * 0.1, (ztop - (z_ref_3b + 20)) * 0.1, fill=fl, stroke="#0F172A", sw=0.22)
-    sh.line(x3b(3749), y3b(z_ref_3b + 20), x3b(3749), y3b(v.z_joist_bot(3749)), stroke="#0284C7", sw=0.42)
-    sh.poly([(x3b(3500), y3b(v.z_joist_bot(3500))), (x3b(3855), y3b(v.z_joist_bot(3855))), (x3b(3855), y3b(v.z_joist_top(3855))), (x3b(3500), y3b(v.z_joist_top(3500)))], fill="url(#hatch-steel)", stroke="#0F172A", sw=0.26)
-    sh.poly([(x3b(3500), y3b(v.z_joist_top(3500))), (x3b(4045), y3b(v.z_joist_top(4045))), (x3b(4045), y3b(v.z_joist_top(4045) + 120)), (x3b(3500), y3b(v.z_joist_top(3500) + 120))], fill="url(#hatch-pir)", stroke="#0F172A", sw=0.25)
-    sh.line(x3b(3500), y3b(v.z_roof_top(3500)), x3b(4045), y3b(v.z_roof_top(4045)), stroke="#111827", sw=0.45)
-    sh.rect(x3b(4000), y3b(v.gutter_z1), 110 * 0.1, 75 * 0.1, fill="#1E293B", stroke="#0F172A", sw=0.3)
-    sh.rect(x3b(4006), y3b(v.gutter_z1), 98 * 0.1, 69 * 0.1, fill="#FFFFFF", stroke="#0F172A", sw=0.18)
+    sh.line(x3b(v.rw_y0), y3b(z_ref_3b + 20), x3b(v.rw_y0), y3b(v.z_joist_bot(v.rw_y0)), stroke="#0284C7", sw=0.42)
+    sh.poly([(x3b(y_start_3b), y3b(v.z_joist_bot(y_start_3b))), (x3b(v.rw_y1), y3b(v.z_joist_bot(v.rw_y1))), (x3b(v.rw_y1), y3b(v.z_joist_top(v.rw_y1))), (x3b(y_start_3b), y3b(v.z_joist_top(y_start_3b)))], fill="url(#hatch-steel)", stroke="#0F172A", sw=0.26)
+    sh.poly([(x3b(y_start_3b), y3b(v.z_joist_top(y_start_3b))), (x3b(v.y_roof_overhang), y3b(v.z_joist_top(v.y_roof_overhang))), (x3b(v.y_roof_overhang), y3b(v.z_joist_top(v.y_roof_overhang) + 120)), (x3b(y_start_3b), y3b(v.z_joist_top(y_start_3b) + 120))], fill="url(#hatch-pir)", stroke="#0F172A", sw=0.25)
+    sh.line(x3b(y_start_3b), y3b(v.z_roof_top(y_start_3b)), x3b(v.y_roof_overhang), y3b(v.z_roof_top(v.y_roof_overhang)), stroke="#111827", sw=0.45)
+    sh.rect(x3b(v.ext_d), y3b(v.gutter_z1), 110 * 0.1, 75 * 0.1, fill="#1E293B", stroke="#0F172A", sw=0.3)
+    sh.rect(x3b(v.ext_d + 6), y3b(v.gutter_z1), 98 * 0.1, 69 * 0.1, fill="#FFFFFF", stroke="#0F172A", sw=0.18)
 
-    sh.dim_h(x3b(4000), x3b(4045), y3b(v.rear_eaves + 80), y3b(v.rear_eaves), y3b(v.rear_eaves - 3), "45", text_dy=-1.2, font_size=1.7)
-    sh.dim_h(x3b(4000), x3b(4110), y3b(v.gutter_z0 - 60), y3b(v.gutter_z0), y3b(v.gutter_z0), "110 GUTTER", text_dy=2.8, font_size=1.7)
-    sh.callout(x3b(4030), y3b(v.rear_eaves - 40), x3b(4220), y3b(v.rear_eaves + 40), [f"Kingspan KS1000RW (+{int(v.rear_eaves)} @ Y=4000)", "45 mm Drip Overhang into Box Gutter"], anchor="start", size=1.7)
-    sh.callout(x3b(4110), y3b(v.gutter_z1 - 38), x3b(4220), y3b(v.gutter_z1 + 5), ["110 mm Black Box Gutter (Y=4000..4110)", "Maintains 890 mm Clear to Rear Boundary"], anchor="start", color="#DC2626", size=1.7)
-    sh.callout(x3b(3983), y3b(v.gutter_z0 - 200), x3b(4220), y3b(v.gutter_z0 - 160), ["33 mm Euroclass A1 Anthracite Steel", "Over 50 mm Cavity + 50 mm PIR"], anchor="start", size=1.7)
+    sh.dim_h(x3b(v.ext_d), x3b(v.y_roof_overhang), y3b(v.rear_eaves + 80), y3b(v.rear_eaves), y3b(v.rear_eaves - 3), "45", text_dy=-1.2, font_size=1.7)
+    sh.dim_h(x3b(v.ext_d), x3b(v.y_gutter_out), y3b(v.gutter_z0 - 60), y3b(v.gutter_z0), y3b(v.gutter_z0), "110 GUTTER", text_dy=2.8, font_size=1.7)
+    sh.callout(x3b(v.ext_d + 30), y3b(v.rear_eaves - 40), x3b(v.ext_d + 220), y3b(v.rear_eaves + 40), [f"Kingspan KS1000RW (+{int(v.rear_eaves)} @ Y={int(v.ext_d)})", "45 mm Drip Overhang into Box Gutter"], anchor="start", size=1.7)
+    sh.callout(x3b(v.y_gutter_out), y3b(v.gutter_z1 - 38), x3b(v.ext_d + 220), y3b(v.gutter_z1 + 5), [f"110 mm Black Box Gutter (Y={int(v.ext_d)}..{int(v.y_gutter_out)})", f"Maintains 890 mm Clear to Rear Boundary (Y={int(v.bound_rear)})"], anchor="start", color="#DC2626", size=1.7)
+    sh.callout(x3b(v.ext_d - 17), y3b(v.gutter_z0 - 200), x3b(v.ext_d + 220), y3b(v.gutter_z0 - 160), ["33 mm Euroclass A1 Anthracite Steel", "Over 50 mm Cavity + 50 mm PIR"], anchor="start", size=1.7)
 
     sh.scale_bar(20, 260, 10)
     if d3a_denom != 10:
@@ -985,12 +998,12 @@ def build_bc_04(out_dir: Path) -> None:
         18, 30, [20, 38, 198],
         ["Part", "Approved Document", f"Compliance Specification Built into {v.tag} Unfurnished Shell (Zero Future Structural Rework)"],
         [
-            ["Part A", "Structure", f"15 ground screws (5×3 grid) + 106 mm LGSF floor @ 400 c/c, walls & roof @ 600 c/c inline; domestic habitable loads (1.5 kN/m² + partition).{part_a_extra}"],
+            ["Part A", "Structure", f"{v.screw_count} ground screws (5×{len(v.screw_ys)} grid) + 106 mm LGSF floor @ 400 c/c, walls @ 600 c/c & {int(v.roof_joist_d)} mm roof @ {int(v.roof_joist_cc)} c/c; domestic habitable loads (1.5 kN/m²).{part_a_extra}"],
             ["Part B", "Fire Safety", "Euroclass A1 non-combustible 33 mm steel cladding on Left, Right & Rear walls @ 1000 mm setbacks. W1/W2 fitted with Part B egress hinges (sill 195 mm). LD2 alarms pre-wired."],
             ["Part C", "Site Prep & Moisture", "50 mm ventilated air gap above ground screws + 3 mm solid black pest/moisture sheet + 50 mm ventilated wall cladding cavities with insect mesh + continuous warm-side VCL."],
             ["Part F", "Ventilation", "7× habitable-sized integrated trickle vents across all front glazing; 15 L/s rear-wall washroom extract fan; 10 mm pocket door undercut (8380 mm² ≥ 7600 mm²); capped Ø125 mm spare duct."],
             ["Part G", "Sanitation & G3 HW", "Washroom/WC sized for Part G sanitaryware; 80 L slimline horizontal unvented G3 electric cylinder (gym shower/basin) with 8 L vessel, PRV, visible tundish & 22 mm copper D2 discharge."],
-            ["Part H", "Drainage (H1 & H3)", "Foul drain from back-left washroom (+ capped spare rear waste stub) to existing domestic sewer. Drained roof 32.36 m² (> 25 m² H3 trigger) routed to BRE 365 soakaway ≥ 5.0 m clear."],
+            ["Part H", "Drainage (H1 & H3)", f"Foul drain from back-left washroom (+ capped spare rear waste stub) to existing domestic sewer. Drained roof {v.roof_plan_m2:.2f} m² (> 25 m² H3 trigger) routed to BRE 365 soakaway ≥ 5.0 m clear."],
             ["Part K", "Impact & Glazing", "Central French door (Z=231..2331) and both tall front windows (sill 195 mm above FFL, < 800 mm threshold) glazed with BS EN 12150 / 12600 toughened/laminated safety glass."],
             ["Part L/O", "Energy & Overheating", f"Roof ~0.11 W/m²K (KS1000RW 0.15 + 100 RW); Walls ~0.20 W/m²K (50 continuous PIR + 100 RW); Floor ~0.19; Glazing 1.20.{part_l_extra}"],
             ["Part M", "Access (M4(1))", "Low-threshold 2000 mm French door; 838 mm (2'9\") washroom pocket door across all models; verified 2100 × 1200 mm washroom layout satisfying M4(1) Diagram 1.3 clearances."],
@@ -1044,13 +1057,13 @@ def build_bc_04(out_dir: Path) -> None:
     sh.note_box(
         282, 128, 122, "Part H3 Rainwater Soakaway Specification",
         [
-            "• Drained Roof Plan Area: 32.36 m² (> 25 m² H3 trigger).",
+            f"• Drained Roof Plan Area: {v.roof_plan_m2:.2f} m² (> 25 m² H3 trigger).",
             "• Rear 110 mm gutter + Ø68 mm rear-left downpipe routed",
             "  via silt trap to modular attenuation crate soakaway.",
             "• Minimum Siting: ≥ 5.0 m clear of outbuilding, main",
             "  dwelling, and all site boundaries (BRE Digest 365).",
             "• Percolation Test: Carry out on-site trial pit prior to",
-            "  sizing crate volume (typically 1.0–1.5 m³ for 32 m²).",
+            f"  sizing crate volume (typically {v.roof_plan_m2 / 28.0:.1f}–{v.roof_plan_m2 / 21.0:.1f} m³ for {v.roof_plan_m2:.1f} m²).",
             "• Overflow: Safe overland routing within applicant's plot.",
         ],
         size=1.78, leading=2.95, fill="#EFF6FF", accent="#1D4ED8",
@@ -1072,25 +1085,26 @@ def build_st_01(out_dir: Path) -> None:
     )
 
     sh.view_title(18, 22, "Floor Chassis Framing Plan (106 mm LGSF @ 400 mm c/c)", "1:50")
-    tf = PlanTransform(ox=54.0, oy=192.0, denom=50)
-    sh.rect(*tf.rect_mm(0, 0, EXT_W, EXT_D), fill="none", stroke="#94A3B8", sw=0.22, dash="2.0,1.2")
+    tf = PlanTransform(ox=54.0, oy=202.0 if v.ext_d > 4000 else 192.0, denom=50)
+    sh.rect(*tf.rect_mm(0, 0, EXT_W, v.ext_d), fill="none", stroke="#94A3B8", sw=0.22, dash="2.0,1.2")
 
     for lbl, gx in zip(["A", "B", "C", "D", "E"], SCREW_XS):
-        sh.line(tf.x(gx), tf.y(-800), tf.x(gx), tf.y(4550), stroke="#64748B", sw=0.16, dash="3.0,1.2,0.6,1.2")
-        sh.circle(tf.x(gx), tf.y(4650), 2.3, fill="#FFFFFF", stroke="#0F172A", sw=0.28)
-        sh.text(tf.x(gx), tf.y(4650) + 0.8, lbl, size=2.0, weight="bold", fill="#0F172A", anchor="middle")
-    for lbl, gy in zip(["1", "2", "3"], SCREW_YS):
+        sh.line(tf.x(gx), tf.y(-800), tf.x(gx), tf.y(v.ext_d + 550), stroke="#64748B", sw=0.16, dash="3.0,1.2,0.6,1.2")
+        sh.circle(tf.x(gx), tf.y(v.ext_d + 650), 2.3, fill="#FFFFFF", stroke="#0F172A", sw=0.28)
+        sh.text(tf.x(gx), tf.y(v.ext_d + 650) + 0.8, lbl, size=2.0, weight="bold", fill="#0F172A", anchor="middle")
+    for gi, gy in enumerate(v.screw_ys, start=1):
         sh.line(tf.x(-750), tf.y(gy), tf.x(8750), tf.y(gy), stroke="#64748B", sw=0.16, dash="3.0,1.2,0.6,1.2")
         sh.circle(tf.x(-850), tf.y(gy), 2.3, fill="#FFFFFF", stroke="#0F172A", sw=0.28)
-        sh.text(tf.x(-850), tf.y(gy) + 0.8, lbl, size=2.0, weight="bold", fill="#0F172A", anchor="middle")
+        sh.text(tf.x(-850), tf.y(gy) + 0.8, str(gi), size=2.0, weight="bold", fill="#0F172A", anchor="middle")
 
-    for x0, y0, x1, y1 in [(STR_X0, STR_Y0, STR_X1, STR_Y0 + 50), (STR_X0, STR_Y1 - 50, STR_X1, STR_Y1), (STR_X0, STR_Y0 + 50, STR_X0 + 50, STR_Y1 - 50), (STR_X1 - 50, STR_Y0 + 50, STR_X1, STR_Y1 - 50)]:
+    for x0, y0, x1, y1 in [(STR_X0, STR_Y0, STR_X1, STR_Y0 + 50), (STR_X0, v.str_y1 - 50, STR_X1, v.str_y1), (STR_X0, STR_Y0 + 50, STR_X0 + 50, v.str_y1 - 50), (STR_X1 - 50, STR_Y0 + 50, STR_X1, v.str_y1 - 50)]:
         sh.rect(*tf.rect_mm(x0, y0, x1, y1), fill="#1E3A8A", stroke="#0F172A", sw=0.25)
     for jx in FLOOR_JOIST_XS:
-        sh.rect(*tf.rect_mm(jx - 25, STR_Y0 + 50, jx + 25, STR_Y1 - 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.18)
-    sh.rect(*tf.rect_mm(STR_X0 + 50, 1975, STR_X1 - 50, 2025), fill="#3B82F6", stroke="#1E3A8A", sw=0.2)
+        sh.rect(*tf.rect_mm(jx - 25, STR_Y0 + 50, jx + 25, v.str_y1 - 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.18)
+    for by in v.screw_ys[1:-1]:
+        sh.rect(*tf.rect_mm(STR_X0 + 50, by - 25, STR_X1 - 50, by + 25), fill="#3B82F6", stroke="#1E3A8A", sw=0.2)
     for sx in SCREW_XS:
-        for sy in SCREW_YS:
+        for sy in v.screw_ys:
             sh.circle(tf.x(sx), tf.y(sy), 1.6, fill="#FEF3C7", stroke="#DC2626", sw=0.35)
             sh.line(tf.x(sx) - 1.2, tf.y(sy), tf.x(sx) + 1.2, tf.y(sy), stroke="#DC2626", sw=0.2)
             sh.line(tf.x(sx), tf.y(sy) - 1.2, tf.x(sx), tf.y(sy) + 1.2, stroke="#DC2626", sw=0.2)
@@ -1098,18 +1112,18 @@ def build_st_01(out_dir: Path) -> None:
     sh.dim_h(tf.x(STR_X0), tf.x(STR_X1), tf.y(-1200), tf.y(STR_Y0), tf.y(STR_Y0), "7710 STRUCTURAL STEEL CHASSIS", text_dy=3.0)
     for a, b in [(150, 2075), (2075, 4000), (4000, 5925), (5925, 7850)]:
         sh.dim_h(tf.x(a), tf.x(b), tf.y(-600), tf.y(150), tf.y(150), "1925", text_dy=-1.1, font_size=1.8)
-    sh.dim_v(tf.y(STR_Y1), tf.y(STR_Y0), tf.x(8450), tf.x(STR_X1), tf.x(STR_X1), "3723 CHASSIS", text_dx=2.5)
-    sh.dim_v(tf.y(3850), tf.y(2000), tf.x(-420), tf.x(150), tf.x(150), "1850", text_dx=-1.3, font_size=1.8)
-    sh.dim_v(tf.y(2000), tf.y(150), tf.x(-420), tf.x(150), tf.x(150), "1850", text_dx=-1.3, font_size=1.8)
-    sh.callout(tf.x(4400), tf.y(2900), tf.x(4900), tf.y(4300), ["19× 106×50 mm LGSF Floor Joists @ 400 mm c/c", "Mid-Span Solid Bridging Along Grid 2 (Y=2000)"], anchor="start", size=1.75)
+    sh.dim_v(tf.y(v.str_y1), tf.y(STR_Y0), tf.x(8450), tf.x(STR_X1), tf.x(STR_X1), f"{int(v.str_y1 - STR_Y0)} CHASSIS", text_dx=2.5)
+    for a, b in zip(v.screw_ys[:-1], v.screw_ys[1:]):
+        sh.dim_v(tf.y(b), tf.y(a), tf.x(-420), tf.x(150), tf.x(150), f"{int(round(b - a))}", text_dx=-1.3, font_size=1.8)
+    sh.callout(tf.x(4400), tf.y(v.ext_d * 0.72), tf.x(4900), tf.y(v.ext_d + 300), ["19× 106×50 mm LGSF Floor Joists @ 400 mm c/c", f"Bridging Spine(s) Over 5×{len(v.screw_ys)} ({v.screw_count}) Ground Screws"], anchor="start", size=1.75)
 
     sh.note_box(
-        276, 20, 128, f"LGSF Floor Design Criteria ({v.tag})",
+        276, 20, 128, f"LGSF Floor Design Criteria ({v.short_dims})",
         [
-            "• Structural Core Footprint: 7710 × 3723 mm",
-            "  (X = 145..7855 mm, Y = 132..3855 mm).",
+            f"• Structural Core Footprint: 7710 × {int(v.str_y1 - STR_Y0)} mm",
+            f"  (X = 145..7855 mm, Y = 132..{int(v.str_y1)} mm).",
             "• Elevation Band: Z = +53 to +159 mm (106 mm deep)",
-            "  bearing on 3 mm pest sheet over 15 ground screws.",
+            f"  bearing on 3 mm pest sheet over {v.screw_count} ground screws.",
             "• Imposed Floor Load: ≥ 1.5 kN/m² domestic habitable",
             "  + 0.5 kN/m² future internal partition allowance",
             "  + 2.0 kN point load (gym/workshop equipment).",
@@ -1144,39 +1158,42 @@ def build_st_02(out_dir: Path) -> None:
         scale_text="1:50",
         status="FOR STRUCTURAL TENDER & DETAILING",
     )
-    sh.view_title(18, 22, f"Sloped Roof Framing Plan — {v.label} (106 mm LGSF @ 600 c/c, 4.0°)", "1:50")
-    tf = PlanTransform(ox=54.0, oy=192.0, denom=50)
-    sh.rect(*tf.rect_mm(0, 0, EXT_W, Y_ROOF_OVERHANG), fill="#F8FAFC", stroke="#64748B", sw=0.24, dash="2.2,1.2")
+    sh.view_title(18, 22, f"Sloped Roof Framing Plan — {v.label} ({int(v.roof_joist_d)} mm LGSF @ {int(v.roof_joist_cc)} c/c, 4.0°)", "1:50")
+    tf = PlanTransform(ox=54.0, oy=202.0 if v.ext_d > 4000 else 192.0, denom=50)
+    sh.rect(*tf.rect_mm(0, 0, EXT_W, v.y_roof_overhang), fill="#F8FAFC", stroke="#64748B", sw=0.24, dash="2.2,1.2")
     sh.rect(*tf.rect_mm(STR_X0, FW_Y0, STR_X1, FW_Y1), fill="#1E3A8A", stroke="#0F172A", sw=0.3)
-    sh.rect(*tf.rect_mm(STR_X0, RW_Y1 - 50, STR_X1, RW_Y1), fill="#1D4ED8", stroke="#0F172A", sw=0.25)
-    for jx in [STR_X0 + 25] + REAR_STUD_XS + [STR_X1 - 25]:
-        sh.rect(*tf.rect_mm(jx - 25, FW_Y1, jx + 25, RW_Y1 - 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.2)
+    sh.rect(*tf.rect_mm(STR_X0, v.rw_y1 - 50, STR_X1, v.rw_y1), fill="#1D4ED8", stroke="#0F172A", sw=0.25)
+    for jx in [STR_X0 + 25] + v.roof_joist_xs + [STR_X1 - 25]:
+        sh.rect(*tf.rect_mm(jx - 25, FW_Y1, jx + 25, v.rw_y1 - 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.2)
     for cx0, cx1, lbl in [(650, 2650, "2000 SPAN C1"), (3000, 5000, "2000 SPAN C2/D1"), (5350, 7350, "2000 SPAN C3")]:
         sh.rect(*tf.rect_mm(cx0, FW_Y0 - 110, cx1, FW_Y0), fill="#FEF3C7", stroke="#D97706", sw=0.25)
         sh.text(tf.x((cx0 + cx1) / 2), tf.y(-280), lbl, size=1.65, weight="bold", fill="#B45309", anchor="middle")
     for kp_x in [600, 2700, 2950, 5050, 5300, 7400]:
         sh.circle(tf.x(kp_x), tf.y(185), 1.4, fill="#DC2626", stroke="#FFFFFF", sw=0.2)
 
-    sh.line(tf.x(4000), tf.y(750), tf.x(4000), tf.y(3300), stroke="#0F172A", sw=0.45, marker_end="arrow-end")
-    sh.text(tf.x(4000), tf.y(2050), "4.0° FALL (-0.070)", size=2.3, weight="bold", fill="#0F172A", anchor="middle", halo=True)
-    sh.text(tf.x(4000), tf.y(1720), f"Joist Underside: +{int(round(v.z_joist_bot(FW_Y0)))} (Front) → +{int(round(v.z_joist_bot(RW_Y1)))} (Rear)", size=1.75, fill="#334155", anchor="middle", halo=True)
+    sh.line(tf.x(4000), tf.y(750), tf.x(4000), tf.y(v.ext_d - 700), stroke="#0F172A", sw=0.45, marker_end="arrow-end")
+    sh.text(tf.x(4000), tf.y(v.ext_d * 0.52), "4.0° FALL (-0.070)", size=2.3, weight="bold", fill="#0F172A", anchor="middle", halo=True)
+    sh.text(tf.x(4000), tf.y(v.ext_d * 0.43), f"Joist Underside: +{int(round(v.z_joist_bot(FW_Y0)))} (Front) → +{int(round(v.z_joist_bot(v.rw_y1)))} (Rear)", size=1.75, fill="#334155", anchor="middle", halo=True)
 
     sh.dim_h(tf.x(STR_X0), tf.x(STR_X1), tf.y(-950), tf.y(FW_Y0), tf.y(FW_Y0), "7710 ROOF FRAME WIDTH", text_dy=3.0)
-    sh.dim_h(tf.x(2800), tf.x(3400), tf.y(4300), tf.y(RW_Y1), tf.y(RW_Y1), "600 TYP", text_dy=-1.2, font_size=1.75)
-    sh.dim_h(tf.x(3400), tf.x(4000), tf.y(4300), tf.y(RW_Y1), tf.y(RW_Y1), "600 TYP", text_dy=-1.2, font_size=1.75)
-    sh.dim_v(tf.y(RW_Y1), tf.y(FW_Y0), tf.x(-480), tf.x(STR_X0), tf.x(STR_X0), "3723 FRAME SPAN", text_dx=-1.4)
-    sh.dim_v(tf.y(Y_ROOF_OVERHANG), tf.y(EXT_D), tf.x(8450), tf.x(EXT_W), tf.x(EXT_W), "45", text_dx=2.2, font_size=1.7)
+    cc_step = int(v.roof_joist_cc)
+    sh.dim_h(tf.x(4000 - 2 * cc_step), tf.x(4000 - cc_step), tf.y(v.ext_d + 300), tf.y(v.rw_y1), tf.y(v.rw_y1), f"{cc_step} TYP", text_dy=-1.2, font_size=1.75)
+    sh.dim_h(tf.x(4000 - cc_step), tf.x(4000), tf.y(v.ext_d + 300), tf.y(v.rw_y1), tf.y(v.rw_y1), f"{cc_step} TYP", text_dy=-1.2, font_size=1.75)
+    sh.dim_v(tf.y(v.rw_y1), tf.y(FW_Y0), tf.x(-480), tf.x(STR_X0), tf.x(STR_X0), f"{int(v.rw_y1 - FW_Y0)} FRAME SPAN", text_dx=-1.4)
+    sh.dim_v(tf.y(v.y_roof_overhang), tf.y(v.ext_d), tf.x(8450), tf.x(EXT_W), tf.x(EXT_W), "45", text_dx=2.2, font_size=1.7)
 
+    n_rj = len(v.roof_joist_xs) + 2
+    clear_span_mm = int(v.rw_y1 - 50 - FW_Y1)
     sh.note_box(
-        276, 20, 128, f"Roof Framing & Load Path ({v.tag})",
+        276, 20, 128, f"Roof Framing & Load Path ({v.short_dims})",
         [
-            "• 15× Sloped Roof Joists: 106 × 50 mm LGSF C-sections",
-            "  (13 interior @ 600 mm c/c + 2 verge joists at X=145",
-            "  and X=7855), spanning 3567 mm clear front-to-back.",
-            "• Inline Eurocode 3 Load Path: All 13 interior roof",
-            "  joists sit directly inline over rear wall studs.",
+            f"• {n_rj}× Sloped Roof Joists: {int(v.roof_joist_d)} × 50 mm LGSF C-sections",
+            f"  ({len(v.roof_joist_xs)} interior @ {cc_step} mm c/c + 2 verge joists at X=145",
+            f"  and X=7855), spanning {clear_span_mm} mm clear front-to-back.",
+            "• Eurocode 3 Load Path: Roof joists bear directly onto",
+            "  rear wall top track & continuous front boxed header.",
             "• Continuous Front Boxed Ring-Header (Y=132..238):",
-            "  Heavy-duty 106 mm boxed header spanning all three",
+            f"  Heavy-duty {int(v.roof_joist_d)} mm boxed header spanning all three",
             "  2000 mm clerestory openings, bearing onto double",
             "  boxed 106×100 mm king posts (red dots).",
             "• Roof Deck: 120 mm Kingspan KS1000RW panels fixed",
@@ -1234,9 +1251,9 @@ def build_st_03(out_dir: Path) -> None:
     sh.dim_h(ef.x(STR_X0), ef.x(STR_X1), ef.y(-200), ef.y(Z_FFL), ef.y(Z_FFL), "7710 (X=145..7855)", text_dy=2.6, font_size=1.8)
 
     # 2. REAR WALL
-    sh.view_title(18, y_title_r, f"Panel WR-01 — Rear Wall Frame ({v.tag}, Y = 3749..3855, 600 c/c)", "1:50")
+    sh.view_title(18, y_title_r, f"Panel WR-01 — Rear Wall Frame ({v.short_dims}, Y = {int(v.rw_y0)}..{int(v.rw_y1)}, 600 c/c)", "1:50")
     er = ElevTransform(ox=24.0, oy=oy_bot, denom=50, span_h=EXT_W)
-    zr_top = v.z_joist_bot(3802.0)
+    zr_top = v.z_joist_bot(v.rw_y0 + 53.0)
     sh.rect(*er.rect_mm(STR_X0, Z_FFL, STR_X1, Z_FFL + 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.2)
     sh.rect(*er.rect_mm(STR_X0, zr_top - 50, STR_X1, zr_top), fill="#93C5FD", stroke="#1E3A8A", sw=0.2)
     for x0, x1 in [(145, 195), (201, 251)] + [(xc - 25, xc + 25) for xc in REAR_STUD_XS] + [(7749, 7799), (7805, 7855)]:
@@ -1253,18 +1270,20 @@ def build_st_03(out_dir: Path) -> None:
     sh.dim_h(er.x(STR_X0), er.x(STR_X1), er.y(-200), er.y(Z_FFL), er.y(Z_FFL), f"7710 (13 STUDS @ 600 c/c, H≈{int(zr_top-Z_FFL)} mm)", text_dy=2.6, font_size=1.8)
 
     # 3 & 4. LEFT & RIGHT RAKED SIDE WALLS
-    for title, ox_s, flip_s in [("Panel WL-01 — Left Raked Wall (X = 145..251)", 214.0, True), ("Panel WRt-01 — Right Raked Wall (X = 7749..7855)", 312.0, False)]:
+    side_ox_l = 200.0 if v.ext_d > 4000 else 214.0
+    side_ox_r = 306.0 if v.ext_d > 4000 else 312.0
+    for title, ox_s, flip_s in [("Panel WL-01 — Left Raked Wall (X = 145..251)", side_ox_l, True), ("Panel WRt-01 — Right Raked Wall (X = 7749..7855)", side_ox_r, False)]:
         sh.view_title(ox_s - 6, 19, title, "1:50")
-        es = ElevTransform(ox_s, oy_top, denom=50, flip_h=flip_s, span_h=EXT_D)
-        sh.rect(*es.rect_mm(FW_Y1, Z_FFL, RW_Y0, Z_FFL + 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.2)
-        zt0, zt1 = v.z_joist_bot(FW_Y1), v.z_joist_bot(RW_Y0)
-        sh.poly([(es.x(FW_Y1), es.y(zt0 - 50)), (es.x(RW_Y0), es.y(zt1 - 50)), (es.x(RW_Y0), es.y(zt1)), (es.x(FW_Y1), es.y(zt0))], fill="#93C5FD", stroke="#1E3A8A", sw=0.22)
-        for y0, y1 in [(FW_Y1, FW_Y1 + 50)] + [(yc - 25, yc + 25) for yc in SIDE_STUD_YS] + [(RW_Y0 - 50, RW_Y0)]:
+        es = ElevTransform(ox_s, oy_top, denom=50, flip_h=flip_s, span_h=v.ext_d)
+        sh.rect(*es.rect_mm(FW_Y1, Z_FFL, v.rw_y0, Z_FFL + 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.2)
+        zt0, zt1 = v.z_joist_bot(FW_Y1), v.z_joist_bot(v.rw_y0)
+        sh.poly([(es.x(FW_Y1), es.y(zt0 - 50)), (es.x(v.rw_y0), es.y(zt1 - 50)), (es.x(v.rw_y0), es.y(zt1)), (es.x(FW_Y1), es.y(zt0))], fill="#93C5FD", stroke="#1E3A8A", sw=0.22)
+        for y0, y1 in [(FW_Y1, FW_Y1 + 50)] + [(yc - 25, yc + 25) for yc in v.side_stud_ys] + [(v.rw_y0 - 50, v.rw_y0)]:
             sh.poly([(es.x(y0), es.y(Z_FFL + 50)), (es.x(y1), es.y(Z_FFL + 50)), (es.x(y1), es.y(v.z_joist_bot(y1) - 50)), (es.x(y0), es.y(v.z_joist_bot(y0) - 50))], fill="#93C5FD", stroke="#0F172A", sw=0.18)
         if v.max_h > 3000:
             z_nog = Z_FFL + 2440.0
-            sh.rect(*es.rect_mm(FW_Y1 + 50, z_nog - 25, RW_Y0 - 50, z_nog + 25), fill="#60A5FA", stroke="#1E3A8A", sw=0.18)
-        sh.dim_h(min(es.x(FW_Y1), es.x(RW_Y0)), max(es.x(FW_Y1), es.x(RW_Y0)), es.y(-200), es.y(Z_FFL), es.y(Z_FFL), "3511 (600 c/c)", text_dy=2.6, font_size=1.75)
+            sh.rect(*es.rect_mm(FW_Y1 + 50, z_nog - 25, v.rw_y0 - 50, z_nog + 25), fill="#60A5FA", stroke="#1E3A8A", sw=0.18)
+        sh.dim_h(min(es.x(FW_Y1), es.x(v.rw_y0)), max(es.x(FW_Y1), es.x(v.rw_y0)), es.y(-200), es.y(Z_FFL), es.y(Z_FFL), f"{int(v.rw_y0 - FW_Y1)} (600 c/c)", text_dy=2.6, font_size=1.75)
 
     slenderness_note = (
         f"• Taller Stud Slenderness ({v.tag}): Mid-height horizontal nogging row shown at Z={int(Z_FFL+2440)} mm (2440 mm OSB seam); LGSF SE to verify 106 mm vs 120–150 mm stud gauge."
@@ -1300,9 +1319,9 @@ def build_st_04(out_dir: Path) -> None:
 
     oy_p = 132.0 if p_denom == 25 else 116.0
     ox_p2 = 156.0 if p_denom == 25 else 148.0
-    sh.view_title(18, 20, "Panel WP-01 — Front Partition (Y=2389..2531)", f"1:{p_denom}")
+    sh.view_title(18, 20, f"Panel WP-01 — Front Partition (Y={int(v.bath_part_front_y0)}..{int(v.bath_part_front_y1)})", f"1:{p_denom}")
     ep1 = ElevTransform(ox=28.0, oy=oy_p, denom=p_denom, span_h=2242.0)
-    z_p1_top = v.z_joist_bot(2460.0)
+    z_p1_top = v.z_joist_bot(v.bath_part_front_y0 + 71.0)
     sh.rect(*ep1.rect_mm(0, Z_FFL, 1262, Z_FFL + 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.22)
     sh.rect(*ep1.rect_mm(2100, Z_FFL, 2242, Z_FFL + 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.22)
     sh.rect(*ep1.rect_mm(0, z_p1_top - 50, 2242, z_p1_top), fill="#93C5FD", stroke="#1E3A8A", sw=0.22)
@@ -1327,10 +1346,10 @@ def build_st_04(out_dir: Path) -> None:
     sh.view_title(ox_p2 - 6, 20, "Panel WP-02 — Right Return (X=2369..2511)", f"1:{p_denom}")
     ep2 = ElevTransform(ox=ox_p2, oy=oy_p, denom=p_denom, span_h=1324.0)
     sh.rect(*ep2.rect_mm(0, Z_FFL, 1324, Z_FFL + 50), fill="#93C5FD", stroke="#1E3A8A", sw=0.2)
-    z0_r, z1_r = v.z_joist_bot(2407.0), v.z_joist_bot(3731.0)
+    z0_r, z1_r = v.z_joist_bot(v.bath_part_front_y0 + 18.0), v.z_joist_bot(v.bath_y1)
     sh.poly([(ep2.x(0), ep2.y(z0_r - 50)), (ep2.x(1324), ep2.y(z1_r - 50)), (ep2.x(1324), ep2.y(z1_r)), (ep2.x(0), ep2.y(z0_r))], fill="#93C5FD", stroke="#1E3A8A", sw=0.22)
     for h0, h1 in [(0, 50), (420, 470), (540, 590), (1095, 1145), (1274, 1324)]:
-        za, zb = v.z_joist_bot(2407.0 + h0) - 50, v.z_joist_bot(2407.0 + h1) - 50
+        za, zb = v.z_joist_bot(v.bath_part_front_y0 + 18.0 + h0) - 50, v.z_joist_bot(v.bath_part_front_y0 + 18.0 + h1) - 50
         sh.poly([(ep2.x(h0), ep2.y(Z_FFL + 50)), (ep2.x(h1), ep2.y(Z_FFL + 50)), (ep2.x(h1), ep2.y(zb)), (ep2.x(h0), ep2.y(za))], fill="#93C5FD", stroke="#0F172A", sw=0.2)
     sh.rect(*ep2.rect_mm(590, Z_FFL + 50, 1095, 1400), fill="#DBEAFE", stroke="#1D4ED8", sw=0.24, dash="1.5,0.9")
     sh.text(ep2.x(842), ep2.y(960), "505 BAY", size=1.55 if p_denom == 25 else 1.35, weight="bold", fill="#1E40AF", anchor="middle")
@@ -1352,15 +1371,18 @@ def build_st_04(out_dir: Path) -> None:
         row_h=5.6, header_h=5.6, font_size=1.75, title=f"Structural Openings Schedule ({v.tag}) — CSV: LGSF_OPENINGS_AND_MEMBERS.csv", aligns=["center", "start", "end", "end", "center", "start"],
     )
 
+    n_bridg = 20 * len(v.screw_ys[1:-1])
+    n_rj = len(v.roof_joist_xs) + 2
+    n_side_studs = 2 * (len(v.side_stud_ys) + 2)
     sh.note_box(
-        248, 20, 156, f"LGSF Member Count Summary ({v.tag})",
+        248, 20, 156, f"LGSF Member Count Summary ({v.short_dims})",
         [
-            "• Floor Chassis (Z=53..159): 4 perimeter rim beams + 19 floor joists @ 400 c/c",
-            "  + 20 mid-span bridging blocks (106×50 mm C-section).",
-            f"• External Walls (Max H = {int(v.max_h)} mm): 39 standard 106×50 mm C-studs",
+            f"• Floor Chassis (Z=53..159): 4 perimeter rim beams + 19 joists @ 400 c/c",
+            f"  + {n_bridg} bridging blocks ({len(v.screw_ys[1:-1])} spine row(s), 106×50 C-section).",
+            f"• External Walls (H = {int(v.max_h)}, D = {int(v.ext_d)}): {25 + n_side_studs} standard 106×50 C-studs",
             "  + 10 double boxed 106×100 mm king posts + 3 boxed transom headers.",
-            "• Roof Framing (4.0° slope): 15× 106×50 mm roof joists (13 @ 600 c/c + 2 verge)",
-            "  + 1 continuous 7710 mm boxed front ring-header + 1 rear rim joist.",
+            f"• Roof Framing (4.0° slope): {n_rj}× {int(v.roof_joist_d)}×50 roof joists ({len(v.roof_joist_xs)} @ {int(v.roof_joist_cc)} c/c + 2 verge)",
+            f"  + 1 continuous 7710 mm boxed {int(v.roof_joist_d)} mm front ring-header + 1 rear rim joist.",
             f"• Washroom Partitions (Full-Height to Z≈{int(z_p1_top)} mm): 106×50 mm @ 400 c/c,",
             "  889 mm pocket cassette bay (838 mm door), 505 mm concealed cistern bay.",
             "• Structural Backing: Heavy steel noggings at rear wall X=2511..5030.",
@@ -1373,28 +1395,31 @@ def build_st_04(out_dir: Path) -> None:
     sh.save(out_dir, "ST-04_Internal_Partition_Framing_and_Schedule")
 
     h_front_stud = int(round(v.z_joist_bot(185.0) - (Z_FFL + 50)))
-    h_rear_stud = int(round(v.z_joist_bot(3802.0) - (Z_FFL + 100)))
-    h_side_avg = int(round((v.z_joist_bot(FW_Y1) + v.z_joist_bot(RW_Y0)) / 2.0 - (Z_FFL + 100)))
+    h_rear_stud = int(round(v.z_joist_bot(v.rw_y0 + 53.0) - (Z_FFL + 100)))
+    h_side_avg = int(round((v.z_joist_bot(FW_Y1) + v.z_joist_bot(v.rw_y0)) / 2.0 - (Z_FFL + 100)))
+    fl_span = int(v.str_y1 - STR_Y0 - 100)
+    side_trk_len = int(v.rw_y0 - FW_Y1)
+    rj_len = int(round((v.rw_y1 - 50 - FW_Y1) * math.hypot(1.0, abs(ROOF_SLOPE))))
     rows = [
         ["FLOOR", "Floor_RimBeam_Front", "106x50 C-Rim", 1, 7710, "X=145..7855, Y=132..182, Z=53..159", "Bears on 5 front ground screws"],
-        ["FLOOR", "Floor_RimBeam_Rear", "106x50 C-Rim", 1, 7710, "X=145..7855, Y=3805..3855, Z=53..159", "Bears on 5 rear ground screws"],
-        ["FLOOR", "Floor_RimBeam_Sides", "106x50 C-Rim", 2, 3623, "X=145 & X=7805, Y=182..3805, Z=53..159", "Left & right perimeter rim"],
-        ["FLOOR", "Floor_Joists_400cc", "106x50 C-Joist", 19, 3623, "X=400..7600 @ 400 c/c, Z=53..159", "Domestic 1.5 kN/m2 + partition allow."],
-        ["FLOOR", "Floor_MidBridging", "106x50 Blocking", 20, 350, "Along Y=2000 (Grid 2), Z=53..159", "Mid-span spine over 5 centre screws"],
+        ["FLOOR", "Floor_RimBeam_Rear", "106x50 C-Rim", 1, 7710, f"X=145..7855, Y={int(v.str_y1-50)}..{int(v.str_y1)}, Z=53..159", "Bears on 5 rear ground screws"],
+        ["FLOOR", "Floor_RimBeam_Sides", "106x50 C-Rim", 2, fl_span, f"X=145 & X=7805, Y=182..{int(v.str_y1-50)}, Z=53..159", "Left & right perimeter rim"],
+        ["FLOOR", "Floor_Joists_400cc", "106x50 C-Joist", 19, fl_span, "X=400..7600 @ 400 c/c, Z=53..159", "Domestic 1.5 kN/m2 + partition allow."],
+        ["FLOOR", "Floor_MidBridging", "106x50 Blocking", n_bridg, 350, f"{len(v.screw_ys[1:-1])} spine row(s) over interior screws", f"5x{len(v.screw_ys)} ({v.screw_count}) ground screw grid"],
         ["WALL_FRONT", "WF-01_BotTrack", "106x50 U-Track", 2, 2855, "X=145..3000 & 5000..7855, Z=231..281", "Cut cleanly at 2000mm French door"],
-        ["WALL_FRONT", "WF-01_FullKingPosts", "106x100 Boxed", 6, h_front_stud, "X=600,2700,2950,5050,5300,7400", f"Full-height king posts ({v.tag})"],
+        ["WALL_FRONT", "WF-01_FullKingPosts", "106x100 Boxed", 6, h_front_stud, "X=600,2700,2950,5050,5300,7400", f"Full-height king posts ({v.short_dims})"],
         ["WALL_FRONT", "WF-01_LowerKingPosts", "106x100 Boxed", 4, 2050, "X=950,2050,5950,7050, Z=281..2331", "Window W1/W2 jamb king posts"],
         ["WALL_FRONT", "WF-01_CornerAndInfill", "106x50 C-Stud", 6, h_front_stud, "Corners + X=2350 & X=5650", "4 corner studs + 2 lower infill studs"],
         ["WALL_FRONT", "WF-01_BoxedTransoms", "106x106 Boxed", 3, 2000, f"X=650..2650, 3000..5000, 5350..7350 ({int(v.transom_h)}mm band)", "Transom lintels separating main & clerestory"],
-        ["WALL_REAR", "WR-01_Tracks", "106x50 U-Track", 2, 7710, "X=145..7855, Y=3749..3855", "Bottom + raked top track"],
-        ["WALL_REAR", "WR-01_Studs_600cc", "106x50 C-Stud", 17, h_rear_stud, "4 corner + 13 @ 600 c/c (X=400..7600)", f"Inline w/ roof joists ({v.tag}); + backing X=2511..5030"],
-        ["WALL_SIDES", "WL-01_WRt-01_Tracks", "106x50 U-Track", 4, 3511, "Left X=145..251, Right X=7749..7855", "Bottom flat + top raked 4.0 deg"],
-        ["WALL_SIDES", "WL-01_WRt-01_Studs", "106x50 C-Stud", 14, h_side_avg, "7 per side @ 600 c/c (avg height)", f"Raked 4.0 deg ({v.tag} variant)"],
-        ["ROOF", "Roof_FrontBoxedHeader", "106x106 Boxed", 1, 7710, "X=145..7855, Y=132..238", "Continuous front clerestory ring-header"],
-        ["ROOF", "Roof_RearRimJoist", "106x50 C-Rim", 1, 7710, "X=145..7855, Y=3805..3855", "Rear eaves rim closure"],
-        ["ROOF", "Roof_Joists_600cc", "106x50 C-Joist", 15, 3576, "2 verge + 13 @ 600 c/c, 4.0 deg slope", "True sloped length across Y=238..3805"],
-        ["PARTITION", "WP-01_WashroomFront", "106x50 Stud/Track", 1, 2242, f"X=269..2511, Y=2389..2531 (H={int(z_p1_top-Z_FFL)}mm)", "373 svc + 889 pocket cassette + 838 door"],
-        ["PARTITION", "WP-02_WashroomRight", "106x50 Stud/Track", 1, 1324, f"X=2369..2511, Y=2407..3731 (full-height)", "400 c/c studs + 505mm concealed cistern bay"],
+        ["WALL_REAR", "WR-01_Tracks", "106x50 U-Track", 2, 7710, f"X=145..7855, Y={int(v.rw_y0)}..{int(v.rw_y1)}", "Bottom + raked top track"],
+        ["WALL_REAR", "WR-01_Studs_600cc", "106x50 C-Stud", 17, h_rear_stud, "4 corner + 13 @ 600 c/c (X=400..7600)", f"Rear studs ({v.short_dims}); + backing X=2511..5030"],
+        ["WALL_SIDES", "WL-01_WRt-01_Tracks", "106x50 U-Track", 4, side_trk_len, "Left X=145..251, Right X=7749..7855", "Bottom flat + top raked 4.0 deg"],
+        ["WALL_SIDES", "WL-01_WRt-01_Studs", "106x50 C-Stud", n_side_studs, h_side_avg, f"{len(v.side_stud_ys)+2} per side @ 600 c/c (avg height)", f"Raked 4.0 deg ({v.short_dims})"],
+        ["ROOF", "Roof_FrontBoxedHeader", f"{int(v.roof_joist_d)}x106 Boxed", 1, 7710, "X=145..7855, Y=132..238", "Continuous front clerestory ring-header"],
+        ["ROOF", "Roof_RearRimJoist", f"{int(v.roof_joist_d)}x50 C-Rim", 1, 7710, f"X=145..7855, Y={int(v.rw_y1-50)}..{int(v.rw_y1)}", "Rear eaves rim closure"],
+        ["ROOF", f"Roof_Joists_{int(v.roof_joist_cc)}cc", f"{int(v.roof_joist_d)}x50 C-Joist", n_rj, rj_len, f"2 verge + {len(v.roof_joist_xs)} @ {int(v.roof_joist_cc)} c/c, 4.0 deg slope", f"True sloped length across Y=238..{int(v.rw_y1-50)}"],
+        ["PARTITION", "WP-01_WashroomFront", "106x50 Stud/Track", 1, 2242, f"X=269..2511, Y={int(v.bath_part_front_y0)}..{int(v.bath_part_front_y1)} (H={int(z_p1_top-Z_FFL)}mm)", "373 svc + 889 pocket cassette + 838 door"],
+        ["PARTITION", "WP-02_WashroomRight", "106x50 Stud/Track", 1, 1324, f"X=2369..2511, Y={int(v.bath_part_front_y0+18)}..{int(v.bath_y1)} (full-height)", "400 c/c studs + 505mm concealed cistern bay"],
         ["OPENING_SO", "D1_CentralFrenchDoor", "Structural Opening", 1, 2000, "W=2000 x H=2100 (Z=231..2331, X=3000..5000)", "PAS 24 low-threshold twin French doors"],
         ["OPENING_SO", "W1_FrontLeftWindow", "Structural Opening", 1, 1000, "W=1000 x H=1905 (Z=426..2331, X=1000..2000)", "Part B egress + Part K safety glass"],
         ["OPENING_SO", "W2_FrontRightWindow", "Structural Opening", 1, 1000, "W=1000 x H=1905 (Z=426..2331, X=6000..7000)", "Part B egress + Part K safety glass"],

@@ -10,7 +10,9 @@ const toGlTF = (x, y, z) => new THREE.Vector3(x, z, -y);
 const HEIGHT_CONFIGS = {
   '3.0m': {
     tag: '3.0m',
-    label: '3.0 m Standard',
+    shortName: '8×4×3.0m',
+    label: '8×4×3.0 m Standard',
+    extD: 4000,
     maxH: 3000,
     rearH: 2720,
     clearFront: 2508,
@@ -19,14 +21,19 @@ const HEIGHT_CONFIGS = {
     clerH: 300,
     friezeH: 41,
     glazingM2: '9.81 m²',
+    giaLabel: '25.93 m² (<30m²)',
+    giaSub: 'Net GIA · 15 Screws · 838 mm Door',
     dz: 0.0,
+    dy: 0.0,
     shellMeta: '27 BIM Layers · 947 Components (incl. 1.76 m UK Scale Figure)',
     furnishedMeta: '37 BIM Layers · 1,077 Components (incl. 1.76 m UK Scale Figure)',
-    heroCaption: '8000 × 4000 × 3000 mm external envelope with 1000 mm boundary setbacks, 220 mm fascia, and 300 mm clerestories.',
+    heroCaption: '8000 × 4000 × 3000 mm external envelope (25.93 m² GIA) with 1000 mm boundary setbacks, 220 mm fascia, and 300 mm clerestories.',
   },
   '3.5m': {
     tag: '3.5m',
-    label: '3.5 m Mid-Loft',
+    shortName: '8×4×3.5m',
+    label: '8×4×3.5 m Mid-Loft',
+    extD: 4000,
     maxH: 3500,
     rearH: 3220,
     clearFront: 3008,
@@ -35,14 +42,19 @@ const HEIGHT_CONFIGS = {
     clerH: 600,
     friezeH: 129,
     glazingM2: '11.61 m²',
+    giaLabel: '25.93 m² (<30m²)',
+    giaSub: 'Net GIA · 15 Screws · 838 mm Door',
     dz: 0.5,
+    dy: 0.0,
     shellMeta: '27 BIM Layers · 986 Components (incl. 1.76 m UK Scale Figure)',
     furnishedMeta: '37 BIM Layers · 1,116 Components (incl. 1.76 m UK Scale Figure)',
-    heroCaption: '8000 × 4000 × 3500 mm Mid-Loft envelope with 3.01 m clear front ceiling, 220 mm cedar transom, and 600 mm clerestories.',
+    heroCaption: '8000 × 4000 × 3500 mm Mid-Loft envelope (25.93 m² GIA) with 3.01 m clear front ceiling, 220 mm cedar transom, and 600 mm clerestories.',
   },
   '4.0m': {
     tag: '4.0m',
-    label: '4.0 m Studio Loft',
+    shortName: '8×4×4.0m',
+    label: '8×4×4.0 m Studio Loft',
+    extD: 4000,
     maxH: 4000,
     rearH: 3720,
     clearFront: 3508,
@@ -51,10 +63,55 @@ const HEIGHT_CONFIGS = {
     clerH: 950,
     friezeH: 219,
     glazingM2: '13.71 m²',
+    giaLabel: '25.93 m² (<30m²)',
+    giaSub: 'Net GIA · 15 Screws · 838 mm Door',
     dz: 1.0,
+    dy: 0.0,
     shellMeta: '27 BIM Layers · 989 Components (incl. 1.76 m UK Scale Figure)',
     furnishedMeta: '37 BIM Layers · 1,119 Components (incl. 1.76 m UK Scale Figure)',
-    heroCaption: '8000 × 4000 × 4000 mm Studio Loft envelope with 3.51 m clear front ceiling, 280 mm cedar transom, and 950 mm studio clerestories.',
+    heroCaption: '8000 × 4000 × 4000 mm Studio Loft envelope (25.93 m² GIA) with 3.51 m clear front ceiling, 280 mm cedar transom, and 950 mm studio clerestories.',
+  },
+  '8x4.5x3.5m': {
+    tag: '8x4.5x3.5m',
+    shortName: '8×4.5×3.5m',
+    label: '8×4.5×3.5 m (<30m² Max)',
+    extD: 4500,
+    maxH: 3500,
+    rearH: 3185,
+    clearFront: 2964,
+    clearRear: 2649,
+    transomH: 220,
+    clerH: 600,
+    friezeH: 129,
+    glazingM2: '11.61 m²',
+    giaLabel: '29.66 m² (<30m²)',
+    giaSub: 'Net GIA · 20 Screws · 150 mm Joists @ 600',
+    dz: 0.5,
+    dy: 0.5,
+    shellMeta: '27 BIM Layers · 1,046 Components (incl. 1.76 m UK Scale Figure)',
+    furnishedMeta: '37 BIM Layers · 1,179 Components (incl. 1.76 m UK Scale Figure)',
+    heroCaption: '8000 × 4500 × 3500 mm maximum sub-30 m² envelope (29.66 m² GIA, 20 ground screws, 150 mm roof joists @ 600 c/c, 10.34 m² future bedroom).',
+  },
+  '8x5x3.5m': {
+    tag: '8x5x3.5m',
+    shortName: '8×5×3.5m',
+    label: '8×5×3.5 m (33.4m² Expanded)',
+    extD: 5000,
+    maxH: 3500,
+    rearH: 3150,
+    clearFront: 2964,
+    clearRear: 2614,
+    transomH: 220,
+    clerH: 600,
+    friezeH: 129,
+    glazingM2: '11.61 m²',
+    giaLabel: '33.39 m² (>30m² BC)',
+    giaSub: 'Net GIA · 20 Screws · 150 mm Joists @ 400',
+    dz: 0.5,
+    dy: 1.0,
+    shellMeta: '27 BIM Layers · 1,070 Components (incl. 1.76 m UK Scale Figure)',
+    furnishedMeta: '37 BIM Layers · 1,205 Components (incl. 1.76 m UK Scale Figure)',
+    heroCaption: '8000 × 5000 × 3500 mm expanded studio (33.39 m² GIA > 30 m² mandatory BC, 20 screws, 150 mm joists @ 400 c/c, NDSS 11.64 m² double bedroom).',
   },
 };
 
@@ -77,7 +134,7 @@ function getModelInfo(heightTag, variant) {
 }
 
 // Curated camera presets in exact building model coordinates (metres, Z-up, FFL = 0.231 m)
-// scaleZ adjusts camera/target height cleanly for 3.5m (+0.5m) & 4.0m (+1.0m); eye-level stays fixed at 1.59m above FFL!
+// (dz, dy) adapt cleanly for height (3.0/3.5/4.0 m) AND depth (4.0/4.5/5.0 m); eye-level stays fixed at 1.59 m above FFL!
 const PRESETS = {
   outside: {
     common: [
@@ -85,9 +142,9 @@ const PRESETS = {
         id: 'front-iso',
         label: 'Front Hero Iso',
         caption: 'Front Hero Isometric — Western Red Cedar, Anthracite Steel & Kingspan Roof',
-        desc: 'Drag to orbit around the 8000 × 4000 mm building envelope and 1000 mm site setbacks.',
-        pos: (dz) => [-3.4 - dz * 0.5, -6.0 - dz * 0.6, 3.6 + dz * 0.65],
-        target: (dz) => [4.0, 1.8, 1.45 + dz * 0.48],
+        desc: 'Drag to orbit around the building envelope and 1000 mm site boundary setbacks.',
+        pos: (dz, dy) => [-3.4 - dz * 0.5 - dy * 0.45, -6.0 - dz * 0.6 - dy * 0.5, 3.6 + dz * 0.65 + dy * 0.2],
+        target: (dz, dy) => [4.0, 1.8 + dy * 0.5, 1.45 + dz * 0.48],
         fov: 42,
       },
       {
@@ -103,9 +160,9 @@ const PRESETS = {
         id: 'rear-iso',
         label: 'Rear & Gutter (890 mm)',
         caption: 'Rear Isometric — 45 mm Kingspan Overhang, 110 mm Gutter & Services',
-        desc: 'Verifies 890 mm clearance from rear gutter (Y = 4110 mm) to rear boundary (Y = 5000 mm), Part F cowls & G3 discharge.',
-        pos: (dz) => [11.6 + dz * 0.4, 8.4 + dz * 0.5, 4.1 + dz * 0.6],
-        target: (dz) => [4.0, 2.2, 1.45 + dz * 0.48],
+        desc: 'Verifies 890 mm clearance from rear box gutter to rear boundary, Part F cowls & G3 copper discharge.',
+        pos: (dz, dy) => [11.6 + dz * 0.4 + dy * 0.4, 8.4 + dz * 0.5 + dy * 1.15, 4.1 + dz * 0.6 + dy * 0.2],
+        target: (dz, dy) => [4.0, 2.2 + dy * 0.6, 1.45 + dz * 0.48],
         fov: 42,
       },
     ],
@@ -117,17 +174,17 @@ const PRESETS = {
         label: '3D Dollhouse',
         caption: '3D Dollhouse Cutaway — Roof Hidden Live',
         desc: 'Roof panels, joists, and fascia hidden so you can orbit directly into every room from above.',
-        pos: (dz) => [4.0, -3.4 + dz * 0.5, 8.2 + dz * 1.4],
-        target: () => [4.0, 2.1, 0.95],
+        pos: (dz, dy) => [4.0, -3.4 + dz * 0.5 - dy * 0.35, 8.2 + dz * 1.4 + dy * 0.95],
+        target: (dz, dy) => [4.0, 2.1 + dy * 0.5, 0.95],
         fov: 46,
       },
       {
         id: 'plan',
         label: 'Top-Down Plan',
-        caption: 'Top-Down Architectural Plan — 25.93 m² Net Internal Area',
+        caption: 'Top-Down Architectural Plan — Full Floorplate & Wall Stacks',
         desc: 'Overhead plan showing 256 / 269 mm insulated wall stacks, staggered Egger Protect subfloor, and room clearances.',
-        pos: (dz) => [4.0, 1.98, 10.8 + dz * 0.8],
-        target: () => [4.0, 2.00, 0.5],
+        pos: (dz, dy) => [4.0, 1.98 + dy * 0.5, 10.8 + dz * 0.8 + dy * 1.15],
+        target: (dz, dy) => [4.0, 2.00 + dy * 0.5, 0.5],
         fov: 40,
       },
     ],
@@ -138,18 +195,18 @@ const PRESETS = {
         id: 'entry',
         label: 'French Door Entry',
         caption: 'Standing at French Door Entry (Eye Level 1.59 m above FFL)',
-        desc: 'Drag in any direction to look 360° — switch Height above while standing here to watch the ceiling & clerestories rise.',
+        desc: 'Drag in any direction to look 360° — switch Design Option above to feel height & depth grow live.',
         pos: () => [4.00, 0.65, 1.82],
-        target: (dz) => [3.10, 3.10, 1.40 + dz * 0.25],
+        target: (dz, dy) => [3.10, 3.10 + dy, 1.40 + dz * 0.25],
         fov: 68,
       },
       {
         id: 'lounge',
         label: 'Lounge (Sofa)',
         caption: 'Seated / Standing in Front-Left Lounge (Looking Toward TV & Kitchen)',
-        desc: 'View from the 1800 mm left-wall sofa across the coffee table and dining area toward the full-height bedroom partition.',
-        pos: () => [1.05, 1.35, 1.48],
-        target: (dz) => [4.90, 2.05, 1.40 + dz * 0.25],
+        desc: 'View from the left-wall sofa across the coffee table and dining area toward the full-height bedroom partition.',
+        pos: (dz, dy) => [1.05, 1.35 + dy * 0.35, 1.48],
+        target: (dz, dy) => [4.90, 2.05 + dy * 0.55, 1.40 + dz * 0.25],
         fov: 66,
       },
       {
@@ -157,17 +214,17 @@ const PRESETS = {
         label: 'Kitchen & 80 L Cylinder',
         caption: 'Standing at 2400 mm Galley Kitchen & Part G3 Hot Water System',
         desc: 'Inspect the sink, induction hob, 30 L/s ducted cooker hood, horizontal 80 L unvented cylinder, oak shelf, and visual G3 tundish.',
-        pos: () => [3.30, 1.85, 1.80],
-        target: (dz) => [3.25, 3.70, 1.60 + dz * 0.2],
+        pos: (dz, dy) => [3.30, 1.85 + dy, 1.80],
+        target: (dz, dy) => [3.25, 3.70 + dy, 1.60 + dz * 0.2],
         fov: 64,
       },
       {
         id: 'bedroom-entry',
         label: 'Bedroom (From Door)',
-        caption: 'Stepping Through 838 mm Bedroom Door (9.04 m² Double Bedroom)',
+        caption: 'Stepping Through 838 mm Bedroom Door (9.04 → 11.64 m² Double Bedroom)',
         desc: 'Shows the UK Double bed (575 mm walk-around on both sides), bedside tables, wardrobe, and exposed sloped roof joists.',
         pos: () => [5.55, 0.95, 1.80],
-        target: (dz) => [6.50, 3.20, 1.25 + dz * 0.25],
+        target: (dz, dy) => [6.50, 3.20 + dy, 1.25 + dz * 0.25],
         fov: 68,
       },
       {
@@ -175,7 +232,7 @@ const PRESETS = {
         label: 'Bedroom (Garden View)',
         caption: 'Standing by Bed Looking Out the 1000 × 1905 mm Escape Window & Clerestory',
         desc: 'Perspective from the rear-right bedside looking past the double bed toward the Part B egress window and overhead clerestory.',
-        pos: () => [7.35, 3.15, 1.75],
+        pos: (dz, dy) => [7.35, 3.15 + dy, 1.75],
         target: (dz) => [6.15, 0.25, 1.45 + dz * 0.4],
         fov: 68,
       },
@@ -184,8 +241,8 @@ const PRESETS = {
         label: 'Bathroom (Shower & Vanity)',
         caption: 'Standing Inside Bathroom — 1200 × 800 mm Shower & 400 mm Vanity',
         desc: 'Look around 360° inside the full-height 2100 × 1200 mm M4(1) bathroom: sliding Part K glass shower, rain head, vanity, and mirror.',
-        pos: () => [2.05, 3.15, 1.78],
-        target: () => [0.75, 2.95, 1.28],
+        pos: (dz, dy) => [2.05, 3.15 + dy, 1.78],
+        target: (dz, dy) => [0.75, 2.95 + dy, 1.28],
         fov: 70,
       },
       {
@@ -193,8 +250,8 @@ const PRESETS = {
         label: 'Bathroom (WC & 838 Door)',
         caption: 'Standing by Shower Looking at M4(1) Back-to-Wall WC & 838 mm Pocket Door',
         desc: 'Verifies the 780 mm frontal WC clearance, recessed dual-flush plate, and unobstructed 838 mm pocket doorway.',
-        pos: () => [1.25, 3.05, 1.75],
-        target: () => [2.35, 3.15, 1.10],
+        pos: (dz, dy) => [1.25, 3.05 + dy, 1.75],
+        target: (dz, dy) => [2.35, 3.15 + dy, 1.10],
         fov: 72,
       },
     ],
@@ -203,18 +260,18 @@ const PRESETS = {
         id: 'shell-right',
         label: 'Right Wing → Front Glazing',
         caption: 'Standing in Rear-Right Corner Looking Toward Front Glazing & Clerestories',
-        desc: 'Best perspective for comparing 3.0 m vs 3.5 m vs 4.0 m: watch the clerestories expand from 300 mm to 950 mm overhead!',
-        pos: () => [6.95, 3.15, 1.82],
+        desc: 'Best perspective for comparing all 5 options: watch clerestories grow and floor depth expand past the 1.76 m UK scale figure!',
+        pos: (dz, dy) => [6.95, 3.15 + dy, 1.82],
         target: (dz) => [2.90, 0.35, 1.65 + dz * 0.45],
         fov: 68,
       },
       {
         id: 'shell-entry',
         label: 'French Door Entry',
-        caption: 'Standing at French Door Entry — Unfurnished 25.93 m² Workshop Shell',
+        caption: 'Standing at French Door Entry — Unfurnished Workshop & Gym Shell',
         desc: 'Drag to look 360° across the Egger Protect floorplate, vertical butt-jointed OSB3 walls, unlined joists, and 838 mm bathroom enclosure.',
         pos: () => [4.00, 0.65, 1.82],
-        target: (dz) => [2.60, 2.90, 1.45 + dz * 0.25],
+        target: (dz, dy) => [2.60, 2.90 + dy, 1.45 + dz * 0.25],
         fov: 68,
       },
       {
@@ -222,8 +279,8 @@ const PRESETS = {
         label: 'Front-Left → Full Length',
         caption: 'Standing Near Front-Left Window Looking Down the Full 7462 mm Span',
         desc: 'Shows the uninterrupted workshop/gym length, 50 mm skirting-to-sill clearance, and sloped 4.0° roof framing.',
-        pos: () => [1.15, 1.25, 1.82],
-        target: (dz) => [7.20, 2.20, 1.50 + dz * 0.3],
+        pos: (dz, dy) => [1.15, 1.25 + dy * 0.3, 1.82],
+        target: (dz, dy) => [7.20, 2.20 + dy * 0.5, 1.50 + dz * 0.3],
         fov: 68,
       },
       {
@@ -231,8 +288,8 @@ const PRESETS = {
         label: 'Bathroom Shell (Inside)',
         caption: 'Standing Inside the Full-Height 2100 × 1200 mm Bathroom Shell',
         desc: 'Inspect the vertical OSB3 wall lining, 145 mm skirting, exposed roof joists, and 838 mm pocket sliding door frame.',
-        pos: () => [1.95, 3.15, 1.78],
-        target: () => [0.60, 3.00, 1.40],
+        pos: (dz, dy) => [1.95, 3.15 + dy, 1.78],
+        target: (dz, dy) => [0.60, 3.00 + dy, 1.40],
         fov: 70,
       },
     ],
@@ -285,23 +342,23 @@ const fillLight = new THREE.DirectionalLight(0xdce8f8, 0.45);
 fillLight.position.set(12, 8, -10);
 scene.add(fillLight);
 
-// Soft interior ceiling lights that rise smoothly with building height
+// Soft interior ceiling lights that rise & deepen smoothly with building dimensions
 const interiorLightSpecs = [
-  [2.2, 1.3, 2.35, 2.4, 8.5],
-  [3.9, 2.4, 2.30, 2.6, 8.5],
-  [6.4, 2.0, 2.35, 2.4, 8.0],
-  [1.4, 3.1, 2.25, 2.0, 5.5],
+  [2.2, 1.3, 2.35, 2.4, 9.0, 0.35],
+  [3.9, 2.4, 2.30, 2.6, 9.5, 0.70],
+  [6.4, 2.0, 2.35, 2.4, 9.0, 0.55],
+  [1.4, 3.1, 2.25, 2.0, 6.0, 1.00],
 ];
-const interiorLights = interiorLightSpecs.map(([x, y, z, intensity, dist]) => {
+const interiorLights = interiorLightSpecs.map(([x, y, z, intensity, dist, yWeight]) => {
   const pt = new THREE.PointLight(0xfff5e4, intensity, dist, 1.4);
   pt.position.copy(toGlTF(x, y, z));
   scene.add(pt);
-  return { pt, x, y, z };
+  return { pt, x, y, z, yWeight };
 });
 
-function updateInteriorLights(dz) {
+function updateInteriorLights(dz, dy = 0) {
   for (const item of interiorLights) {
-    item.pt.position.copy(toGlTF(item.x, item.y, item.z + dz));
+    item.pt.position.copy(toGlTF(item.x, item.y + dy * item.yWeight, item.z + dz));
   }
 }
 
@@ -407,9 +464,9 @@ function applyFirstPersonCameraRotation() {
 
 function goToPreset(preset, instant = false) {
   currentPreset = preset;
-  const dz = HEIGHT_CONFIGS[currentHeight].dz;
-  const endPos = toGlTF(...preset.pos(dz));
-  const endTarget = toGlTF(...preset.target(dz));
+  const cfg = HEIGHT_CONFIGS[currentHeight];
+  const endPos = toGlTF(...preset.pos(cfg.dz, cfg.dy));
+  const endTarget = toGlTF(...preset.target(cfg.dz, cfg.dy));
   const endFov = preset.fov;
 
   for (const btn of presetStrip.querySelectorAll('.preset-btn')) {
@@ -566,7 +623,7 @@ function syncHeightChrome(heightTag) {
 
   // Header & Hero text
   const brandSub = document.getElementById('brand-sub');
-  if (brandSub) brandSub.textContent = `CIAT Parametric BIM/CAD · 8000 × 4000 × ${h.maxH} mm`;
+  if (brandSub) brandSub.textContent = `CIAT Parametric BIM/CAD · 8000 × ${h.extD} × ${h.maxH} mm`;
 
   const heroEyebrow = document.getElementById('hero-eyebrow');
   if (heroEyebrow) heroEyebrow.textContent = `${h.label} · Hobby Workshop · Home Gym · Future Granny Annex`;
@@ -574,7 +631,7 @@ function syncHeightChrome(heightTag) {
   const heroDrawings = document.getElementById('hero-drawings-cta');
   if (heroDrawings) {
     heroDrawings.href = `./drawings/${heightTag}/index.html`;
-    heroDrawings.textContent = `${heightTag} Drawing Packs (10)`;
+    heroDrawings.textContent = `${h.shortName} Drawing Packs (10)`;
   }
 
   const navDrawings = document.getElementById('nav-drawings-link');
@@ -601,17 +658,23 @@ function syncHeightChrome(heightTag) {
 
   // Metrics band
   const mHeight = document.getElementById('metric-height');
+  const mHeightLabel = document.getElementById('metric-height-label');
   const mCeiling = document.getElementById('metric-ceiling');
   const mCler = document.getElementById('metric-clerestory');
+  const mGia = document.getElementById('metric-gia');
+  const mGiaLabel = document.getElementById('metric-gia-label');
   if (mHeight) mHeight.textContent = `${h.maxH} / ${h.rearH} mm`;
+  if (mHeightLabel) mHeightLabel.innerHTML = `8000 × ${h.extD} mm · Roofline (<code>4.0°</code>)`;
   if (mCeiling) mCeiling.textContent = `${h.clearFront} → ${h.clearRear} mm`;
   if (mCler) mCler.textContent = `${h.clerH} mm · ${h.glazingM2}`;
+  if (mGia) mGia.textContent = h.giaLabel;
+  if (mGiaLabel) mGiaLabel.textContent = h.giaSub;
 
   // Gallery eyebrow & tab label + 6 matched renders
   const gEyebrow = document.getElementById('gallery-eyebrow');
   if (gEyebrow) gEyebrow.textContent = `Matched Architectural Render Plates · ${h.label}`;
   const gTab = document.getElementById('gallery-tab-active');
-  if (gTab) gTab.textContent = `${h.tag} Renders (6)`;
+  if (gTab) gTab.textContent = `${h.shortName} Renders (6)`;
 
   for (const trigger of document.querySelectorAll('[data-variant-render]')) {
     const file = trigger.dataset.variantRender;
@@ -624,7 +687,7 @@ function syncHeightChrome(heightTag) {
     if (img) img.src = src;
   }
 
-  updateInteriorLights(h.dz);
+  updateInteriorLights(h.dz, h.dy);
 }
 
 // =============================================================================
@@ -734,7 +797,8 @@ for (const btn of document.querySelectorAll('[data-height-option]')) {
   btn.addEventListener('click', () => {
     const nextH = btn.dataset.heightOption;
     if (nextH !== currentHeight) {
-      loadModel(nextH, currentVariant, false, currentMode === 'inside');
+      const sameDepth = HEIGHT_CONFIGS[nextH].extD === HEIGHT_CONFIGS[currentHeight].extD;
+      loadModel(nextH, currentVariant, false, currentMode === 'inside' && sameDepth);
     }
   });
 }
