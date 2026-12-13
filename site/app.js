@@ -20,8 +20,8 @@ const HEIGHT_CONFIGS = {
     friezeH: 41,
     glazingM2: '9.81 m²',
     dz: 0.0,
-    shellMeta: '26 BIM Layers · 933 Components',
-    furnishedMeta: '36 BIM Layers · 1,063 Components',
+    shellMeta: '27 BIM Layers · 947 Components (incl. 1.76 m UK Scale Figure)',
+    furnishedMeta: '37 BIM Layers · 1,077 Components (incl. 1.76 m UK Scale Figure)',
     heroCaption: '8000 × 4000 × 3000 mm external envelope with 1000 mm boundary setbacks, 220 mm fascia, and 300 mm clerestories.',
   },
   '3.5m': {
@@ -36,8 +36,8 @@ const HEIGHT_CONFIGS = {
     friezeH: 129,
     glazingM2: '11.61 m²',
     dz: 0.5,
-    shellMeta: '26 BIM Layers · 972 Components',
-    furnishedMeta: '36 BIM Layers · 1,102 Components',
+    shellMeta: '27 BIM Layers · 986 Components (incl. 1.76 m UK Scale Figure)',
+    furnishedMeta: '37 BIM Layers · 1,116 Components (incl. 1.76 m UK Scale Figure)',
     heroCaption: '8000 × 4000 × 3500 mm Mid-Loft envelope with 3.01 m clear front ceiling, 220 mm cedar transom, and 600 mm clerestories.',
   },
   '4.0m': {
@@ -52,8 +52,8 @@ const HEIGHT_CONFIGS = {
     friezeH: 219,
     glazingM2: '13.71 m²',
     dz: 1.0,
-    shellMeta: '26 BIM Layers · 975 Components',
-    furnishedMeta: '36 BIM Layers · 1,105 Components',
+    shellMeta: '27 BIM Layers · 989 Components (incl. 1.76 m UK Scale Figure)',
+    furnishedMeta: '37 BIM Layers · 1,119 Components (incl. 1.76 m UK Scale Figure)',
     heroCaption: '8000 × 4000 × 4000 mm Studio Loft envelope with 3.51 m clear front ceiling, 280 mm cedar transom, and 950 mm studio clerestories.',
   },
 };
@@ -252,6 +252,7 @@ const subcaptionEl = document.getElementById('viewer-subcaption');
 const hudBadge = document.getElementById('hud-mode-badge');
 const hudHint = document.getElementById('hud-hint');
 const toggleRoofBtn = document.getElementById('toggle-roof');
+const togglePersonBtn = document.getElementById('toggle-person');
 const resetCameraBtn = document.getElementById('reset-camera');
 const downloadGlb = document.getElementById('download-glb');
 
@@ -340,8 +341,10 @@ let currentVariant = initialVariant;
 let currentMode = 'outside';
 let currentPreset = null;
 let roofHidden = false;
+let personHidden = false;
 let activeRoot = null;
 let activeRoofNodes = [];
+let activePersonNodes = [];
 let loadSeq = 0;
 
 const fp = {
@@ -360,6 +363,10 @@ function isRoofNodeName(name) {
   return name.startsWith('Roof_') || name.startsWith('Kingspan_') || name.startsWith('PartB_LD2_');
 }
 
+function isPersonNodeName(name) {
+  return name.startsWith('ScalePerson_');
+}
+
 function getPresetsFor(variant, mode) {
   if (mode === 'inside') return PRESETS.inside[variant];
   return PRESETS[mode].common;
@@ -372,6 +379,17 @@ function setRoofHidden(hidden) {
   }
   toggleRoofBtn.setAttribute('aria-pressed', String(hidden));
   toggleRoofBtn.textContent = hidden ? 'Show Roof' : 'Hide Roof';
+}
+
+function setPersonHidden(hidden) {
+  personHidden = hidden;
+  for (const node of activePersonNodes) {
+    node.visible = !hidden;
+  }
+  if (togglePersonBtn) {
+    togglePersonBtn.setAttribute('aria-pressed', String(hidden));
+    togglePersonBtn.textContent = hidden ? 'Show Person (1.76m)' : 'Hide Person (1.76m)';
+  }
 }
 
 function syncFirstPersonAnglesFromLookAt(eyePos, targetPos) {
@@ -614,9 +632,13 @@ function syncHeightChrome(heightTag) {
 // =============================================================================
 function prepareModel(gltfScene) {
   const roofNodes = [];
+  const personNodes = [];
   gltfScene.traverse((obj) => {
     if (obj.name && isRoofNodeName(obj.name)) {
       roofNodes.push(obj);
+    }
+    if (obj.name && isPersonNodeName(obj.name)) {
+      personNodes.push(obj);
     }
     if (obj.isMesh && obj.geometry) {
       const mat = obj.material;
@@ -625,8 +647,9 @@ function prepareModel(gltfScene) {
         mat.side = THREE.DoubleSide;
       }
       const isGlass = mat && mat.transparent && mat.opacity < 0.7;
+      const isPerson = isPersonNodeName(obj.name || '') || isPersonNodeName(obj.parent?.name || '');
       const vertCount = obj.geometry.attributes?.position?.count || 0;
-      if (!isGlass && vertCount <= 120) {
+      if (!isGlass && !isPerson && vertCount <= 120) {
         const edges = new THREE.EdgesGeometry(obj.geometry, 32);
         const line = new THREE.LineSegments(edges, edgeMat);
         line.raycast = () => {};
@@ -634,7 +657,7 @@ function prepareModel(gltfScene) {
       }
     }
   });
-  return { root: gltfScene, roofNodes };
+  return { root: gltfScene, roofNodes, personNodes };
 }
 
 async function loadModel(heightTag, variant, isInitial = false, preserveCamera = false) {
@@ -682,8 +705,10 @@ async function loadModel(heightTag, variant, isInitial = false, preserveCamera =
 
   activeRoot = entry.root;
   activeRoofNodes = entry.roofNodes;
+  activePersonNodes = entry.personNodes;
   activeRoot.visible = true;
   setRoofHidden(roofHidden);
+  setPersonHidden(personHidden);
 
   renderPresetButtons(false);
   const presets = getPresetsFor(currentVariant, currentMode);
@@ -733,6 +758,12 @@ for (const btn of document.querySelectorAll('[data-view-mode]')) {
 toggleRoofBtn.addEventListener('click', () => {
   setRoofHidden(!roofHidden);
 });
+
+if (togglePersonBtn) {
+  togglePersonBtn.addEventListener('click', () => {
+    setPersonHidden(!personHidden);
+  });
+}
 
 resetCameraBtn.addEventListener('click', () => {
   if (currentPreset) goToPreset(currentPreset, false);

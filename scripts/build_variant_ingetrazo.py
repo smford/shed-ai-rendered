@@ -613,8 +613,142 @@ def build_variant(tag="3.0m", furnished=False):
     ]:
         add_box(spos, ssize, sname, c_skirt, L_SKIRT)
 
+    # ==========================================================================
+    # INTERNAL ARCHITECTURAL SCALE FIGURE: AVERAGE UK ADULT MALE (1755 mm / 5'9")
+    # Standing on Finished Floor Level (Z = 0.231 m -> Crown Z = 1.986 m)
+    # Placed in clear central circulation (X=2.55, Y=1.25) — zero clashes in both Shell & Furnished
+    # ==========================================================================
+    L_PERSON = ensure_layer("37_Scale_Figure_UK_Male_1755mm")
+
+    def add_scale_person(cx=2.550, cy=1.250, z0=Z_FFL, yaw_deg=-125.0):
+        rad = math.radians(yaw_deg)
+        cos_a, sin_a = math.cos(rad), math.sin(rad)
+
+        def wxy(lx, ly):
+            return (cx + lx * cos_a - ly * sin_a, cy + lx * sin_a + ly * cos_a)
+
+        def oval_pts(lx0, ly0, rx, ry, segs=20, extra_rot=0.0):
+            pts = []
+            ce, se = math.cos(extra_rot), math.sin(extra_rot)
+            for i in range(segs):
+                a = 2.0 * math.pi * i / segs
+                px, py = rx * math.cos(a), ry * math.sin(a)
+                pts.append(wxy(lx0 + px * ce - py * se, ly0 + px * se + py * ce))
+            return pts
+
+        c_shoe = (0.17, 0.18, 0.20, 1.0)
+        c_pant = (0.21, 0.26, 0.34, 1.0)
+        c_belt = (0.26, 0.17, 0.11, 1.0)
+        c_shrt = (0.26, 0.43, 0.56, 1.0)
+        c_skin = (0.85, 0.71, 0.59, 1.0)
+        c_hair = (0.22, 0.18, 0.15, 1.0)
+
+        # Shoes (0.000 .. 0.072 m) with natural slight toe-out
+        for side, sgn in [("L", -1.0), ("R", 1.0)]:
+            g = extrude(oval_pts(sgn * 0.105, 0.038, 0.049, 0.135, segs=18, extra_rot=sgn * math.radians(-8.0)),
+                        z0, z0 + 0.068, name=f"ScalePerson_Shoe_{side}", color=c_shoe)
+            g.layer = L_PERSON
+
+        # Tapered Legs (0.065 .. 0.835 m)
+        leg_prof = [
+            (0.044, 0.065), (0.045, 0.140), (0.056, 0.310),
+            (0.053, 0.480), (0.072, 0.660), (0.082, 0.835),
+        ]
+        for side, sgn in [("L", -1.0), ("R", 1.0)]:
+            wx, wy = wxy(sgn * 0.100, 0.000)
+            g = revolve(leg_prof, name=f"ScalePerson_Leg_{side}", color=c_pant, segments=18)
+            move_group(g, wx, wy, z0)
+            g.layer = L_PERSON
+
+        # Smooth lofted elliptical mesh helper (for natural anatomical torso & shoulders)
+        def add_loft(sections, name, color, segs=22):
+            # sections: list of (z_off, lx0, ly0, rx, ry)
+            m = Mesh()
+            rings = []
+            for z_off, lx0, ly0, rx, ry in sections:
+                ring = [QVector3D(px, py, z0 + z_off) for px, py in oval_pts(lx0, ly0, rx, ry, segs=segs)]
+                rings.append(ring)
+            # Bottom cap
+            m.add_face(list(reversed(rings[0])))
+            # Side quads
+            for ri in range(len(rings) - 1):
+                r0, r1 = rings[ri], rings[ri + 1]
+                for i in range(segs):
+                    j = (i + 1) % segs
+                    m.add_face([r0[i], r0[j], r1[j], r1[i]])
+            # Top cap
+            m.add_face(rings[-1])
+            g = Group(m, name=name)
+            g.material = {"color": color[:3], "opacity": 1.0}
+            g.layer = L_PERSON
+            groups.append(g)
+            return g
+
+        # Pelvis / Hips (0.800 .. 0.938 m) + Belt (0.935 .. 0.968 m)
+        add_loft([
+            (0.800, 0.0, 0.0, 0.165, 0.098),
+            (0.865, 0.0, 0.0, 0.175, 0.106),
+            (0.938, 0.0, 0.0, 0.166, 0.103),
+        ], "ScalePerson_Pelvis", c_pant)
+        add_loft([
+            (0.935, 0.0, 0.0, 0.169, 0.105),
+            (0.968, 0.0, 0.0, 0.168, 0.104),
+        ], "ScalePerson_Belt", c_belt)
+
+        # Smoothly Sculpted Torso -> Chest -> Sloped Shoulders -> Collar (0.965 .. 1.468 m)
+        add_loft([
+            (0.965, 0.0, 0.0, 0.165, 0.103),
+            (1.090, 0.0, 0.0, 0.162, 0.104),
+            (1.240, 0.0, 0.0, 0.188, 0.118),
+            (1.375, 0.0, 0.0, 0.214, 0.108),
+            (1.422, 0.0, 0.0, 0.178, 0.094),
+            (1.452, 0.0, 0.0, 0.095, 0.072),
+            (1.468, 0.0, 0.0, 0.068, 0.064),
+        ], "ScalePerson_Torso", c_shrt)
+
+        # Arms & Hands hanging naturally with rounded shoulder caps (0.785 .. 1.425 m)
+        arm_prof = [
+            (0.036, 0.945), (0.041, 1.080), (0.046, 1.240),
+            (0.054, 1.365), (0.050, 1.400), (0.034, 1.418), (0.012, 1.425),
+        ]
+        hand_prof = [
+            (0.014, 0.785), (0.032, 0.825), (0.035, 0.895), (0.033, 0.950),
+        ]
+        for side, sgn in [("L", -1.0), ("R", 1.0)]:
+            wx, wy = wxy(sgn * 0.212, 0.004)
+            ga = revolve(arm_prof, name=f"ScalePerson_Arm_{side}", color=c_shrt, segments=16)
+            move_group(ga, wx, wy, z0)
+            ga.layer = L_PERSON
+            gh = revolve(hand_prof, name=f"ScalePerson_Hand_{side}", color=c_skin, segments=14)
+            move_group(gh, wx, wy, z0)
+            gh.layer = L_PERSON
+
+        # Neck (1.435 .. 1.530 m)
+        g_nk = revolve([(0.056, 1.435), (0.051, 1.530)], name="ScalePerson_Neck", color=c_skin, segments=16)
+        move_group(g_nk, cx, cy, z0)
+        g_nk.layer = L_PERSON
+
+        # Head (1.522 .. 1.748 m) + Hair Cap peaking at EXACT 1.755 m (1755 mm UK male average)
+        head_prof = [
+            (0.025, 1.522), (0.062, 1.545), (0.078, 1.585),
+            (0.087, 1.635), (0.085, 1.690), (0.068, 1.730), (0.030, 1.748),
+        ]
+        g_hd = revolve(head_prof, name="ScalePerson_Head", color=c_skin, segments=20)
+        move_group(g_hd, cx, cy, z0)
+        g_hd.layer = L_PERSON
+
+        hair_prof = [
+            (0.086, 1.675), (0.089, 1.705), (0.078, 1.735), (0.045, 1.752), (0.012, 1.755),
+        ]
+        hx, hy = wxy(0.0, -0.008)
+        g_hr = revolve(hair_prof, name="ScalePerson_Hair", color=c_hair, segments=18)
+        move_group(g_hr, hx, hy, z0)
+        g_hr.layer = L_PERSON
+
+    add_scale_person(cx=2.550, cy=1.250, z0=Z_FFL, yaw_deg=-125.0)
+
     if not furnished:
-        print(f"Built UNFURNISHED {tag} shell ({len(groups)} groups, 838mm bathroom pocket door).")
+        print(f"Built UNFURNISHED {tag} shell ({len(groups)} groups, 838mm bathroom pocket door, 1755mm UK scale figure).")
         return
 
     # ==========================================================================
