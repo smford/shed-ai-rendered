@@ -364,6 +364,7 @@ def render_header(
     nav_links = [
         (f"{root_rel}index.html" + (f"?height={active_height}" if active_height in HEIGHT_VARIANTS else ""), "3D Walkthrough", active_nav == "3d"),
         (compare_href, "Compare All 5", active_nav == "compare"),
+        (f"{root_rel}site-fit/index.html", "Site Fit (Parcel)", active_nav == "site-fit"),
         (f"{root_rel}drawings/index.html", "Drawing Packs (10)", active_nav == "drawings"),
     ]
     nav_html = "\n        ".join(
@@ -420,6 +421,7 @@ def render_footer(root_rel: str, subtitle: str) -> str:
       <p style="margin:0;">
         <a href="{esc(root_rel)}index.html">← 3D BIM Showcase</a> ·
         <a href="{esc(root_rel)}compare/index.html">Compare All 5</a> ·
+        <a href="{esc(root_rel)}site-fit/index.html">Site Fit (Parcel)</a> ·
         <a href="{esc(root_rel)}drawings/index.html">Drawing Packs Hub</a> ·
         <a href="https://github.com/smford/shed-ai-rendered/blob/main/DRAWINGS_PROMPT.md" target="_blank" rel="noopener">DRAWINGS_PROMPT.md</a>
       </p>
