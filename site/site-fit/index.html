@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Site Placement Options on Parcel 36461505 — UK Garden Outbuilding</title>
-  <meta name="description" content="3D architectural site renders and dimensioned parcel plans comparing Options A, B, C1, and C2 on the actual 563.4 m² Southend-on-Sea land parcel (HMLR INSPIRE 36461505).">
+  <title>Site Placement &amp; Hand Setting-Out on Parcel 36461505 — UK Garden Outbuilding</title>
+  <meta name="description" content="3D site renders and hand tape-measure setting-out plans from property corner posts V9 and V10 comparing Options A, B, C1, and C2 on Southend-on-Sea Parcel 36461505.">
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="../drawings/drawings.css">
   <style>
@@ -12,6 +12,43 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.25rem;
+    }
+    .mini-tape-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      margin-top: 0.2rem;
+    }
+    .mini-tape-table th,
+    .mini-tape-table td {
+      padding: 0.32rem 0.42rem;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .mini-tape-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .tape-howto {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #1d4ed8;
+      border-radius: var(--radius);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+    }
+    .tape-howto h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1rem;
+      color: #1e3a8a;
+    }
+    .tape-howto ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: 0.25rem;
     }
     @media (max-width: 900px) {
       .site-grid-2 {
@@ -28,7 +65,7 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <div>
             <p class="brand-title">UK Garden Outbuilding</p>
-            <p class="brand-sub">Real Site Placement Study · HMLR Parcel 36461505 (Southend-on-Sea)</p>
+            <p class="brand-sub">Real Site Placement &amp; Hand Setting-Out · Parcel 36461505 (Southend-on-Sea)</p>
           </div>
         </a>
       </div>
@@ -61,15 +98,15 @@
           <span aria-hidden="true">/</span>
           <span>Site Fit (Parcel 36461505)</span>
         </nav>
-        <p class="eyebrow">Real Land Parcel Feasibility Study · HMLR INSPIRE 36461505 · Southend-on-Sea City Council</p>
-        <h1>Parcel Placement Options: Visualizing the 9.63 m West Boundary</h1>
+        <p class="eyebrow">Real Land Parcel Feasibility &amp; Hand Setting-Out · HMLR INSPIRE 36461505 · Southend-on-Sea</p>
+        <h1>Parcel Placement Options &amp; Tape-Measure Setting-Out</h1>
         <p class="lead">
-          Modelled directly from <code>data_files/uk_parcel_36461505.dxf</code> (<code>563.37 m²</code> plot, True North up, existing house <code>~29.8 m</code> East). Because the leftmost (West) fence <code>V9–V10</code> measures <strong><code>9.63 m</code></strong> and is skewed <code>8.8°</code> to the side fences, compare all <strong>4 placement options</strong> below (shown with the <code>3.5 m</code> high, <code>4.5 m</code> deep workshop &amp; <code>1.80 m</code> boundary fences).
+          Modelled directly from <code>data_files/uk_parcel_36461505.dxf</code> (<code>563.37 m²</code> plot, True North up, existing house <code>~29.8 m</code> East). Every option below includes exact <strong>hand tape-measure distances from your two rear corner fence posts (<code>V9</code> NW &amp; <code>V10</code> SW)</strong> so you can walk out with a tape measure and peg the footprint straight onto the lawn.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#closeup-3d">Compare Close-Up Setbacks</a>
+          <a class="btn btn-primary" href="#scaled-plans">Hand Tape-Measure Plans</a>
+          <a class="btn btn-secondary" href="#closeup-3d">Close-Up 3D Setbacks</a>
           <a class="btn btn-secondary" href="#garden-views">Garden Perspectives</a>
-          <a class="btn btn-secondary" href="#scaled-plans">Dimensioned Plans</a>
           <a class="btn btn-secondary" href="#placement-matrix">Clearance Matrix</a>
         </div>
       </div>
@@ -96,93 +133,123 @@
       </div>
     </section>
 
-    <section id="aerial-3d" class="section">
+    <section id="scaled-plans" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">01 · Full-Plot 3D Aerial Context (Click Any Image to Zoom Full-Screen)</p>
-            <h2>Full Southend-on-Sea Garden &amp; Existing House Context</h2>
+            <p class="eyebrow">01 · Easy Hand Tape-Measure Setting-Out Plans (Click Any Plan to Zoom Full-Screen)</p>
+            <h2>Peg Out Any Option Using Your Two Back Corner Fence Posts (V9 &amp; V10)</h2>
           </div>
         </div>
+
+        <div class="tape-howto">
+          <h3>How to Measure Out Any Option by Hand in 5 Minutes (1 Tape Measure + 4 Garden Pegs)</h3>
+          <ol>
+            <li><strong>North Side (from Corner Post <code>V9</code> — back-right post when standing in the garden looking at the West fence):</strong> Hook your tape on <code>V9</code>, walk East along the North fence to the two blue <em>Along Fence</em> marks, then measure <code>90°</code> straight into the lawn by the <em>Inward</em> distance to place pegs <strong><code>RN</code></strong> and <strong><code>FN</code></strong>.</li>
+            <li><strong>South Side (from Corner Post <code>V10</code> — back-left post):</strong> Hook your tape on <code>V10</code>, walk East along the South fence to the two blue <em>Along Fence</em> marks, then measure <code>90°</code> inward to place pegs <strong><code>RS</code></strong> and <strong><code>FS</code></strong>.</li>
+            <li><strong>Double-Check Accuracy:</strong> Pull the tape straight from post <code>V9 → RN</code> and post <code>V10 → RS</code> to match the purple <em>Direct Tape</em> numbers, then check that both workshop diagonals (<code>RS↔FN</code> and <code>RN↔FS</code>) match the exact <strong>Diag Check</strong> (<code>9.18 m</code> for <code>8.0×4.5 m</code>, <code>8.75 m</code> for <code>7.5×4.5 m</code>).</li>
+          </ol>
+        </div>
+
         <div class="site-grid-2">
           <article class="compare-card">
             <div class="compare-card-head">
               <h3>Option A — 8.0 × 4.5 m · Aligned with Garden Fences</h3>
-              <span class="compare-badge is-sweet">Recommended 8 m Fit</span>
+              <span class="compare-badge is-sweet">Diag Check 9.18 m</span>
             </div>
-            <button type="button" class="image-trigger" data-sheet-open
-              data-sheet-title="Option A: 8.0 × 4.5 m · Aligned with Garden Fences — Full Parcel 3D Aerial View"
-              data-sheet-svg="./renders/option_a_01_aerial.png" data-sheet-pdf="">
-              <img src="./renders/option_a_01_aerial.png" alt="Option A full Southend-on-Sea parcel 3D aerial view" width="1600" height="900">
+            <button type="button" class="image-trigger svg-elev-trigger" data-sheet-open
+              data-sheet-title="Option A — Hand Tape-Measure Setting-Out Plan (Parcel 36461505)"
+              data-sheet-svg="./renders/option_a_plan.svg" data-sheet-pdf="">
+              <img src="./renders/option_a_plan.svg" alt="Option A hand tape-measure setting-out plan" style="aspect-ratio:1360/700;" loading="lazy">
             </button>
             <div class="compare-card-body">
-              <dl class="compare-specs-mini">
-                <div><dt>North / South Gaps</dt><dd>811 / 810 mm</dd></div>
-                <div><dt>West Rear / Gutter</dt><dd>1009–2237 mm (900 mm)</dd></div>
-                <div><dt>Clear Lawn to House</dt><dd>23.89 m</dd></div>
-                <div><dt>Front Solar Aspect</dt><dd>105.5° ESE (Morning Sun)</dd></div>
-              </dl>
-              <p class="pack-summary">Sits square to the North &amp; South garden lines facing 105.5° ESE. Side alleys are ~830 mm (comfortable walk/maintenance width; Euroclass A1 steel satisfies Part B &lt;1.0 m rule), with a tapered ≥1.0 m–2.2 m hidden maintenance/storage wedge behind the rear wall.</p>
+              <table class="mini-tape-table" aria-label="Hand tape-measure coordinates for Option A">
+                <thead>
+                  <tr><th>Corner</th><th>From Post</th><th>Along Fence</th><th>Inward 90°</th><th>Direct Tape</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>RN</strong></td><td>V9 (NW)</td><td><code>2.35 m</code></td><td><code>0.81 m</code></td><td><code>2.49 m</code></td></tr>
+                  <tr><td><strong>FN</strong></td><td>V9 (NW)</td><td><code>6.85 m</code></td><td><code>0.96 m</code></td><td><code>6.92 m</code></td></tr>
+                  <tr><td><strong>RS</strong></td><td>V10 (SW)</td><td><code>0.87 m</code></td><td><code>0.81 m</code></td><td><code>1.19 m</code></td></tr>
+                  <tr><td><strong>FS</strong></td><td>V10 (SW)</td><td><code>5.37 m</code></td><td><code>0.96 m</code></td><td><code>5.46 m</code></td></tr>
+                </tbody>
+              </table>
+              <p class="pack-summary" style="margin-top:0.25rem;">Final squaring check: opposite peg diagonals <code>RS↔FN</code> &amp; <code>RN↔FS</code> must both measure <strong><code>9.18 m</code></strong>. Click diagram above to zoom full-screen.</p>
             </div>
           </article>
           <article class="compare-card">
             <div class="compare-card-head">
               <h3>Option B — 8.0 × 4.5 m · Parallel to Leftmost Fence</h3>
-              <span class="compare-badge is-bc-warn">Tighter Side Pinch</span>
+              <span class="compare-badge is-bc-warn">Diag Check 9.18 m</span>
             </div>
-            <button type="button" class="image-trigger" data-sheet-open
-              data-sheet-title="Option B: 8.0 × 4.5 m · Parallel to Leftmost Fence — Full Parcel 3D Aerial View"
-              data-sheet-svg="./renders/option_b_01_aerial.png" data-sheet-pdf="">
-              <img src="./renders/option_b_01_aerial.png" alt="Option B full Southend-on-Sea parcel 3D aerial view" width="1600" height="900">
+            <button type="button" class="image-trigger svg-elev-trigger" data-sheet-open
+              data-sheet-title="Option B — Hand Tape-Measure Setting-Out Plan (Parcel 36461505)"
+              data-sheet-svg="./renders/option_b_plan.svg" data-sheet-pdf="">
+              <img src="./renders/option_b_plan.svg" alt="Option B hand tape-measure setting-out plan" style="aspect-ratio:1360/700;" loading="lazy">
             </button>
             <div class="compare-card-body">
-              <dl class="compare-specs-mini">
-                <div><dt>North / South Gaps</dt><dd>566 / 570 mm</dd></div>
-                <div><dt>West Rear / Gutter</dt><dd>1000–1000 mm (890 mm)</dd></div>
-                <div><dt>Clear Lawn to House</dt><dd>24.47 m</dd></div>
-                <div><dt>Front Solar Aspect</dt><dd>96.7° ESE (Morning Sun)</dd></div>
-              </dl>
-              <p class="pack-summary">Hugs the leftmost (West) fence evenly at 1.00 m (890 mm from gutter), but because V9–V10 is skewed 8.8° to the garden fences, the North-Front and South-Rear corners pinch down to ~568 mm (tight for erecting scaffolding/cladding) and the facade looks slightly angled across the lawn.</p>
+              <table class="mini-tape-table" aria-label="Hand tape-measure coordinates for Option B">
+                <thead>
+                  <tr><th>Corner</th><th>From Post</th><th>Along Fence</th><th>Inward 90°</th><th>Direct Tape</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>RN</strong></td><td>V9 (NW)</td><td><code>1.14 m</code></td><td><code>1.11 m</code></td><td><code>1.59 m</code></td></tr>
+                  <tr><td><strong>FN</strong></td><td>V9 (NW)</td><td><code>5.61 m</code></td><td><code>0.57 m</code></td><td><code>5.64 m</code></td></tr>
+                  <tr><td><strong>RS</strong></td><td>V10 (SW)</td><td><code>0.91 m</code></td><td><code>0.57 m</code></td><td><code>1.07 m</code></td></tr>
+                  <tr><td><strong>FS</strong></td><td>V10 (SW)</td><td><code>5.33 m</code></td><td><code>1.41 m</code></td><td><code>5.51 m</code></td></tr>
+                </tbody>
+              </table>
+              <p class="pack-summary" style="margin-top:0.25rem;">Final squaring check: opposite peg diagonals <code>RS↔FN</code> &amp; <code>RN↔FS</code> must both measure <strong><code>9.18 m</code></strong>. Click diagram above to zoom full-screen.</p>
             </div>
           </article>
           <article class="compare-card">
             <div class="compare-card-head">
               <h3>Option C1 — 7.5 × 4.5 m · Slightly Narrower (≥1.0 m All Sides)</h3>
-              <span class="compare-badge is-sweet">≥1.0 m All 3 Sides</span>
+              <span class="compare-badge is-sweet">Diag Check 8.75 m</span>
             </div>
-            <button type="button" class="image-trigger" data-sheet-open
-              data-sheet-title="Option C1: 7.5 × 4.5 m · Slightly Narrower (≥1.0 m All Sides) — Full Parcel 3D Aerial View"
-              data-sheet-svg="./renders/option_c1_01_aerial.png" data-sheet-pdf="">
-              <img src="./renders/option_c1_01_aerial.png" alt="Option C1 full Southend-on-Sea parcel 3D aerial view" width="1600" height="900">
+            <button type="button" class="image-trigger svg-elev-trigger" data-sheet-open
+              data-sheet-title="Option C1 — Hand Tape-Measure Setting-Out Plan (Parcel 36461505)"
+              data-sheet-svg="./renders/option_c1_plan.svg" data-sheet-pdf="">
+              <img src="./renders/option_c1_plan.svg" alt="Option C1 hand tape-measure setting-out plan" style="aspect-ratio:1360/700;" loading="lazy">
             </button>
             <div class="compare-card-body">
-              <dl class="compare-specs-mini">
-                <div><dt>North / South Gaps</dt><dd>1059 / 1058 mm</dd></div>
-                <div><dt>West Rear / Gutter</dt><dd>1008–2159 mm (899 mm)</dd></div>
-                <div><dt>Clear Lawn to House</dt><dd>23.93 m</dd></div>
-                <div><dt>Front Solar Aspect</dt><dd>105.5° ESE (Morning Sun)</dd></div>
-              </dl>
-              <p class="pack-summary">Trimming width by 500 mm (from 8.0 m to 7.5 m) lets the workshop sit right at the bottom of the garden, completely square to the fences, with &gt;1.05 m generous clearance on North, South, AND West boundaries (27.70 m² GIA at 4.5 m depth, or 31.19 m² at 5.0 m depth).</p>
+              <table class="mini-tape-table" aria-label="Hand tape-measure coordinates for Option C1">
+                <thead>
+                  <tr><th>Corner</th><th>From Post</th><th>Along Fence</th><th>Inward 90°</th><th>Direct Tape</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>RN</strong></td><td>V9 (NW)</td><td><code>2.30 m</code></td><td><code>1.06 m</code></td><td><code>2.53 m</code></td></tr>
+                  <tr><td><strong>FN</strong></td><td>V9 (NW)</td><td><code>6.80 m</code></td><td><code>1.21 m</code></td><td><code>6.91 m</code></td></tr>
+                  <tr><td><strong>RS</strong></td><td>V10 (SW)</td><td><code>0.82 m</code></td><td><code>1.06 m</code></td><td><code>1.34 m</code></td></tr>
+                  <tr><td><strong>FS</strong></td><td>V10 (SW)</td><td><code>5.32 m</code></td><td><code>1.21 m</code></td><td><code>5.46 m</code></td></tr>
+                </tbody>
+              </table>
+              <p class="pack-summary" style="margin-top:0.25rem;">Final squaring check: opposite peg diagonals <code>RS↔FN</code> &amp; <code>RN↔FS</code> must both measure <strong><code>8.75 m</code></strong>. Click diagram above to zoom full-screen.</p>
             </div>
           </article>
           <article class="compare-card">
             <div class="compare-card-head">
               <h3>Option C2 — 8.0 × 4.5 m · Shifted 6.7 m Forward (≥1.0 m All Sides)</h3>
-              <span class="compare-badge">Full 8 m + ≥1.0 m</span>
+              <span class="compare-badge">Diag Check 9.18 m</span>
             </div>
-            <button type="button" class="image-trigger" data-sheet-open
-              data-sheet-title="Option C2: 8.0 × 4.5 m · Shifted 6.7 m Forward (≥1.0 m All Sides) — Full Parcel 3D Aerial View"
-              data-sheet-svg="./renders/option_c2_01_aerial.png" data-sheet-pdf="">
-              <img src="./renders/option_c2_01_aerial.png" alt="Option C2 full Southend-on-Sea parcel 3D aerial view" width="1600" height="900">
+            <button type="button" class="image-trigger svg-elev-trigger" data-sheet-open
+              data-sheet-title="Option C2 — Hand Tape-Measure Setting-Out Plan (Parcel 36461505)"
+              data-sheet-svg="./renders/option_c2_plan.svg" data-sheet-pdf="">
+              <img src="./renders/option_c2_plan.svg" alt="Option C2 hand tape-measure setting-out plan" style="aspect-ratio:1360/700;" loading="lazy">
             </button>
             <div class="compare-card-body">
-              <dl class="compare-specs-mini">
-                <div><dt>North / South Gaps</dt><dd>1001 / 1000 mm</dd></div>
-                <div><dt>West Rear / Gutter</dt><dd>6602–7830 mm (6493 mm)</dd></div>
-                <div><dt>Clear Lawn to House</dt><dd>18.28 m</dd></div>
-                <div><dt>Front Solar Aspect</dt><dd>105.5° ESE (Morning Sun)</dd></div>
-              </dl>
-              <p class="pack-summary">Pulling the full 8.0 × 4.5 m building ~6.7 m East into the slightly wider part of the garden achieves ≥1.00 m clearance on both North &amp; South fences while creating a ~64 m² screened rear utility/compost/shed yard behind the workshop and retaining ~18 m of open lawn in front.</p>
+              <table class="mini-tape-table" aria-label="Hand tape-measure coordinates for Option C2">
+                <thead>
+                  <tr><th>Corner</th><th>From Post</th><th>Along Fence</th><th>Inward 90°</th><th>Direct Tape</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>RN</strong></td><td>V9 (NW)</td><td><code>8.01 m</code></td><td><code>1.00 m</code></td><td><code>8.07 m</code></td></tr>
+                  <tr><td><strong>FN</strong></td><td>V9 (NW)</td><td><code>12.51 m</code></td><td><code>1.15 m</code></td><td><code>12.56 m</code></td></tr>
+                  <tr><td><strong>RS</strong></td><td>V10 (SW)</td><td><code>6.53 m</code></td><td><code>1.00 m</code></td><td><code>6.61 m</code></td></tr>
+                  <tr><td><strong>FS</strong></td><td>V10 (SW)</td><td><code>11.03 m</code></td><td><code>1.15 m</code></td><td><code>11.09 m</code></td></tr>
+                </tbody>
+              </table>
+              <p class="pack-summary" style="margin-top:0.25rem;">Final squaring check: opposite peg diagonals <code>RS↔FN</code> &amp; <code>RN↔FS</code> must both measure <strong><code>9.18 m</code></strong>. Click diagram above to zoom full-screen.</p>
             </div>
           </article>
         </div>
@@ -327,69 +394,93 @@
       </div>
     </section>
 
-    <section id="scaled-plans" class="section section-alt">
+    <section id="aerial-3d" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">04 · True-Scale Vector Architectural Site Plans (Click to Zoom)</p>
-            <h2>Exact Millimetre Clearances, 1.0 m Setback Guide &amp; Soakaway Siting</h2>
+            <p class="eyebrow">04 · Full-Plot 3D Aerial Context (Click Any Image to Zoom Full-Screen)</p>
+            <h2>Full Southend-on-Sea Garden &amp; Existing House Context</h2>
           </div>
         </div>
         <div class="site-grid-2">
           <article class="compare-card">
             <div class="compare-card-head">
               <h3>Option A — 8.0 × 4.5 m · Aligned with Garden Fences</h3>
-              <span class="compare-badge is-sweet">Scaled Vector Plan</span>
+              <span class="compare-badge is-sweet">Recommended 8 m Fit</span>
             </div>
-            <button type="button" class="image-trigger svg-elev-trigger" data-sheet-open
-              data-sheet-title="Option A — True-Scale Dimensioned Site Placement Plan (Parcel 36461505)"
-              data-sheet-svg="./renders/option_a_plan.svg" data-sheet-pdf="">
-              <img src="./renders/option_a_plan.svg" alt="Option A dimensioned vector site placement plan" loading="lazy">
+            <button type="button" class="image-trigger" data-sheet-open
+              data-sheet-title="Option A: 8.0 × 4.5 m · Aligned with Garden Fences — Full Parcel 3D Aerial View"
+              data-sheet-svg="./renders/option_a_01_aerial.png" data-sheet-pdf="">
+              <img src="./renders/option_a_01_aerial.png" alt="Option A full Southend-on-Sea parcel 3D aerial view" width="1600" height="900">
             </button>
             <div class="compare-card-body">
-              <p class="pack-summary">Click to zoom full-screen and inspect exact millimetre setback lines against the green <code>1.0 m</code> boundary guide and BRE 365 soakaway zone.</p>
+              <dl class="compare-specs-mini">
+                <div><dt>North / South Gaps</dt><dd>811 / 810 mm</dd></div>
+                <div><dt>West Rear / Gutter</dt><dd>1009–2237 mm (900 mm)</dd></div>
+                <div><dt>Clear Lawn to House</dt><dd>23.89 m</dd></div>
+                <div><dt>Direct Tape (V9→RN / V10→RS)</dt><dd>2.49 m / 1.19 m</dd></div>
+              </dl>
+              <p class="pack-summary">Sits square to the North &amp; South garden lines facing 105.5° ESE. Side alleys are ~830 mm (comfortable walk/maintenance width; Euroclass A1 steel satisfies Part B &lt;1.0 m rule), with a tapered ≥1.0 m–2.2 m hidden maintenance/storage wedge behind the rear wall.</p>
             </div>
           </article>
           <article class="compare-card">
             <div class="compare-card-head">
               <h3>Option B — 8.0 × 4.5 m · Parallel to Leftmost Fence</h3>
-              <span class="compare-badge is-bc-warn">Scaled Vector Plan</span>
+              <span class="compare-badge is-bc-warn">Tighter Side Pinch</span>
             </div>
-            <button type="button" class="image-trigger svg-elev-trigger" data-sheet-open
-              data-sheet-title="Option B — True-Scale Dimensioned Site Placement Plan (Parcel 36461505)"
-              data-sheet-svg="./renders/option_b_plan.svg" data-sheet-pdf="">
-              <img src="./renders/option_b_plan.svg" alt="Option B dimensioned vector site placement plan" loading="lazy">
+            <button type="button" class="image-trigger" data-sheet-open
+              data-sheet-title="Option B: 8.0 × 4.5 m · Parallel to Leftmost Fence — Full Parcel 3D Aerial View"
+              data-sheet-svg="./renders/option_b_01_aerial.png" data-sheet-pdf="">
+              <img src="./renders/option_b_01_aerial.png" alt="Option B full Southend-on-Sea parcel 3D aerial view" width="1600" height="900">
             </button>
             <div class="compare-card-body">
-              <p class="pack-summary">Click to zoom full-screen and inspect exact millimetre setback lines against the green <code>1.0 m</code> boundary guide and BRE 365 soakaway zone.</p>
+              <dl class="compare-specs-mini">
+                <div><dt>North / South Gaps</dt><dd>566 / 570 mm</dd></div>
+                <div><dt>West Rear / Gutter</dt><dd>1000–1000 mm (890 mm)</dd></div>
+                <div><dt>Clear Lawn to House</dt><dd>24.47 m</dd></div>
+                <div><dt>Direct Tape (V9→RN / V10→RS)</dt><dd>1.59 m / 1.07 m</dd></div>
+              </dl>
+              <p class="pack-summary">Hugs the leftmost (West) fence evenly at 1.00 m (890 mm from gutter), but because V9–V10 is skewed 8.8° to the garden fences, the North-Front and South-Rear corners pinch down to ~568 mm (tight for erecting scaffolding/cladding) and the facade looks slightly angled across the lawn.</p>
             </div>
           </article>
           <article class="compare-card">
             <div class="compare-card-head">
               <h3>Option C1 — 7.5 × 4.5 m · Slightly Narrower (≥1.0 m All Sides)</h3>
-              <span class="compare-badge is-sweet">Scaled Vector Plan</span>
+              <span class="compare-badge is-sweet">≥1.0 m All 3 Sides</span>
             </div>
-            <button type="button" class="image-trigger svg-elev-trigger" data-sheet-open
-              data-sheet-title="Option C1 — True-Scale Dimensioned Site Placement Plan (Parcel 36461505)"
-              data-sheet-svg="./renders/option_c1_plan.svg" data-sheet-pdf="">
-              <img src="./renders/option_c1_plan.svg" alt="Option C1 dimensioned vector site placement plan" loading="lazy">
+            <button type="button" class="image-trigger" data-sheet-open
+              data-sheet-title="Option C1: 7.5 × 4.5 m · Slightly Narrower (≥1.0 m All Sides) — Full Parcel 3D Aerial View"
+              data-sheet-svg="./renders/option_c1_01_aerial.png" data-sheet-pdf="">
+              <img src="./renders/option_c1_01_aerial.png" alt="Option C1 full Southend-on-Sea parcel 3D aerial view" width="1600" height="900">
             </button>
             <div class="compare-card-body">
-              <p class="pack-summary">Click to zoom full-screen and inspect exact millimetre setback lines against the green <code>1.0 m</code> boundary guide and BRE 365 soakaway zone.</p>
+              <dl class="compare-specs-mini">
+                <div><dt>North / South Gaps</dt><dd>1059 / 1058 mm</dd></div>
+                <div><dt>West Rear / Gutter</dt><dd>1008–2159 mm (899 mm)</dd></div>
+                <div><dt>Clear Lawn to House</dt><dd>23.93 m</dd></div>
+                <div><dt>Direct Tape (V9→RN / V10→RS)</dt><dd>2.53 m / 1.34 m</dd></div>
+              </dl>
+              <p class="pack-summary">Trimming width by 500 mm (from 8.0 m to 7.5 m) lets the workshop sit right at the bottom of the garden, completely square to the fences, with &gt;1.05 m generous clearance on North, South, AND West boundaries (27.70 m² GIA at 4.5 m depth, or 31.19 m² at 5.0 m depth).</p>
             </div>
           </article>
           <article class="compare-card">
             <div class="compare-card-head">
               <h3>Option C2 — 8.0 × 4.5 m · Shifted 6.7 m Forward (≥1.0 m All Sides)</h3>
-              <span class="compare-badge">Scaled Vector Plan</span>
+              <span class="compare-badge">Full 8 m + ≥1.0 m</span>
             </div>
-            <button type="button" class="image-trigger svg-elev-trigger" data-sheet-open
-              data-sheet-title="Option C2 — True-Scale Dimensioned Site Placement Plan (Parcel 36461505)"
-              data-sheet-svg="./renders/option_c2_plan.svg" data-sheet-pdf="">
-              <img src="./renders/option_c2_plan.svg" alt="Option C2 dimensioned vector site placement plan" loading="lazy">
+            <button type="button" class="image-trigger" data-sheet-open
+              data-sheet-title="Option C2: 8.0 × 4.5 m · Shifted 6.7 m Forward (≥1.0 m All Sides) — Full Parcel 3D Aerial View"
+              data-sheet-svg="./renders/option_c2_01_aerial.png" data-sheet-pdf="">
+              <img src="./renders/option_c2_01_aerial.png" alt="Option C2 full Southend-on-Sea parcel 3D aerial view" width="1600" height="900">
             </button>
             <div class="compare-card-body">
-              <p class="pack-summary">Click to zoom full-screen and inspect exact millimetre setback lines against the green <code>1.0 m</code> boundary guide and BRE 365 soakaway zone.</p>
+              <dl class="compare-specs-mini">
+                <div><dt>North / South Gaps</dt><dd>1001 / 1000 mm</dd></div>
+                <div><dt>West Rear / Gutter</dt><dd>6602–7830 mm (6493 mm)</dd></div>
+                <div><dt>Clear Lawn to House</dt><dd>18.28 m</dd></div>
+                <div><dt>Direct Tape (V9→RN / V10→RS)</dt><dd>8.07 m / 6.61 m</dd></div>
+              </dl>
+              <p class="pack-summary">Pulling the full 8.0 × 4.5 m building ~6.7 m East into the slightly wider part of the garden achieves ≥1.00 m clearance on both North &amp; South fences while creating a ~64 m² screened rear utility/compost/shed yard behind the workshop and retaining ~18 m of open lawn in front.</p>
             </div>
           </article>
         </div>
@@ -400,7 +491,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">05 · Exact Parcel Clearances &amp; Regulatory Summary</p>
+            <p class="eyebrow">05 · Exact Parcel Clearances, Hand Tape Coordinates &amp; Regulatory Summary</p>
             <h2>Side-by-Side Placement &amp; Depth Matrix (Parcel 36461505)</h2>
           </div>
         </div>
@@ -410,9 +501,9 @@
               <tr>
                 <th>Placement Option</th>
                 <th>Width</th>
+                <th>RN from V9 (Along / Inward)</th>
+                <th>RS from V10 (Along / Inward)</th>
                 <th>West (Rear) Gap</th>
-                <th>North / South Gaps</th>
-                <th>Clear to House</th>
                 <th>GIA @ 4.0 / 4.5 / 5.0 m Depth</th>
                 <th>Part B Fire &amp; Maintenance Status</th>
               </tr>
@@ -420,37 +511,37 @@
             <tbody>
               <tr>
                 <td><strong>Option A</strong><br><span class="scale-tag">Recommended 8.0 m Fit — Square to Lawn &amp; House</span></td>
-                <td><code>8.0 m</code> wide</td>
-                <td><code>1009–2237 mm</code><br><span class="scale-tag">Gutter 900 mm</span></td>
-                <td><code>811 / 810 mm</code></td>
-                <td><code>23.89 m</code></td>
+                <td><code>8.0 m</code></td>
+                <td><code>2.35 m</code> / <code>0.81 m</code><br><span class="scale-tag">Direct 2.49 m</span></td>
+                <td><code>0.87 m</code> / <code>0.81 m</code><br><span class="scale-tag">Direct 1.19 m</span></td>
+                <td><code>1009–2237 mm</code></td>
                 <td><code>25.93</code> / <code>29.66</code> / <code>33.39 m²</code></td>
                 <td>&lt;1.0 m side corners — COMPLIANT via Euroclass A1 non-combustible steel walls</td>
               </tr>
               <tr>
                 <td><strong>Option B</strong><br><span class="scale-tag">Even 1.00 m Rear Gap — Tighter 568 mm Side Pinch</span></td>
-                <td><code>8.0 m</code> wide</td>
-                <td><code>1000–1000 mm</code><br><span class="scale-tag">Gutter 890 mm</span></td>
-                <td><code>566 / 570 mm</code></td>
-                <td><code>24.47 m</code></td>
+                <td><code>8.0 m</code></td>
+                <td><code>1.14 m</code> / <code>1.11 m</code><br><span class="scale-tag">Direct 1.59 m</span></td>
+                <td><code>0.91 m</code> / <code>0.57 m</code><br><span class="scale-tag">Direct 1.07 m</span></td>
+                <td><code>1000–1000 mm</code></td>
                 <td><code>25.93</code> / <code>29.66</code> / <code>33.39 m²</code></td>
                 <td>&lt;1.0 m side corners — COMPLIANT via Euroclass A1 non-combustible steel walls</td>
               </tr>
               <tr>
                 <td><strong>Option C1</strong><br><span class="scale-tag">Trimmed 500 mm Width — Full ≥1.0 m Clearance Everywhere</span></td>
-                <td><code>7.5 m</code> wide</td>
-                <td><code>1008–2159 mm</code><br><span class="scale-tag">Gutter 899 mm</span></td>
-                <td><code>1059 / 1058 mm</code></td>
-                <td><code>23.93 m</code></td>
+                <td><code>7.5 m</code></td>
+                <td><code>2.30 m</code> / <code>1.06 m</code><br><span class="scale-tag">Direct 2.53 m</span></td>
+                <td><code>0.82 m</code> / <code>1.06 m</code><br><span class="scale-tag">Direct 1.34 m</span></td>
+                <td><code>1008–2159 mm</code></td>
                 <td><code>24.19</code> / <code>27.67</code> / <code>31.15 m²</code></td>
                 <td>≥1.0 m all 3 sides (Euroclass A1 steel also fitted)</td>
               </tr>
               <tr>
                 <td><strong>Option C2</strong><br><span class="scale-tag">Full 8.0 m Width + Hidden Rear Utility Yard</span></td>
-                <td><code>8.0 m</code> wide</td>
-                <td><code>6602–7830 mm</code><br><span class="scale-tag">Gutter 6493 mm</span></td>
-                <td><code>1001 / 1000 mm</code></td>
-                <td><code>18.28 m</code></td>
+                <td><code>8.0 m</code></td>
+                <td><code>8.01 m</code> / <code>1.00 m</code><br><span class="scale-tag">Direct 8.07 m</span></td>
+                <td><code>6.53 m</code> / <code>1.00 m</code><br><span class="scale-tag">Direct 6.61 m</span></td>
+                <td><code>6602–7830 mm</code></td>
                 <td><code>25.93</code> / <code>29.66</code> / <code>33.39 m²</code></td>
                 <td>≥1.0 m all 3 sides (Euroclass A1 steel also fitted)</td>
               </tr>
@@ -479,7 +570,7 @@
   </dialog>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p style="margin:0;">UK Garden Outbuilding — Real Parcel 36461505 (Southend-on-Sea) Placement Study · 3D Renders &amp; Vector Site Plans</p>
+      <p style="margin:0;">UK Garden Outbuilding — Real Parcel 36461505 (Southend-on-Sea) Placement &amp; Hand Setting-Out Study</p>
       <p style="margin:0;">
         <a href="../index.html">← 3D BIM Showcase</a> ·
         <a href="../compare/index.html">Compare All 5</a> ·

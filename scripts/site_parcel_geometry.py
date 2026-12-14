@@ -141,6 +141,41 @@ class PlacementOption:
         vx, vy = self.v_vec
         return round((math.degrees(math.atan2(vx, vy)) + 360.0) % 360.0, 1)
 
+    def hand_setting_out(self) -> dict[str, dict[str, float]]:
+        """
+        Easy tape-measure setting-out coordinates from the two back fence corner posts:
+          - V9  (NW back-left corner post, looking from garden toward West fence = back-right post!)
+          - V10 (SW back-left corner post, looking from house down the garden = back-left post!)
+        Returns distances in METRES (rounded to 0.01 m / 10 mm) AND exact mm for each workshop corner:
+          RS (Rear-South), FS (Front-South), FN (Front-North), RN (Rear-North).
+        """
+        rs, fs, fn, rn = self.corners_m()
+
+        def dist(a, b):
+            return math.hypot(a[0] - b[0], a[1] - b[1])
+
+        def along_and_perp(corner, fence_start, fence_end):
+            fx, fy = fence_end[0] - fence_start[0], fence_end[1] - fence_start[1]
+            fl = math.hypot(fx, fy)
+            along = ((corner[0] - fence_start[0]) * fx + (corner[1] - fence_start[1]) * fy) / fl
+            perp = signed_inward_dist(corner, fence_start, fence_end)
+            proj = (fence_start[0] + (along / fl) * fx, fence_start[1] + (along / fl) * fy)
+            return {"along_m": along, "perp_m": perp, "direct_m": dist(fence_start, corner), "proj": proj}
+
+        return {
+            # North fence: walk East from V9 (NW corner post) toward house (V8)
+            "RN_from_V9": along_and_perp(rn, V9_M, V8_M),
+            "FN_from_V9": along_and_perp(fn, V9_M, V8_M),
+            # South fence: walk East from V10 (SW corner post) toward house (V11)
+            "RS_from_V10": along_and_perp(rs, V10_M, V11_M),
+            "FS_from_V10": along_and_perp(fs, V10_M, V11_M),
+            # West fence: walk along V10 -> V9
+            "RS_from_West": along_and_perp(rs, V10_M, V9_M),
+            "RN_from_West": along_and_perp(rn, V9_M, V10_M),
+            # Diagonal squaring check of workshop footprint
+            "diag_m": math.hypot(self.width_m, self.depth_m),
+        }
+
 
 def _solve_centered_bisector(width_m: float, depth_m: float, min_west_m: float = 1.0, min_side_m: float = 0.0) -> tuple[float, float]:
     """Find smallest forward s along GARDEN_FWD where west >= min_west_m and N/S >= min_side_m, centered N/S."""

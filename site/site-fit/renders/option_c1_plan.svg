@@ -1,66 +1,153 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 700" width="1360" height="700">
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-  .hdr { font-size: 16px; font-weight: 700; fill: #0f172a; }
+  .hdr { font-size: 16.5px; font-weight: 700; fill: #0f172a; }
   .sub { font-size: 11.5px; fill: #475569; }
-  .lbl { font-size: 11px; font-weight: 700; fill: #0f172a; }
-  .dim { font-size: 11px; font-weight: 700; }
-  .dim-sm { font-size: 10px; font-weight: 600; fill: #334155; }
+  .lbl { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+  .dim { font-size: 10.5px; font-weight: 700; }
+  .dim-sm { font-size: 9.8px; font-weight: 600; fill: #334155; }
+  .th { font-size: 10px; font-weight: 700; fill: #ffffff; }
+  .td { font-size: 10.5px; fill: #0f172a; }
+  .td-b { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
 </style>
-<rect width="1280" height="620" fill="#ffffff"/>
-<rect x="0" y="0" width="1280" height="56" fill="#f8fafc"/>
-<line x1="0" y1="56" x2="1280" y2="56" stroke="#cbd5e1" stroke-width="1"/>
-<text x="22" y="25" class="hdr">Option C1 — 7.5 × 4.5 m · Slightly Narrower (≥1.0 m All Sides) (Southend-on-Sea Parcel 36461505)</text>
-<text x="22" y="44" class="sub">West Rear: 1008–2159 mm (Gutter 899 mm) · North Side: 1059 mm · South Side: 1058 mm · Clear to House: 23.93 m · Front Faces 105.5° ESE</text>
-<rect x="18" y="72" width="632" height="530" rx="8" fill="#fcfcfb" stroke="#cbd5e1" stroke-width="1.2"/>
-<rect x="668" y="72" width="594" height="530" rx="8" fill="#fcfcfb" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect width="1360" height="700" fill="#ffffff"/>
+<rect x="0" y="0" width="1360" height="58" fill="#f8fafc"/>
+<line x1="0" y1="58" x2="1360" y2="58" stroke="#cbd5e1" stroke-width="1"/>
+<text x="22" y="26" class="hdr">Option C1 — 7.5 × 4.5 m · Slightly Narrower (≥1.0 m All Sides) · Hand Tape-Measure Setting-Out Plan</text>
+<text x="22" y="45" class="sub">Southend-on-Sea Parcel 36461505 · Hook tape on Corner Post V9 (NW) or V10 (SW) · West: 1008–2159 mm · North: 1059 mm · South: 1058 mm · House: 23.93 m</text>
+<rect x="18" y="72" width="600" height="362" rx="8" fill="#fcfcfb" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="18" y="446" width="600" height="236" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="634" y="72" width="708" height="610" rx="8" fill="#fcfcfb" stroke="#cbd5e1" stroke-width="1.2"/>
 <text x="32" y="94" class="lbl">A. FULL PARCEL OVERVIEW (563.4 m² · TRUE NORTH UP)</text>
-<text x="682" y="94" class="lbl">B. ENLARGED WEST BOUNDARY SETBACK DETAIL (1.0 m GUIDE IN GREEN)</text>
-<polygon points="498.8,473.1 586.9,500.5 587.1,498.6 587.9,493.0 609.5,333.7 579.2,329.8 478.2,316.8 403.3,307.1 71.5,227.0 58.8,334.9 439.1,454.4" fill="#e8f5e9" stroke="#dc2626" stroke-width="2"/>
-<polygon points="521.4,445.3 553.5,220.3 418.5,200.9 386.4,426.0" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" fill-opacity="0.9"/>
-<polygon points="70.1,326.0 71.3,326.3 93.9,244.7 92.8,244.4" fill="#1e293b"/>
-<polygon points="71.3,326.3 120.3,339.9 142.9,258.3 93.9,244.7" fill="#a66e38" fill-opacity="0.88" stroke="#1e293b" stroke-width="1.8"/>
-<line x1="120.3" y1="339.9" x2="142.9" y2="258.3" stroke="#f59e0b" stroke-width="3.2"/>
-<rect x="191.3" y="310.7" width="22" height="16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="3,2"/>
-<text x="202.3" y="339.7" class="dim-sm" fill="#1d4ed8" text-anchor="middle">BRE 365 Soakaway (≥5m)</text>
-<line x1="131.6" y1="299.1" x2="396.8" y2="372.7" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="4,3"/>
-<rect x="212.2" y="314.9" width="104" height="16" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#0f766e" stroke-width="0.8"/>
-<text x="264.2" y="326.4" class="dim" fill="#0f766e" text-anchor="middle">23.93 m to House</text>
-<text x="470.0" y="323.1" class="lbl" text-anchor="middle">EXISTING HOUSE</text>
-<text x="470.0" y="337.1" class="dim-sm" text-anchor="middle">(B1 · 129.4 m²)</text>
-<text x="66.5" y="219.0" class="dim-sm" fill="#991b1b">V9 (NW)</text>
-<text x="53.8" y="348.9" class="dim-sm" fill="#991b1b">V10 (SW)</text>
-<g transform="translate(608, 130)">
-<line x1="0" y1="26" x2="0" y2="-16" stroke="#0f172a" stroke-width="2.2"/>
-<polygon points="0,-24 -6,-10 6,-10" fill="#0f172a"/>
-<text x="0" y="-28" class="lbl" text-anchor="middle">N</text></g>
-<text x="32" y="586" class="dim-sm">HMLR INSPIRE 36461505 (±0.3–1.0 m General Boundaries tolerance — verify exact fence width on site).</text>
-<defs><clipPath id="clipB"><rect x="670" y="102" width="590" height="496"/></clipPath></defs>
-<g clip-path="url(#clipB)">
-<polygon points="1947.4,830.6 2188.5,905.7 2189.2,900.5 2191.2,885.2 2250.4,448.9 2167.5,438.2 1890.8,402.7 1685.8,376.1 777.0,156.5 742.4,452.1 1783.8,779.3" fill="#ecfdf5" stroke="#dc2626" stroke-width="2.5"/>
-<polyline points="1678.5,406.1 803.7,194.8 776.1,430.3 1793.1,749.8" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6,4"/>
-<polygon points="773.2,427.6 776.5,428.6 838.5,205.1 835.2,204.2" fill="#1e293b"/>
-<polygon points="776.5,428.6 910.6,465.8 972.6,242.3 838.5,205.1" fill="#a66e38" fill-opacity="0.24" stroke="#1e293b" stroke-width="2.2"/>
-<line x1="910.6" y1="465.8" x2="972.6" y2="242.3" stroke="#b45309" stroke-width="4.5"/>
-<text x="874.6" y="329.4" class="lbl" text-anchor="middle">7.5 × 4.5 m</text>
-<text x="874.6" y="344.4" class="dim-sm" text-anchor="middle">GIA 27.70 m² · H 3.5 m</text>
-<text x="874.6" y="358.4" class="dim-sm" fill="#92400e" text-anchor="middle">Cedar Front → 105.5° ESE</text>
-<line x1="838.5" y1="205.1" x2="846.2" y2="173.2" stroke="#15803d" stroke-width="2.2"/>
-<circle cx="838.5" cy="205.1" r="3.2" fill="#15803d"/>
-<circle cx="846.2" cy="173.2" r="3.2" fill="#15803d"/>
-<rect x="787.8" y="155.2" width="109.2" height="19" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
-<text x="842.4" y="168.7" class="dim" fill="#15803d" text-anchor="middle">NORTH: 1059 mm</text>
-<line x1="776.5" y1="428.6" x2="766.7" y2="459.8" stroke="#15803d" stroke-width="2.2"/>
-<circle cx="776.5" cy="428.6" r="3.2" fill="#15803d"/>
-<circle cx="766.7" cy="459.8" r="3.2" fill="#15803d"/>
-<rect x="717.0" y="460.2" width="109.2" height="19" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
-<text x="771.6" y="473.7" class="dim" fill="#15803d" text-anchor="middle">SOUTH: 1058 mm</text>
-<line x1="776.5" y1="428.6" x2="745.6" y2="424.9" stroke="#15803d" stroke-width="2.2"/>
-<circle cx="776.5" cy="428.6" r="3.2" fill="#15803d"/>
-<circle cx="745.6" cy="424.9" r="3.2" fill="#15803d"/>
-<rect x="764.8" y="400.7" width="136.4" height="19" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
-<text x="833.0" y="414.2" class="dim" fill="#15803d" text-anchor="middle">WEST REAR: 1008 mm</text>
-<text x="749.7" y="304.3" class="dim" fill="#991b1b" text-anchor="middle" transform="rotate(-83.3 749.7 304.3)">WEST FENCE 9.63 m (V9–V10)</text>
+<text x="32" y="468" class="lbl">B. STEP-BY-STEP HAND TAPE-MEASURE RECIPE (FROM FENCE CORNER POSTS V9 &amp; V10)</text>
+<text x="648" y="94" class="lbl">C. ENLARGED SETTING-OUT PLAN — WALK ALONG FENCE + STEP INWARD + DIRECT TAPE CHECK</text>
+<polygon points="465.7,376.4 543.7,400.7 543.9,399.0 544.6,394.1 563.7,253.0 536.9,249.5 447.4,238.0 381.1,229.4 87.2,158.4 76.0,254.0 412.8,359.8" fill="#e8f5e9" stroke="#dc2626" stroke-width="1.8"/>
+<polygon points="485.7,351.8 514.2,152.5 394.6,135.3 366.1,334.7" fill="#cbd5e1" stroke="#334155" stroke-width="1.5" fill-opacity="0.9"/>
+<polygon points="86.0,246.1 87.0,246.4 107.1,174.1 106.0,173.8" fill="#1e293b"/>
+<polygon points="87.0,246.4 130.4,258.4 150.5,186.1 107.1,174.1" fill="#a66e38" fill-opacity="0.88" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="130.4" y1="258.4" x2="150.5" y2="186.1" stroke="#f59e0b" stroke-width="3"/>
+<rect x="193.1" y="232.7" width="20" height="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="3,2"/>
+<text x="203.1" y="258.7" class="dim-sm" fill="#1d4ed8" text-anchor="middle">BRE 365 Soakaway (≥5m)</text>
+<line x1="140.4" y1="222.3" x2="375.4" y2="287.5" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="4,3"/>
+<rect x="207.9" y="235.9" width="100" height="15" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#0f766e" stroke-width="0.8"/>
+<text x="257.9" y="246.4" class="dim" fill="#0f766e" text-anchor="middle">23.93 m to House</text>
+<text x="440.1" y="243.6" class="lbl" text-anchor="middle">EXISTING HOUSE</text>
+<text x="440.1" y="256.6" class="dim-sm" text-anchor="middle">(B1 · 129.4 m²)</text>
+<circle cx="87.2" cy="158.4" r="3.5" fill="#dc2626"/>
+<circle cx="76.0" cy="254.0" r="3.5" fill="#dc2626"/>
+<text x="83.2" y="150.4" class="dim-sm" fill="#991b1b">V9 (NW)</text>
+<text x="72.0" y="268.0" class="dim-sm" fill="#991b1b">V10 (SW)</text>
+<g transform="translate(580, 126)"><line x1="0" y1="22" x2="0" y2="-14" stroke="#0f172a" stroke-width="2"/><polygon points="0,-21 -5,-9 5,-9" fill="#0f172a"/><text x="0" y="-25" class="lbl" text-anchor="middle">N</text></g>
+<rect x="30" y="478" width="576" height="24" rx="3" fill="#1e293b"/>
+<text x="37" y="493.5" class="th">Workshop Corner</text>
+<text x="155" y="493.5" class="th">Hook Tape On</text>
+<text x="285" y="493.5" class="th">Walk Along Fence</text>
+<text x="395" y="493.5" class="th">Step Inward (90°)</text>
+<text x="503" y="493.5" class="th">Direct Tape Check</text>
+<rect x="30" y="502" width="576" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="37" y="519.5" class="td-b" fill="#0f172a">RN (Rear-North)</text>
+<text x="155" y="519.5" class="td" fill="#0f172a">V9 (NW Post) · North</text>
+<text x="285" y="519.5" class="td-b" fill="#1d4ed8">2.30 m</text>
+<text x="395" y="519.5" class="td" fill="#0f172a">1.06 m (1059mm)</text>
+<text x="503" y="519.5" class="td-b" fill="#7c3aed">2.53 m</text>
+<rect x="30" y="530" width="576" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="37" y="547.5" class="td-b" fill="#0f172a">FN (Front-North)</text>
+<text x="155" y="547.5" class="td" fill="#0f172a">V9 (NW Post) · North</text>
+<text x="285" y="547.5" class="td-b" fill="#1d4ed8">6.80 m</text>
+<text x="395" y="547.5" class="td" fill="#0f172a">1.21 m (1211mm)</text>
+<text x="503" y="547.5" class="td-b" fill="#7c3aed">6.91 m</text>
+<rect x="30" y="558" width="576" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="37" y="575.5" class="td-b" fill="#0f172a">RS (Rear-South)</text>
+<text x="155" y="575.5" class="td" fill="#0f172a">V10 (SW Post) · South</text>
+<text x="285" y="575.5" class="td-b" fill="#1d4ed8">0.82 m</text>
+<text x="395" y="575.5" class="td" fill="#0f172a">1.06 m (1058mm)</text>
+<text x="503" y="575.5" class="td-b" fill="#7c3aed">1.34 m</text>
+<rect x="30" y="586" width="576" height="28" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.6"/>
+<text x="37" y="603.5" class="td-b" fill="#0f172a">FS (Front-South)</text>
+<text x="155" y="603.5" class="td" fill="#0f172a">V10 (SW Post) · South</text>
+<text x="285" y="603.5" class="td-b" fill="#1d4ed8">5.32 m</text>
+<text x="395" y="603.5" class="td" fill="#0f172a">1.21 m (1210mm)</text>
+<text x="503" y="603.5" class="td-b" fill="#7c3aed">5.46 m</text>
+<rect x="30" y="628" width="576" height="44" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<text x="40" y="645" class="td-b" fill="#92400e">Final Peg Verification (Squaring Check):</text>
+<text x="40" y="661" class="dim-sm" fill="#78350f">Sides = 7.5 × 4.5 m · Diagonals RS↔FN &amp; RN↔FS = 8.75 m · West gap = 1.01–2.16 m</text>
+<defs><clipPath id="clipC"><rect x="636" y="102" width="704" height="552"/></clipPath></defs>
+<g clip-path="url(#clipC)">
+<polygon points="2105.2,905.8 2357.3,984.4 2358.0,978.9 2360.1,962.9 2421.9,506.9 2335.3,495.7 2046.1,458.6 1831.8,430.8 882.0,201.3 845.8,510.3 1934.2,852.2" fill="#ecfdf5" stroke="#dc2626" stroke-width="2.5"/>
+<polyline points="1824.2,462.2 909.9,241.3 881.0,487.5 1943.9,821.4" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="6,4"/>
+<polygon points="878.1,484.7 881.5,485.6 946.3,252.1 942.9,251.1" fill="#1e293b"/>
+<polygon points="881.5,485.6 1021.6,524.5 1086.4,291.0 946.3,252.1" fill="#a66e38" fill-opacity="0.22" stroke="#1e293b" stroke-width="2.2"/>
+<line x1="1021.6" y1="524.5" x2="1086.4" y2="291.0" stroke="#b45309" stroke-width="4.5"/>
+<line x1="881.5" y1="485.6" x2="1086.4" y2="291.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,4"/>
+<rect x="910.0" y="362.3" width="148" height="54" rx="5" fill="#ffffff" fill-opacity="0.88" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="984.0" y="378.3" class="lbl" text-anchor="middle">7.5 × 4.5 m (H 3.5 m)</text>
+<text x="984.0" y="393.3" class="dim-sm" text-anchor="middle">GIA 27.70 m² · Diag 8.75 m</text>
+<text x="984.0" y="408.3" class="dim-sm" fill="#92400e" text-anchor="middle">Cedar Front → 105.5° ESE</text>
+<line x1="882.0" y1="201.3" x2="946.3" y2="252.1" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3"/>
+<line x1="914.2" y1="226.7" x2="830.0" y2="235.3" stroke="#7c3aed" stroke-width="0.9" stroke-dasharray="2,2"/>
+<rect x="782.4" y="225.8" width="95.2" height="18" rx="4" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.1"/>
+<text x="830.0" y="238.5" class="dim" fill="#6d28d9" text-anchor="middle">Direct 2.53 m</text>
+<line x1="845.8" y1="510.3" x2="881.5" y2="485.6" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5,3"/>
+<line x1="863.6" y1="497.9" x2="935.5" y2="467.6" stroke="#7c3aed" stroke-width="0.9" stroke-dasharray="2,2"/>
+<rect x="887.9" y="458.1" width="95.2" height="18" rx="4" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.1"/>
+<text x="935.5" y="470.8" class="dim" fill="#6d28d9" text-anchor="middle">Direct 1.34 m</text>
+<line x1="954.3" y1="218.8" x2="946.3" y2="252.1" stroke="#15803d" stroke-width="2.0"/>
+<circle cx="954.3" cy="218.8" r="3.2" fill="#1d4ed8"/>
+<rect x="956.1" y="227.9" width="50.4" height="18" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<text x="981.3" y="240.6" class="dim" fill="#15803d" text-anchor="middle">1.06 m</text>
+<line x1="882.0" y1="201.3" x2="887.6" y2="178.0" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+<line x1="954.3" y1="218.8" x2="960.0" y2="195.5" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+<line x1="886.7" y1="181.9" x2="959.0" y2="199.4" stroke="#1d4ed8" stroke-width="1.6"/>
+<circle cx="886.7" cy="181.9" r="2.5" fill="#1d4ed8"/>
+<circle cx="959.0" cy="199.4" r="2.5" fill="#1d4ed8"/>
+<rect x="935.9" y="194.2" width="82.4" height="18" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.1"/>
+<text x="977.1" y="206.9" class="dim" fill="#1d4ed8" text-anchor="middle">2.30 m → RN</text>
+<line x1="1095.6" y1="252.9" x2="1086.4" y2="291.0" stroke="#15803d" stroke-width="2.0"/>
+<circle cx="1095.6" cy="252.9" r="3.2" fill="#1d4ed8"/>
+<rect x="1096.8" y="264.4" width="50.4" height="18" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<text x="1122.0" y="277.1" class="dim" fill="#15803d" text-anchor="middle">1.21 m</text>
+<line x1="882.0" y1="201.3" x2="895.2" y2="146.9" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+<line x1="1095.6" y1="252.9" x2="1108.8" y2="198.5" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+<line x1="894.2" y1="150.8" x2="1107.8" y2="202.4" stroke="#1d4ed8" stroke-width="1.6"/>
+<circle cx="894.2" cy="150.8" r="2.5" fill="#1d4ed8"/>
+<circle cx="1107.8" cy="202.4" r="2.5" fill="#1d4ed8"/>
+<rect x="976.9" y="171.2" width="82.4" height="18" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.1"/>
+<text x="1018.1" y="183.9" class="dim" fill="#1d4ed8" text-anchor="middle">6.80 m → FN</text>
+<line x1="871.2" y1="518.3" x2="881.5" y2="485.6" stroke="#15803d" stroke-width="2.0"/>
+<circle cx="871.2" cy="518.3" r="3.2" fill="#1d4ed8"/>
+<rect x="882.2" y="490.4" width="50.4" height="18" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<text x="907.4" y="503.1" class="dim" fill="#15803d" text-anchor="middle">1.06 m</text>
+<line x1="845.8" y1="510.3" x2="838.6" y2="533.2" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+<line x1="871.2" y1="518.3" x2="864.0" y2="541.2" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+<line x1="839.8" y1="529.3" x2="865.2" y2="537.3" stroke="#1d4ed8" stroke-width="1.6"/>
+<circle cx="839.8" cy="529.3" r="2.5" fill="#1d4ed8"/>
+<circle cx="865.2" cy="537.3" r="2.5" fill="#1d4ed8"/>
+<rect x="830.4" y="529.8" width="82.4" height="18" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.1"/>
+<text x="871.6" y="542.5" class="dim" fill="#1d4ed8" text-anchor="middle">0.82 m → RS</text>
+<line x1="1009.9" y1="561.8" x2="1021.6" y2="524.5" stroke="#15803d" stroke-width="2.0"/>
+<circle cx="1009.9" cy="561.8" r="3.2" fill="#1d4ed8"/>
+<rect x="1021.6" y="531.7" width="50.4" height="18" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="1.1"/>
+<text x="1046.8" y="544.4" class="dim" fill="#15803d" text-anchor="middle">1.21 m</text>
+<line x1="845.8" y1="510.3" x2="829.0" y2="563.7" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+<line x1="1009.9" y1="561.8" x2="993.1" y2="615.2" stroke="#64748b" stroke-width="0.9" stroke-dasharray="2,2"/>
+<line x1="830.2" y1="559.9" x2="994.3" y2="611.4" stroke="#1d4ed8" stroke-width="1.6"/>
+<circle cx="830.2" cy="559.9" r="2.5" fill="#1d4ed8"/>
+<circle cx="994.3" cy="611.4" r="2.5" fill="#1d4ed8"/>
+<rect x="884.2" y="580.3" width="82.4" height="18" rx="4" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.1"/>
+<text x="925.4" y="593.0" class="dim" fill="#1d4ed8" text-anchor="middle">5.32 m → FS</text>
+<circle cx="946.3" cy="252.1" r="4.2" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="959.3" y="266.1" class="lbl" text-anchor="middle">RN</text>
+<circle cx="1086.4" cy="291.0" r="4.2" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1072.4" y="305.0" class="lbl" text-anchor="middle">FN</text>
+<circle cx="881.5" cy="485.6" r="4.2" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="894.5" y="475.6" class="lbl" text-anchor="middle">RS</text>
+<circle cx="1021.6" cy="524.5" r="4.2" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1007.6" y="514.5" class="lbl" text-anchor="middle">FS</text>
+<circle cx="882.0" cy="201.3" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+<text x="828.0" y="205.3" class="dim" fill="#991b1b" text-anchor="middle">V9 (NW POST)</text>
+<circle cx="845.8" cy="510.3" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="2"/>
+<text x="789.8" y="514.3" class="dim" fill="#991b1b" text-anchor="middle">V10 (SW POST)</text>
+<text x="849.9" y="355.8" class="dim" fill="#991b1b" text-anchor="middle" transform="rotate(-83.3 849.9 355.8)">WEST FENCE 9.63 m (V9–V10)</text>
 </g>
-<text x="682" y="586" class="dim-sm">Red = Boundary · Green Dashed = 1.0 m Setback · Dark = 110 mm Gutter · Gold = Cedar Front</text>
+<text x="648" y="669" class="dim-sm">Blue = Walk Along Fence from V9/V10 · Green/Amber/Red = Step Inward 90° · Purple = Direct Tape Check from Corner Post</text>
 </svg>
